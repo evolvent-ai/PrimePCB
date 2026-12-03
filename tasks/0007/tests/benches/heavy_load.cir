@@ -1,0 +1,17 @@
+dual-source-ideal-diode heavy_load
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 BACKUP OUT DUT
+.options rshunt=1e12 method=gear
+VPOWER VCC 0 5.25
+VBACK BACKUP 0 4.75
+RLOAD OUT 0 10
+.tran 1u 5m 0 1u
+.meas tran output_voltage AVG v(OUT) FROM=3m TO=5m
+BDROP DROP 0 V=5.25-v(OUT)
+.meas tran forward_drop AVG v(DROP) FROM=3m TO=5m
+.meas tran blocked_source_backfeed MAX i(VBACK) FROM=3m TO=5m
+.meas tran selected_source_current AVG i(VPOWER) FROM=3m TO=5m
+.meas tran output_ripple PP v(OUT) FROM=4m TO=5m
+.meas tran finished FIND time AT=5m
+.end

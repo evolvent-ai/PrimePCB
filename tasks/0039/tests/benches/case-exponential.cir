@@ -1,0 +1,55 @@
+exponential complete actualPCB slope
+{{MODELS}}
+.param POT_RV1=0.5 POT_RV2=0.35 POT_RV3=0.35 POT_RV4=0.75 SW1_POS=1 SW2_POS=0 SW3_POS=0
+.include "{{DUT}}"
+XDUT VP 0 VN CV EXPO_CV GATE TRIG SLOPE_OUT END_OUT DUT
+VPLUS VP 0 12
+VMINUS VN 0 -12
+VCV CV 0 0
+VEX EXPO_CV 0 0
+VT TRIG 0 PULSE(0 5 5m 1u 1u 100u 50m)
+VG GATE 0 0
+RL SLOPE_OUT 0 100000
+RE END_OUT 0 100000
+.temp 25
+.options numdgt=12 method=gear
+.tran 1u 35.001m 0 1u
+.meas tran finished FIND time AT=.035
+.meas tran slope_peak MAX v(SLOPE_OUT) FROM=1m TO=.035
+.meas tran slope_min MIN v(SLOPE_OUT) FROM=1m TO=.035
+.meas tran end_high MAX v(END_OUT) FROM=1m TO=.035
+.meas tran end_low MIN v(END_OUT) FROM=1m TO=.035
+.meas tran rise_time TRIG v(SLOPE_OUT) VAL=1 RISE=1 TD=5m TARG v(SLOPE_OUT) VAL=4 RISE=1 TD=5m
+.meas tran fall_time TRIG v(SLOPE_OUT) VAL=4 FALL=1 TD=5m TARG v(SLOPE_OUT) VAL=1 FALL=1 TD=5m
+.meas tran positive_supply_current AVG i(VPLUS) FROM=1m TO=.035
+.meas tran negative_supply_current AVG i(VMINUS) FROM=1m TO=.035
+.meas tran pretrigger_idle AVG v(SLOPE_OUT) FROM=2.5m TO=4.5m
+.meas tran commanded_rise_start WHEN v(SLOPE_OUT)=1 RISE=1 TD=5m
+.meas tran completed_idle AVG v(SLOPE_OUT) FROM=30m TO=34m
+.meas tran end_status_restored AVG v(END_OUT) FROM=30m TO=34m
+.meas tran trig_a_min MIN v(xdut.pcb_node_47) FROM=4.5m TO=.035
+.meas tran trig_a_max MAX v(xdut.pcb_node_47) FROM=4.5m TO=.035
+.meas tran trig_b_min MIN v(xdut.pcb_node_48) FROM=4.5m TO=.035
+.meas tran trig_b_max MAX v(xdut.pcb_node_48) FROM=4.5m TO=.035
+.meas tran end_internal_min MIN v(xdut.pcb_node_4) FROM=4.5m TO=.035
+.meas tran end_internal_max MAX v(xdut.pcb_node_4) FROM=4.5m TO=.035
+.meas tran n40_cm_min MIN v(xdut.pcb_node_34) FROM=1m TO=.035
+.meas tran n40_cm_max MAX v(xdut.pcb_node_34) FROM=1m TO=.035
+.meas tran n33_cm_min MIN v(xdut.pcb_node_27) FROM=1m TO=.035
+.meas tran n33_cm_max MAX v(xdut.pcb_node_27) FROM=1m TO=.035
+.meas tran n19_cm_min MIN v(xdut.pcb_node_15) FROM=1m TO=.035
+.meas tran n19_cm_max MAX v(xdut.pcb_node_15) FROM=1m TO=.035
+.meas tran n24_cm_min MIN v(xdut.pcb_node_20) FROM=1m TO=.035
+.meas tran n24_cm_max MAX v(xdut.pcb_node_20) FROM=1m TO=.035
+.meas tran n17_cm_min MIN v(xdut.pcb_node_14) FROM=1m TO=.035
+.meas tran n17_cm_max MAX v(xdut.pcb_node_14) FROM=1m TO=.035
+.meas tran rise_cv_min MIN v(xdut.pcb_node_43) FROM=1m TO=.035
+.meas tran rise_cv_max MAX v(xdut.pcb_node_43) FROM=1m TO=.035
+.meas tran fall_cv_min MIN v(xdut.pcb_node_7) FROM=1m TO=.035
+.meas tran fall_cv_max MAX v(xdut.pcb_node_7) FROM=1m TO=.035
+.meas tran n29_min MIN v(xdut.pcb_node_24) FROM=1m TO=.035
+.meas tran n29_max MAX v(xdut.pcb_node_24) FROM=1m TO=.035
+.meas tran bridge_emitter_min MIN v(xdut.pcb_node_2) FROM=1m TO=.035
+.meas tran bridge_emitter_max MAX v(xdut.pcb_node_2) FROM=1m TO=.035
+.options rshunt=1e12
+.end

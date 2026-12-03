@@ -1,0 +1,99 @@
+ac_loaded actualcompletePCBmanualphasor
+{{MODELS}}
+.param FEEDBACK=0.2 TUNE1=0.2 TUNE2=0.2 TUNE3=0.2 TUNE4=0.2 TUNE5=0.2 TUNE6=0.2
+.include "{{DUT}}"
+XDUT VP 0 VN IN OUT DRY WET DUT
+VP VP 0 12
+VN VN 0 -12
+VIN IN 0 DC 0 AC 1 SIN(0 0.25 1000)
+RL OUT 0 10000
+.temp 25
+.options method=gear numdgt=10
+.ac dec 150 20 20500
+.control
+run
+let outmag=mag(v(OUT))
+let drymag=mag(v(DRY))
+let wetmag=mag(v(WET))
+let stage0mag=mag(v(xdut.pcb_node_27))
+let stage1mag=mag(v(xdut.pcb_node_28))
+let stage2mag=mag(v(xdut.pcb_node_29))
+let stage3mag=mag(v(xdut.pcb_node_30))
+let stage4mag=mag(v(xdut.pcb_node_31))
+let stage5mag=mag(v(xdut.pcb_node_32))
+let stage6mag=mag(v(xdut.pcb_node_33))
+meas ac finished FIND frequency AT=20000
+meas ac out_gain_100 FIND outmag AT=100
+meas ac dry_gain_100 FIND drymag AT=100
+meas ac wet_gain_100 FIND wetmag AT=100
+meas ac stage0_gain_100 FIND stage0mag AT=100
+meas ac stage1_gain_100 FIND stage1mag AT=100
+meas ac stage2_gain_100 FIND stage2mag AT=100
+meas ac stage3_gain_100 FIND stage3mag AT=100
+meas ac stage4_gain_100 FIND stage4mag AT=100
+meas ac stage5_gain_100 FIND stage5mag AT=100
+meas ac stage6_gain_100 FIND stage6mag AT=100
+meas ac out_gain_250 FIND outmag AT=250
+meas ac dry_gain_250 FIND drymag AT=250
+meas ac wet_gain_250 FIND wetmag AT=250
+meas ac stage0_gain_250 FIND stage0mag AT=250
+meas ac stage1_gain_250 FIND stage1mag AT=250
+meas ac stage2_gain_250 FIND stage2mag AT=250
+meas ac stage3_gain_250 FIND stage3mag AT=250
+meas ac stage4_gain_250 FIND stage4mag AT=250
+meas ac stage5_gain_250 FIND stage5mag AT=250
+meas ac stage6_gain_250 FIND stage6mag AT=250
+meas ac out_gain_500 FIND outmag AT=500
+meas ac dry_gain_500 FIND drymag AT=500
+meas ac wet_gain_500 FIND wetmag AT=500
+meas ac stage0_gain_500 FIND stage0mag AT=500
+meas ac stage1_gain_500 FIND stage1mag AT=500
+meas ac stage2_gain_500 FIND stage2mag AT=500
+meas ac stage3_gain_500 FIND stage3mag AT=500
+meas ac stage4_gain_500 FIND stage4mag AT=500
+meas ac stage5_gain_500 FIND stage5mag AT=500
+meas ac stage6_gain_500 FIND stage6mag AT=500
+meas ac out_gain_1000 FIND outmag AT=1000
+meas ac dry_gain_1000 FIND drymag AT=1000
+meas ac wet_gain_1000 FIND wetmag AT=1000
+meas ac stage0_gain_1000 FIND stage0mag AT=1000
+meas ac stage1_gain_1000 FIND stage1mag AT=1000
+meas ac stage2_gain_1000 FIND stage2mag AT=1000
+meas ac stage3_gain_1000 FIND stage3mag AT=1000
+meas ac stage4_gain_1000 FIND stage4mag AT=1000
+meas ac stage5_gain_1000 FIND stage5mag AT=1000
+meas ac stage6_gain_1000 FIND stage6mag AT=1000
+meas ac out_gain_2000 FIND outmag AT=2000
+meas ac dry_gain_2000 FIND drymag AT=2000
+meas ac wet_gain_2000 FIND wetmag AT=2000
+meas ac stage0_gain_2000 FIND stage0mag AT=2000
+meas ac stage1_gain_2000 FIND stage1mag AT=2000
+meas ac stage2_gain_2000 FIND stage2mag AT=2000
+meas ac stage3_gain_2000 FIND stage3mag AT=2000
+meas ac stage4_gain_2000 FIND stage4mag AT=2000
+meas ac stage5_gain_2000 FIND stage5mag AT=2000
+meas ac stage6_gain_2000 FIND stage6mag AT=2000
+meas ac out_gain_5000 FIND outmag AT=5000
+meas ac dry_gain_5000 FIND drymag AT=5000
+meas ac wet_gain_5000 FIND wetmag AT=5000
+meas ac stage0_gain_5000 FIND stage0mag AT=5000
+meas ac stage1_gain_5000 FIND stage1mag AT=5000
+meas ac stage2_gain_5000 FIND stage2mag AT=5000
+meas ac stage3_gain_5000 FIND stage3mag AT=5000
+meas ac stage4_gain_5000 FIND stage4mag AT=5000
+meas ac stage5_gain_5000 FIND stage5mag AT=5000
+meas ac stage6_gain_5000 FIND stage6mag AT=5000
+meas ac out_gain_10000 FIND outmag AT=10000
+meas ac dry_gain_10000 FIND drymag AT=10000
+meas ac wet_gain_10000 FIND wetmag AT=10000
+meas ac stage0_gain_10000 FIND stage0mag AT=10000
+meas ac stage1_gain_10000 FIND stage1mag AT=10000
+meas ac stage2_gain_10000 FIND stage2mag AT=10000
+meas ac stage3_gain_10000 FIND stage3mag AT=10000
+meas ac stage4_gain_10000 FIND stage4mag AT=10000
+meas ac stage5_gain_10000 FIND stage5mag AT=10000
+meas ac stage6_gain_10000 FIND stage6mag AT=10000
+quit
+.endc
+.options rshunt=1e12
+.end

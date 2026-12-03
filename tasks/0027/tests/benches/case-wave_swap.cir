@@ -1,0 +1,83 @@
+dual-lfo-envelope-control wave_swap
+.param POT_R13=0.5 POT_R34=0.5 POT_R14=0.5 POT_R35=0.5 RATE1=0.5 POT_R1=0.5 POT_R32=0.5 POT_R11=0.5 POT_R2=0.5 POT_R33=0.5 POT_R12=0.5 RATE2=0.7 WAVE1=1 WAVE2=0 DRONE1=1 DRONE2=1 TRIG_DELAY1=1 TRIG_DELAY2=2 TRIG_WIDTH1=0.2 TRIG_WIDTH2=0.4
+{{MODELS}}
+.include "{{DUT}}"
+XDUT 0 VCC VCF_ VCA_ Q_ OSC LFO1 LFO2 AD1 AD2 DUT
+.temp 25
+.options method=gear
+VPOWER VCC 0 PWL(0 0 1m 5)
+RLOADF VCF_ 0 100000
+RLOADA VCA_ 0 100000
+RLOADQ Q_ 0 100000
+RLOADO OSC 0 100000
+BREF_HALF REF_HALF 0 V=v(xdut.pcb_node_7)-2.5
+.meas tran ref_half AVG v(REF_HALF) FROM=.5 TO=6
+BREF_QUARTER REF_QUARTER 0 V=v(xdut.pcb_node_45)-1.25
+.meas tran ref_quarter AVG v(REF_QUARTER) FROM=.5 TO=6
+BNETX_FOLLOW NETX_FOLLOW 0 V=v(xdut.pcb_node_43)-v(xdut.pcb_node_7)
+.meas tran netx_follow AVG v(NETX_FOLLOW) FROM=.5 TO=6
+BWAVE1_ERR WAVE1_ERR 0 V=abs(v(LFO1)-v(xdut.pcb_node_4))
+.meas tran wave1_err AVG v(WAVE1_ERR) FROM=.5 TO=6
+.meas tran lfo1_period TRIG v(xdut.pcb_node_25) VAL=2.5 RISE=2 TARG v(xdut.pcb_node_25) VAL=2.5 RISE=3
+.meas tran lfo1_square_pp PP v(xdut.pcb_node_25) FROM=.5 TO=6
+.meas tran lfo1_triangle_pp PP v(xdut.pcb_node_4) FROM=.5 TO=6
+BENV1_FOLLOW ENV1_FOLLOW 0 V=v(AD1)-v(xdut.pcb_node_40)
+.meas tran env1_follow AVG v(ENV1_FOLLOW) FROM=.5 TO=6
+.meas tran env1_charged FIND v(AD1) AT=1.19
+.meas tran env1_later FIND v(AD1) AT=1.7
+.meas tran env1_decay_ratio PARAM='env1_later/env1_charged'
+.meas tran env1_decays PARAM='env1_charged-env1_later'
+BWAVE2_ERR WAVE2_ERR 0 V=abs(v(LFO2)-v(xdut.pcb_node_28))
+.meas tran wave2_err AVG v(WAVE2_ERR) FROM=.5 TO=6
+.meas tran lfo2_period TRIG v(xdut.pcb_node_28) VAL=2.5 RISE=2 TARG v(xdut.pcb_node_28) VAL=2.5 RISE=3
+.meas tran lfo2_square_pp PP v(xdut.pcb_node_28) FROM=.5 TO=6
+.meas tran lfo2_triangle_pp PP v(xdut.pcb_node_6) FROM=.5 TO=6
+BENV2_FOLLOW ENV2_FOLLOW 0 V=v(AD2)-v(xdut.pcb_node_41)
+.meas tran env2_follow AVG v(ENV2_FOLLOW) FROM=.5 TO=6
+.meas tran env2_charged FIND v(AD2) AT=2.39
+.meas tran env2_later FIND v(AD2) AT=2.9
+.meas tran env2_decay_ratio PARAM='env2_later/env2_charged'
+.meas tran env2_decays PARAM='env2_charged-env2_later'
+BMIX1_ERROR MIX1_ERROR 0 V=ternary_fcn(((v(xdut.pcb_node_14)+v(xdut.pcb_node_34)+v(xdut.pcb_node_15)+2*v(xdut.pcb_node_7)-4*v(xdut.pcb_node_45))>.2)&&((v(xdut.pcb_node_14)+v(xdut.pcb_node_34)+v(xdut.pcb_node_15)+2*v(xdut.pcb_node_7)-4*v(xdut.pcb_node_45))<4.8),abs(v(VCF_)-(v(xdut.pcb_node_14)+v(xdut.pcb_node_34)+v(xdut.pcb_node_15)+2*v(xdut.pcb_node_7)-4*v(xdut.pcb_node_45))),0)
+BMIX1_VALID MIX1_VALID 0 V=ternary_fcn(((v(xdut.pcb_node_14)+v(xdut.pcb_node_34)+v(xdut.pcb_node_15)+2*v(xdut.pcb_node_7)-4*v(xdut.pcb_node_45))>.2)&&((v(xdut.pcb_node_14)+v(xdut.pcb_node_34)+v(xdut.pcb_node_15)+2*v(xdut.pcb_node_7)-4*v(xdut.pcb_node_45))<4.8),1,0)
+.meas tran mix1_linear_error AVG v(MIX1_ERROR) FROM=.5 TO=6
+.meas tran mix1_linear_coverage AVG v(MIX1_VALID) FROM=.5 TO=6
+BMIX2_ERROR MIX2_ERROR 0 V=ternary_fcn(((0+v(xdut.pcb_node_20)+v(xdut.pcb_node_21)+2*v(xdut.pcb_node_7)-4*v(xdut.pcb_node_45))>.2)&&((0+v(xdut.pcb_node_20)+v(xdut.pcb_node_21)+2*v(xdut.pcb_node_7)-4*v(xdut.pcb_node_45))<4.8),abs(v(VCA_)-(0+v(xdut.pcb_node_20)+v(xdut.pcb_node_21)+2*v(xdut.pcb_node_7)-4*v(xdut.pcb_node_45))),0)
+BMIX2_VALID MIX2_VALID 0 V=ternary_fcn(((0+v(xdut.pcb_node_20)+v(xdut.pcb_node_21)+2*v(xdut.pcb_node_7)-4*v(xdut.pcb_node_45))>.2)&&((0+v(xdut.pcb_node_20)+v(xdut.pcb_node_21)+2*v(xdut.pcb_node_7)-4*v(xdut.pcb_node_45))<4.8),1,0)
+.meas tran mix2_linear_error AVG v(MIX2_ERROR) FROM=.5 TO=6
+.meas tran mix2_linear_coverage AVG v(MIX2_VALID) FROM=.5 TO=6
+BPOT_R1_ERR POT_R1_ERR 0 V=ternary_fcn(abs(v(xdut.pcb_node_42)-v(xdut.pcb_node_45))<.01,abs(v(xdut.pcb_node_14)-(((v(VCC))/5000.0+(0)/5000.0+v(xdut.pcb_node_45)/100000)/(1/5000.0+1/5000.0+1/100000))),0)
+.meas tran pot_r1_loaded_error AVG v(POT_R1_ERR) FROM=.5 TO=6
+BPOT_R32_ERR POT_R32_ERR 0 V=ternary_fcn(abs(v(xdut.pcb_node_42)-v(xdut.pcb_node_45))<.01,abs(v(xdut.pcb_node_34)-(((v(LFO1))/5000.0+(0)/5000.0+v(xdut.pcb_node_45)/100000)/(1/5000.0+1/5000.0+1/100000))),0)
+.meas tran pot_r32_loaded_error AVG v(POT_R32_ERR) FROM=.5 TO=6
+BPOT_R11_ERR POT_R11_ERR 0 V=ternary_fcn(abs(v(xdut.pcb_node_42)-v(xdut.pcb_node_45))<.01,abs(v(xdut.pcb_node_15)-(((v(AD1))/5000.0+(0)/5000.0+v(xdut.pcb_node_45)/100000)/(1/5000.0+1/5000.0+1/100000))),0)
+.meas tran pot_r11_loaded_error AVG v(POT_R11_ERR) FROM=.5 TO=6
+BPOT_R33_ERR POT_R33_ERR 0 V=ternary_fcn(abs(v(xdut.pcb_node_18)-v(xdut.pcb_node_45))<.01,abs(v(xdut.pcb_node_20)-(((v(LFO2))/5000.0+(0)/5000.0+v(xdut.pcb_node_45)/100000)/(1/5000.0+1/5000.0+1/100000))),0)
+.meas tran pot_r33_loaded_error AVG v(POT_R33_ERR) FROM=.5 TO=6
+BPOT_R12_ERR POT_R12_ERR 0 V=ternary_fcn(abs(v(xdut.pcb_node_18)-v(xdut.pcb_node_45))<.01,abs(v(xdut.pcb_node_21)-(((v(AD2))/5000.0+(v(xdut.pcb_node_43))/5000.0+v(xdut.pcb_node_45)/100000)/(1/5000.0+1/5000.0+1/100000))),0)
+.meas tran pot_r12_loaded_error AVG v(POT_R12_ERR) FROM=.5 TO=6
+.meas tran q_loaded_dc AVG v(Q_) FROM=.5 TO=6
+.meas tran vcf__min MIN v(VCF_) FROM=.5 TO=6
+.meas tran vcf__max MAX v(VCF_) FROM=.5 TO=6
+.meas tran vca__min MIN v(VCA_) FROM=.5 TO=6
+.meas tran vca__max MAX v(VCA_) FROM=.5 TO=6
+.meas tran osc_min MIN v(OSC) FROM=.5 TO=6
+.meas tran osc_max MAX v(OSC) FROM=.5 TO=6
+.meas tran drone_activity PP v(OSC) FROM=.5 TO=6
+BDRONE_LOOP_ERR DRONE_LOOP_ERR 0 V=ternary_fcn(((3*v(xdut.pcb_node_7)-v(xdut.pcb_node_35)-v(xdut.pcb_node_36))>.2)&&((3*v(xdut.pcb_node_7)-v(xdut.pcb_node_35)-v(xdut.pcb_node_36))<4.8)&&(v(OSC)>.2)&&(v(OSC)<4.8),abs(v(OSC)-(3*v(xdut.pcb_node_7)-v(xdut.pcb_node_35)-v(xdut.pcb_node_36))),0)
+BDRONE_LOOP_VALID DRONE_LOOP_VALID 0 V=ternary_fcn(((3*v(xdut.pcb_node_7)-v(xdut.pcb_node_35)-v(xdut.pcb_node_36))>.2)&&((3*v(xdut.pcb_node_7)-v(xdut.pcb_node_35)-v(xdut.pcb_node_36))<4.8)&&(v(OSC)>.2)&&(v(OSC)<4.8),1,0)
+.meas tran drone_linear_gain_error AVG v(DRONE_LOOP_ERR) FROM=.5 TO=6
+.meas tran drone_linear_coverage AVG v(DRONE_LOOP_VALID) FROM=.5 TO=6
+BILED1 ILED1 0 V=(v(xdut.pcb_node_4)-v(xdut.pcb_node_31))/470
+.meas tran led1_current MAX v(ILED1) FROM=.5 TO=6
+BILED2 ILED2 0 V=(v(xdut.pcb_node_6)-v(xdut.pcb_node_33))/470
+.meas tran led2_current MAX v(ILED2) FROM=.5 TO=6
+BILED3 ILED3 0 V=(v(AD1)-v(xdut.pcb_node_12))/470
+.meas tran led3_current MAX v(ILED3) FROM=.5 TO=6
+BILED4 ILED4 0 V=(v(AD2)-v(xdut.pcb_node_13))/470
+.meas tran led4_current MAX v(ILED4) FROM=.5 TO=6
+.meas tran supply_draw AVG i(VPOWER) FROM=.5 TO=6
+.meas tran finished FIND time AT=6
+.tran 0.0002 6.0004 0 0.0002
+.options rshunt=1e12
+.end

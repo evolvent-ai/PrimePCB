@@ -1,0 +1,24 @@
+Springverb nominal dry path and tank drive at 1 kHz, BATT 9V, effect engaged
+{{MODELS}}
+.include "{{DUT}}"
+XDUT IN SAP OUT SBO DK LEDA RING BATT TANKO TANKI DRY RV1W RV3A RV3W 0 SPRINGVERB
+VBATT BATT 0 9
+VIN IN 0 SIN(0 0.1 1k)
+RSWA IN SAP 0.05
+RSWB SBO OUT 0.05
+RSWL DK 0 0.05
+RLED LEDA DK 1meg
+RRING RING 0 0.05
+RTANKD TANKO 0 1.5k
+RTANKR TANKI 0 200
+RV1W1 DRY RV1W 0.1
+RV1T RV1W 0 50k
+RV3W1 RV3A RV3W 0.1
+RV3T RV3W 0 50k
+RLOAD OUT 0 1meg
+.tran 1u 160m 0 1u
+.meas tran vout_pp PP v(OUT) FROM=140m TO=160m
+.meas tran vtank_pp PP v(TANKO) FROM=140m TO=160m
+.meas tran dry_gain PARAM='vout_pp/0.2'
+.meas tran drive_gain PARAM='vtank_pp/0.2'
+.end

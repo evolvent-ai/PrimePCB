@@ -1,0 +1,97 @@
+volume_high completeactualPCBfrequencydoubler
+{{MODELS}}
+.param POT_VOLUME=0.75
+.include "{{DUT}}"
+XDUT VP 0 IN OUT DUT
+.temp 25
+.options method=gear
+VPLUS VP 0 PWL(0 9 1.78 9 1.8 9 1.800002 9)
+VIN IN 0 SIN(0 0.2 1000)
+RL OUT 0 100000
+Bout1c MON_out1c 0 V=v(OUT)*cos(6283.185307179586*time)
+Bout1s MON_out1s 0 V=v(OUT)*sin(6283.185307179586*time)
+Bout2c MON_out2c 0 V=v(OUT)*cos(12566.370614359172*time)
+Bout2s MON_out2s 0 V=v(OUT)*sin(12566.370614359172*time)
+Bout4c MON_out4c 0 V=v(OUT)*cos(25132.741228718343*time)
+Bout4s MON_out4s 0 V=v(OUT)*sin(25132.741228718343*time)
+Bbuf1c MON_buf1c 0 V=v(xdut.pcb_node_1)*cos(6283.185307179586*time)
+Bbuf1s MON_buf1s 0 V=v(xdut.pcb_node_1)*sin(6283.185307179586*time)
+Bbuf2c MON_buf2c 0 V=v(xdut.pcb_node_1)*cos(12566.370614359172*time)
+Bbuf2s MON_buf2s 0 V=v(xdut.pcb_node_1)*sin(12566.370614359172*time)
+Bbuf4c MON_buf4c 0 V=v(xdut.pcb_node_1)*cos(25132.741228718343*time)
+Bbuf4s MON_buf4s 0 V=v(xdut.pcb_node_1)*sin(25132.741228718343*time)
+Bbuf_not1c MON_buf_not1c 0 V=v(xdut.pcb_node_2)*cos(6283.185307179586*time)
+Bbuf_not1s MON_buf_not1s 0 V=v(xdut.pcb_node_2)*sin(6283.185307179586*time)
+Bbuf_not2c MON_buf_not2c 0 V=v(xdut.pcb_node_2)*cos(12566.370614359172*time)
+Bbuf_not2s MON_buf_not2s 0 V=v(xdut.pcb_node_2)*sin(12566.370614359172*time)
+Bbuf_not4c MON_buf_not4c 0 V=v(xdut.pcb_node_2)*cos(25132.741228718343*time)
+Bbuf_not4s MON_buf_not4s 0 V=v(xdut.pcb_node_2)*sin(25132.741228718343*time)
+Brect1c MON_rect1c 0 V=v(xdut.pcb_node_13)*cos(6283.185307179586*time)
+Brect1s MON_rect1s 0 V=v(xdut.pcb_node_13)*sin(6283.185307179586*time)
+Brect2c MON_rect2c 0 V=v(xdut.pcb_node_13)*cos(12566.370614359172*time)
+Brect2s MON_rect2s 0 V=v(xdut.pcb_node_13)*sin(12566.370614359172*time)
+Brect4c MON_rect4c 0 V=v(xdut.pcb_node_13)*cos(25132.741228718343*time)
+Brect4s MON_rect4s 0 V=v(xdut.pcb_node_13)*sin(25132.741228718343*time)
+.tran 2e-06 1.800002 0 2e-06
+.meas tran out1c AVG v(MON_out1c) FROM=1.78 TO=1.8
+.meas tran out1s AVG v(MON_out1s) FROM=1.78 TO=1.8
+.meas tran out2c AVG v(MON_out2c) FROM=1.78 TO=1.8
+.meas tran out2s AVG v(MON_out2s) FROM=1.78 TO=1.8
+.meas tran out4c AVG v(MON_out4c) FROM=1.78 TO=1.8
+.meas tran out4s AVG v(MON_out4s) FROM=1.78 TO=1.8
+.meas tran buf1c AVG v(MON_buf1c) FROM=1.78 TO=1.8
+.meas tran buf1s AVG v(MON_buf1s) FROM=1.78 TO=1.8
+.meas tran buf2c AVG v(MON_buf2c) FROM=1.78 TO=1.8
+.meas tran buf2s AVG v(MON_buf2s) FROM=1.78 TO=1.8
+.meas tran buf4c AVG v(MON_buf4c) FROM=1.78 TO=1.8
+.meas tran buf4s AVG v(MON_buf4s) FROM=1.78 TO=1.8
+.meas tran buf_not1c AVG v(MON_buf_not1c) FROM=1.78 TO=1.8
+.meas tran buf_not1s AVG v(MON_buf_not1s) FROM=1.78 TO=1.8
+.meas tran buf_not2c AVG v(MON_buf_not2c) FROM=1.78 TO=1.8
+.meas tran buf_not2s AVG v(MON_buf_not2s) FROM=1.78 TO=1.8
+.meas tran buf_not4c AVG v(MON_buf_not4c) FROM=1.78 TO=1.8
+.meas tran buf_not4s AVG v(MON_buf_not4s) FROM=1.78 TO=1.8
+.meas tran rect1c AVG v(MON_rect1c) FROM=1.78 TO=1.8
+.meas tran rect1s AVG v(MON_rect1s) FROM=1.78 TO=1.8
+.meas tran rect2c AVG v(MON_rect2c) FROM=1.78 TO=1.8
+.meas tran rect2s AVG v(MON_rect2s) FROM=1.78 TO=1.8
+.meas tran rect4c AVG v(MON_rect4c) FROM=1.78 TO=1.8
+.meas tran rect4s AVG v(MON_rect4s) FROM=1.78 TO=1.8
+.meas tran out_h1 PARAM='2*sqrt(out1c^2+out1s^2)'
+.meas tran out_h2 PARAM='2*sqrt(out2c^2+out2s^2)'
+.meas tran out_h4 PARAM='2*sqrt(out4c^2+out4s^2)'
+.meas tran buf_h1 PARAM='2*sqrt(buf1c^2+buf1s^2)'
+.meas tran buf_h2 PARAM='2*sqrt(buf2c^2+buf2s^2)'
+.meas tran buf_h4 PARAM='2*sqrt(buf4c^2+buf4s^2)'
+.meas tran buf_not_h1 PARAM='2*sqrt(buf_not1c^2+buf_not1s^2)'
+.meas tran buf_not_h2 PARAM='2*sqrt(buf_not2c^2+buf_not2s^2)'
+.meas tran buf_not_h4 PARAM='2*sqrt(buf_not4c^2+buf_not4s^2)'
+.meas tran rect_h1 PARAM='2*sqrt(rect1c^2+rect1s^2)'
+.meas tran rect_h2 PARAM='2*sqrt(rect2c^2+rect2s^2)'
+.meas tran rect_h4 PARAM='2*sqrt(rect4c^2+rect4s^2)'
+.meas tran out_dc AVG v(OUT) FROM=1.78 TO=1.8
+.meas tran bias_dc AVG v(xdut.pcb_node_14) FROM=1.78 TO=1.8
+.meas tran split_source_dc AVG v(xdut.pcb_node_1) FROM=1.78 TO=1.8
+.meas tran split_drain_dc AVG v(xdut.pcb_node_2) FROM=1.78 TO=1.8
+.meas tran splitter_antiphase PARAM='sqrt((buf1c+buf_not1c)^2+(buf1s+buf_not1s)^2)'
+.meas tran rectifier_fundamental_rejection PARAM='rect_h1/rect_h2'
+.meas tran output_fundamental_rejection PARAM='out_h1/out_h2'
+.meas tran input_current PP i(VIN) FROM=1.78 TO=1.8
+.meas tran supply AVG i(VPLUS) FROM=1.78 TO=1.8
+.meas tran finished FIND time AT=1.8
+.meas tran buf_lo MIN v(xdut.pcb_node_1) FROM=1.78 TO=1.8
+.meas tran buf_hi MAX v(xdut.pcb_node_1) FROM=1.78 TO=1.8
+.meas tran buf_not_lo MIN v(xdut.pcb_node_2) FROM=1.78 TO=1.8
+.meas tran buf_not_hi MAX v(xdut.pcb_node_2) FROM=1.78 TO=1.8
+.meas tran rect_lo MIN v(xdut.pcb_node_13) FROM=1.78 TO=1.8
+.meas tran rect_hi MAX v(xdut.pcb_node_13) FROM=1.78 TO=1.8
+.meas tran n7_lo MIN v(xdut.pcb_node_9) FROM=1.78 TO=1.8
+.meas tran n7_hi MAX v(xdut.pcb_node_9) FROM=1.78 TO=1.8
+.meas tran n8_lo MIN v(xdut.pcb_node_10) FROM=1.78 TO=1.8
+.meas tran n8_hi MAX v(xdut.pcb_node_10) FROM=1.78 TO=1.8
+.meas tran n9_lo MIN v(xdut.pcb_node_11) FROM=1.78 TO=1.8
+.meas tran n9_hi MAX v(xdut.pcb_node_11) FROM=1.78 TO=1.8
+.meas tran n11_lo MIN v(xdut.pcb_node_5) FROM=1.78 TO=1.8
+.meas tran n11_hi MAX v(xdut.pcb_node_5) FROM=1.78 TO=1.8
+.options rshunt=1e12
+.end

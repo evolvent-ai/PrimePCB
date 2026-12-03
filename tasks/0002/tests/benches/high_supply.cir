@@ -1,0 +1,44 @@
+Circuit simulation: high_supply
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 N18 N19 N13 N17 N12 N14 N8 N10 N4 N15 DUT
+.options rshunt=1e12 cshunt=1e-15 method=gear
+VPOWER VCC 0 PWL(0 0 1m 13.2)
+RLOAD0 VCC N18 10k
+RLOAD1 VCC N19 10k
+RLOAD2 VCC N13 10k
+RLOAD3 VCC N17 10k
+RLOAD4 VCC N12 10k
+RLOAD5 VCC N14 10k
+RLOAD6 VCC N8 10k
+RLOAD7 VCC N10 10k
+RLOAD8 VCC N4 10k
+RLOAD9 VCC N15 10k
+BTRUTH0 ERROR0 0 V=ternary_fcn(abs((v(xdut.pnode_R7_2)-v(xdut.pnode_C3_1)))>.1,abs(ternary_fcn(v(N18)>6.6,1,0)-ternary_fcn((v(xdut.pnode_R7_2)-v(xdut.pnode_C3_1))>0,1,0)),0)
+BTRUTH1 ERROR1 0 V=ternary_fcn(abs((v(xdut.pnode_R6_2)-v(xdut.pnode_C3_1)))>.1,abs(ternary_fcn(v(N19)>6.6,1,0)-ternary_fcn((v(xdut.pnode_R6_2)-v(xdut.pnode_C3_1))>0,1,0)),0)
+BTRUTH2 ERROR2 0 V=ternary_fcn(abs((v(xdut.pnode_R10_1)-v(xdut.pnode_C3_1)))>.1,abs(ternary_fcn(v(N13)>6.6,1,0)-ternary_fcn((v(xdut.pnode_R10_1)-v(xdut.pnode_C3_1))>0,1,0)),0)
+BTRUTH3 ERROR3 0 V=ternary_fcn(abs((v(xdut.pnode_R8_2)-v(xdut.pnode_C3_1)))>.1,abs(ternary_fcn(v(N17)>6.6,1,0)-ternary_fcn((v(xdut.pnode_R8_2)-v(xdut.pnode_C3_1))>0,1,0)),0)
+BTRUTH4 ERROR4 0 V=ternary_fcn(abs((v(xdut.pnode_R8_2)-v(xdut.pnode_C3_1)))>.1,abs(ternary_fcn(v(N12)>6.6,1,0)-ternary_fcn((v(xdut.pnode_R8_2)-v(xdut.pnode_C3_1))>0,1,0)),0)
+BTRUTH5 ERROR5 0 V=ternary_fcn(abs((v(xdut.pnode_R10_1)-v(xdut.pnode_C3_1)))>.1,abs(ternary_fcn(v(N14)>6.6,1,0)-ternary_fcn((v(xdut.pnode_R10_1)-v(xdut.pnode_C3_1))>0,1,0)),0)
+BTRUTH6 ERROR6 0 V=ternary_fcn(abs((v(xdut.pnode_R6_2)-v(xdut.pnode_C3_1)))>.1,abs(ternary_fcn(v(N8)>6.6,1,0)-ternary_fcn((v(xdut.pnode_R6_2)-v(xdut.pnode_C3_1))>0,1,0)),0)
+BTRUTH7 ERROR7 0 V=ternary_fcn(abs((v(xdut.pnode_R7_2)-v(xdut.pnode_C3_1)))>.1,abs(ternary_fcn(v(N10)>6.6,1,0)-ternary_fcn((v(xdut.pnode_R7_2)-v(xdut.pnode_C3_1))>0,1,0)),0)
+BTRUTH8 ERROR8 0 V=ternary_fcn(abs((v(xdut.pnode_R10_2)-v(xdut.pnode_C3_1)))>.1,abs(ternary_fcn(v(N4)>6.6,1,0)-ternary_fcn((v(xdut.pnode_R10_2)-v(xdut.pnode_C3_1))>0,1,0)),0)
+BTRUTH9 ERROR9 0 V=ternary_fcn(abs((v(xdut.pnode_R10_2)-v(xdut.pnode_C3_1)))>.1,abs(ternary_fcn(v(N15)>6.6,1,0)-ternary_fcn((v(xdut.pnode_R10_2)-v(xdut.pnode_C3_1))>0,1,0)),0)
+.tran 100u 3 0 100u uic
+.meas tran truth0 AVG v(ERROR0) FROM=.9 TO=3
+.meas tran truth1 AVG v(ERROR1) FROM=.9 TO=3
+.meas tran truth2 AVG v(ERROR2) FROM=.9 TO=3
+.meas tran truth3 AVG v(ERROR3) FROM=.9 TO=3
+.meas tran truth4 AVG v(ERROR4) FROM=.9 TO=3
+.meas tran truth5 AVG v(ERROR5) FROM=.9 TO=3
+.meas tran truth6 AVG v(ERROR6) FROM=.9 TO=3
+.meas tran truth7 AVG v(ERROR7) FROM=.9 TO=3
+.meas tran truth8 AVG v(ERROR8) FROM=.9 TO=3
+.meas tran truth9 AVG v(ERROR9) FROM=.9 TO=3
+.meas tran period TRIG v(xdut.pnode_R13_1) VAL=4.3999999999999995 FALL=2 TARG v(xdut.pnode_R13_1) VAL=4.3999999999999995 FALL=3
+.meas tran ramp_min MIN v(xdut.pnode_C3_1) FROM=.9 TO=3
+.meas tran ramp_max MAX v(xdut.pnode_C3_1) FROM=.9 TO=3
+.meas tran slow_min MIN v(xdut.pnode_C4_2) FROM=.9 TO=3
+.meas tran slow_max MAX v(xdut.pnode_C4_2) FROM=.9 TO=3
+.meas tran finished FIND time AT=3
+.end

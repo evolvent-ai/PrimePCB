@@ -1,0 +1,83 @@
+edge-triggered-jfet-sample-hold large_signal
+{{MODELS}}
+.include "{{DUT}}"
+XDUT 0 VN VP INPUT CLOCK OUT DUT
+.temp 27
+.options method=gear maxord=2 reltol=1e-4 abstol=1e-12 vntol=1e-7 itl1=1000 itl4=200 rshunt=1e12
+VPLUS VP 0 12
+VMINUS VN 0 -12
+VIN INPUT 0 PWL(0 0 0.0015 0 0.001501 4 0.0025 4 0.002501 -4)
+VCLK CLOCK_DRIVER 0 PULSE(0 5 0.001 20n 20n 0.0002 0.001)
+R_CLOCK_SOURCE CLOCK_DRIVER CLOCK 50
+RLOAD OUT 0 100000
+BFERR FOLLOWER_ERROR 0 V=v(xdut.pcb_node_2)-v(INPUT)
+BG VGS 0 V=v(xdut.pcb_node_5)-v(xdut.pcb_node_6)
+BD VDS 0 V=v(xdut.pcb_node_2)-v(xdut.pcb_node_6)
+BCM CMARGIN 0 V=12-max(abs(v(INPUT)),max(abs(v(xdut.pcb_node_6)),max(abs(v(xdut.pcb_node_12)),abs(v(xdut.pcb_node_11)))))
+BP POWER 0 V=v(VP)*(-i(VPLUS))+v(VN)*(-i(VMINUS))
+BI LOAD_CURRENT 0 V=abs(v(OUT)/100000)
+.tran 50n 0.0040001 0 50n
+.meas tran finished FIND time AT=0.004
+.meas tran follower_before_sample FIND v(FOLLOWER_ERROR) AT=0.00198
+.meas tran follower_after_input_step FIND v(FOLLOWER_ERROR) AT=0.0025210000000000002
+.meas tran gate_reverse_safe MIN v(VGS) FROM=0.001 TO=0.004
+.meas tran gate_forward_bounded MAX v(VGS) FROM=0.001 TO=0.004
+.meas tran channel_voltage_low MIN v(VDS) FROM=0.001 TO=0.004
+.meas tran channel_voltage_high MAX v(VDS) FROM=0.001 TO=0.004
+.meas tran opamp_input_headroom MIN v(CMARGIN) FROM=0.001 TO=0.004
+.meas tran mean_input_power AVG v(POWER) FROM=0.001 TO=0.004
+.meas tran output_current MAX v(LOAD_CURRENT) FROM=0.001 TO=0.004
+.meas tran sample_positive FIND v(OUT) AT=0.0020800000000000003
+.meas tran hold_after_input_change FIND v(OUT) AT=0.0029
+.meas tran sample_negative FIND v(OUT) AT=0.0030800000000000003
+.meas tran hold_negative FIND v(OUT) AT=0.0039
+.meas tran hold_drift PP v(OUT) FROM=0.0021 TO=0.0029
+.meas tran storage_positive FIND v(xdut.pcb_node_6) AT=0.0029
+.meas tran storage_negative FIND v(xdut.pcb_node_6) AT=0.0039
+.meas tran aperture_responds MAX v(xdut.pcb_node_1) FROM=0.002 TO=0.0020800000000000003
+.meas tran falling_edge_inactive MAX v(xdut.pcb_node_1) FROM=0.00221 TO=0.0029
+.meas tran f1_follow_min MIN v(FOLLOWER_ERROR) FROM=0.0001 TO=0.001
+.meas tran f1_follow_max MAX v(FOLLOWER_ERROR) FROM=0.0001 TO=0.001
+.meas tran f2_follow_min MIN v(FOLLOWER_ERROR) FROM=0.00108 TO=0.0015
+.meas tran f2_follow_max MAX v(FOLLOWER_ERROR) FROM=0.00108 TO=0.0015
+.meas tran f3_follow_min MIN v(FOLLOWER_ERROR) FROM=0.001521 TO=0.002
+.meas tran f3_follow_max MAX v(FOLLOWER_ERROR) FROM=0.001521 TO=0.002
+.meas tran f4_follow_min MIN v(FOLLOWER_ERROR) FROM=0.00208 TO=0.0025
+.meas tran f4_follow_max MAX v(FOLLOWER_ERROR) FROM=0.00208 TO=0.0025
+.meas tran f5_follow_min MIN v(FOLLOWER_ERROR) FROM=0.002521 TO=0.003
+.meas tran f5_follow_max MAX v(FOLLOWER_ERROR) FROM=0.002521 TO=0.003
+.meas tran f6_follow_min MIN v(FOLLOWER_ERROR) FROM=0.00308 TO=0.004
+.meas tran f6_follow_max MAX v(FOLLOWER_ERROR) FROM=0.00308 TO=0.004
+.meas tran h0_inact_min MIN v(xdut.pcb_node_1) FROM=0.0001 TO=0.00099
+.meas tran h0_inact_max MAX v(xdut.pcb_node_1) FROM=0.0001 TO=0.00099
+.meas tran h1_out_settle FIND v(OUT) AT=0.00108
+.meas tran h1_hold_settle FIND v(xdut.pcb_node_6) AT=0.00108
+.meas tran h1_out_min MIN v(OUT) FROM=0.00108 TO=0.0019999
+.meas tran h1_out_max MAX v(OUT) FROM=0.00108 TO=0.0019999
+.meas tran h1_out_pp PP v(OUT) FROM=0.00108 TO=0.0019999
+.meas tran h1_hold_min MIN v(xdut.pcb_node_6) FROM=0.00108 TO=0.0019999
+.meas tran h1_hold_max MAX v(xdut.pcb_node_6) FROM=0.00108 TO=0.0019999
+.meas tran h1_act_max MAX v(xdut.pcb_node_1) FROM=0.001 TO=0.00108
+.meas tran h1_inact_min MIN v(xdut.pcb_node_1) FROM=0.00108 TO=0.00199
+.meas tran h1_inact_max MAX v(xdut.pcb_node_1) FROM=0.00108 TO=0.00199
+.meas tran h2_out_settle FIND v(OUT) AT=0.00208
+.meas tran h2_hold_settle FIND v(xdut.pcb_node_6) AT=0.00208
+.meas tran h2_out_min MIN v(OUT) FROM=0.00208 TO=0.0029999
+.meas tran h2_out_max MAX v(OUT) FROM=0.00208 TO=0.0029999
+.meas tran h2_out_pp PP v(OUT) FROM=0.00208 TO=0.0029999
+.meas tran h2_hold_min MIN v(xdut.pcb_node_6) FROM=0.00208 TO=0.0029999
+.meas tran h2_hold_max MAX v(xdut.pcb_node_6) FROM=0.00208 TO=0.0029999
+.meas tran h2_act_max MAX v(xdut.pcb_node_1) FROM=0.002 TO=0.00208
+.meas tran h2_inact_min MIN v(xdut.pcb_node_1) FROM=0.00208 TO=0.00299
+.meas tran h2_inact_max MAX v(xdut.pcb_node_1) FROM=0.00208 TO=0.00299
+.meas tran h3_out_settle FIND v(OUT) AT=0.00308
+.meas tran h3_hold_settle FIND v(xdut.pcb_node_6) AT=0.00308
+.meas tran h3_out_min MIN v(OUT) FROM=0.00308 TO=0.004
+.meas tran h3_out_max MAX v(OUT) FROM=0.00308 TO=0.004
+.meas tran h3_out_pp PP v(OUT) FROM=0.00308 TO=0.004
+.meas tran h3_hold_min MIN v(xdut.pcb_node_6) FROM=0.00308 TO=0.004
+.meas tran h3_hold_max MAX v(xdut.pcb_node_6) FROM=0.00308 TO=0.004
+.meas tran h3_act_max MAX v(xdut.pcb_node_1) FROM=0.003 TO=0.00308
+.meas tran h3_inact_min MIN v(xdut.pcb_node_1) FROM=0.00308 TO=0.004
+.meas tran h3_inact_max MAX v(xdut.pcb_node_1) FROM=0.00308 TO=0.004
+.end

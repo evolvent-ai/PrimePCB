@@ -1,0 +1,111 @@
+{
+  "schema": "pcb-physical-v1",
+  "stackup_source": "board/template.kicad_pcb",
+  "existing_stackup": [],
+  "parameter_policy": "Use the declared nominal material, copper and via conditions; preserve any explicit CAD stackup.",
+  "qualification": {
+    "status": "APPROXIMATE"
+  },
+  "claim_scope": "Evaluate the driver loop, envelope detection and reference return under the stated operating cases.",
+  "parameter_status": "SOURCED_NOMINAL_DESIGN_CONDITIONS",
+  "declaration": "Nominal benchmark simulation conditions. Explicit CAD stackup takes priority.",
+  "parameter_sources": {
+    "file": "physical/sources.json",
+    "sha256": "86a27776a8133ee43a785bf2d89b32e436d4626cbac3bf9944e634df4b3f8b04"
+  },
+  "nominal_profile": {
+    "id": "demo-two-layer-nominal-v1",
+    "board_thickness_mm": 1.6,
+    "copper_thickness_mm": 0.035,
+    "dielectric_core_thickness_mm": 1.51,
+    "dielectric_epsilon_r": 4.5,
+    "via_plating_thickness_mm": 0.018,
+    "temperature_c": 27.0,
+    "reference_conductivity_s_per_m": 58000000.0,
+    "reference_temperature_c": 20,
+    "temperature_coefficient_per_c": 0.00393,
+    "conductivity_s_per_m": 56447139.20059173,
+    "minimum_plating_guaranteed": false
+  },
+  "unqualified_effects": [
+    "mutual_inductance",
+    "dielectric_loss",
+    "copper_roughness_loss",
+    "package_contact",
+    "multiport_reduction",
+    "transient_parity",
+    "thermal_ampacity"
+  ],
+  "dc_sheet_model": {
+    "schema": "pcb-dc-sheet-v1",
+    "stackup_basis": "SOURCED_NOMINAL_TASK_CONDITIONS",
+    "geometry_precision_mm": 1e-06,
+    "conductivity_s_per_m": 56447139.20059173,
+    "plating_thickness_mm": 0.018,
+    "drill_interpretation": "cad_finished_hole_nominal_plating_outward",
+    "contact_model": "uniform_surface_injection_equipotential_barrel_rings",
+    "layers": {
+      "F.Cu": {
+        "thickness_mm": 0.035,
+        "z_mm": 0.0
+      },
+      "B.Cu": {
+        "thickness_mm": 0.035,
+        "z_mm": 1.545
+      }
+    },
+    "qualification": "APPROXIMATE",
+    "limits": [
+      "Nominal DC transfer measurement, not actual operating-state current.",
+      "Uniform external pad surface injection and equipotential barrel rings need independent contact/spreading qualification.",
+      "Finished drill plus outward nominal average plating is an authored modelling convention, not a measured hole.",
+      "Copper midplane separation follows nominal dielectric core plus foil thickness; mask is outside the DC domain.",
+      "No thermal/ampacity, AC, RLC or package-effect qualification."
+    ]
+  },
+  "parasitic_model": {
+    "mode": "ENGINEERING_APPROXIMATION",
+    "schema": "pcb-engineering-rlc-v1",
+    "formula_version": "engineering-rlc-boundary-net-v7",
+    "frequency_max_hz": 2000000.0,
+    "included_effects": [
+      "dc_resistance",
+      "inductance",
+      "capacitance",
+      "via_barrel_contact",
+      "pad_contact"
+    ],
+    "excluded_effects": [
+      "mutual_inductance",
+      "dielectric_loss",
+      "copper_roughness_loss",
+      "package_contact",
+      "multiport_reduction",
+      "transient_parity",
+      "thermal_ampacity"
+    ],
+    "qualification_boundary": "Nominal interconnect model for the declared stackup and operating cases.",
+    "lumped_reduction": "authored_boundary_port_only",
+    "capacitance_area_basis": "actual_signal_reference_copper_overlap_with_quarter_signal_area_fallback",
+    "ideal_baseline": "same_case_zero_parasitic_netlist",
+    "impact_visibility_criterion": "abs(delta)>max(1e-9,abs(ideal)*1e-6)",
+    "spice_inductance_nets": [
+      "/DRIVE",
+      "/COIL1",
+      "/COIL2"
+    ],
+    "benchmark_impact": {
+      "minimum_acceptance_span_fraction": 0.01,
+      "minimum_meaningful_absolute_delta": 1e-09,
+      "scoring_role": "comparison evidence; independent structural and functional acceptance",
+      "normalization": "finite two-sided acceptance interval; no relative-to-zero shortcut"
+    },
+    "conductor_aggregation": "Union collinear and cocircular same-width traces per net and layer; subtract pad and plane coverage; count each via barrel once.",
+    "inductance_equations": {
+      "trace": "2e-7*l_m*(ln(max(1,2*l_m/(w_m+t_m)))+0.2235*(w_m+t_m)/l_m+0.5) H",
+      "via": "0.2*h_mm*(ln(max(1,4*h_mm/d_mm))+1) nH",
+      "source": "Analog Devices, High-Speed Printed Circuit Board Layout, equations 2 and 3",
+      "scope": "Partial self-inductance with short-segment logarithm clamp; mutual and return-path coupling excluded."
+    }
+  }
+}

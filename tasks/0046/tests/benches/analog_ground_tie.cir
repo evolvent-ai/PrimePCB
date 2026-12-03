@@ -1,0 +1,18 @@
+smartknob strain readout analog_ground_tie
+{{MODELS}}
+.include "{{DUT}}"
+XDUT V33 0 SCK DOUT EXC SP SN AGND DUT
+.options rshunt=1e12 method=gear
+VPOWER V33 0 PWL(0 0 10u 3.3)
+.temp 27
+.options reltol=.0001 abstol=1n
+ROUT DOUT 0 100k
+COUT DOUT 0 20p
+RSHUNT SP AGND 100k
+VSCK SCK 0 0
+.meas tran ground_offset FIND v(AGND) AT=55m
+.meas tran supply FIND i(VPOWER) AT=55m
+.meas tran supply_current PARAM='-supply'
+.tran 2u 0.056 0 2e-05 uic
+.meas tran finished FIND time AT=0.056
+.end

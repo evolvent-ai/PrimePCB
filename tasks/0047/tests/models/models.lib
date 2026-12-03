@@ -1,0 +1,43 @@
+* Functional models for os-000599 springverb. Basis: work/evidence/model-basis.txt
+* TL072 dual op amp, DIP-8 pin order 1 OUT1 2 IN1- 3 IN1+ 4 V- 5 IN2+ 6 IN2- 7 OUT2 8 V+
+.subckt TL072_DIP8 1 2 3 4 5 6 7 8
+XA 3 2 8 4 1 TL07X_CH
+XB 5 6 8 4 7 TL07X_CH
+.ends TL072_DIP8
+* Per channel: 1e12 input, GBW ~3MHz single pole (gm 1e-3, 2e8, 53p), slew limited by 0.69mA/53p ~13V/us,
+* output swing to rails -1.5V, 50 ohm output, quiescent ~1.4mA modeled resistively at 18V total supply
+.subckt TL07X_CH INP INN VCC VEE OUT
+RIN INP INN 1e12
+CIN INP INN 3p
+B1 0 N1 I=max(min(1e-3*v(INP,INN),0.69e-3),-0.69e-3)
+R1 N1 0 2e8
+C1 N1 0 53p
+BO N2 0 V=max(min(v(N1),v(VCC)-1.5),v(VEE)+1.5)
+RO N2 OUT 50
+RQ VCC VEE 12.9k
+.ends TL07X_CH
+* MAX1044 switched-capacitor inverter, DIP-8 pin order 1 BOOST 2 CAP+ 3 GND 4 CAP- 5 VOUT 6 LV 7 OSC 8 V+
+* 10kHz non-overlapping two-phase clock, charge phase first; 15 ohm switches; leak resistors keep nodes defined
+.subckt MAX1044_DIP8 1 2 3 4 5 6 7 8
+R1 1 3 1e9
+R6 6 3 1e9
+R7 7 3 1e9
+RL2 2 3 1e9
+RL4 4 3 1e9
+RL5 5 3 1e9
+VCK1 CK1 3 PULSE(1 0 48u 0.2u 0.2u 50u 100u)
+VCK2 CK2 3 PULSE(0 1 50u 0.2u 0.2u 48u 100u)
+S1 8 2 CK1 3 SWM
+S2 4 3 CK1 3 SWM
+S3 2 3 CK2 3 SWM
+S4 4 5 CK2 3 SWM
+RQ 8 3 300k
+.model SWM SW(Ron=15 Roff=1e9 Vt=0.5 Vh=0)
+.ends MAX1044_DIP8
+* RV2 Bourns 3266W 500k trimmer, pads 1 CW end, 2 wiper, 3 CCW end; wiper set at pad-1 end (max drive gain, basis requirements REQ_DRIVE_GAIN)
+.subckt POT_RV2_500K 1 2 3
+RTRK 1 3 500k
+RWIP 2 1 1
+.ends POT_RV2_500K
+* 2N3905 PNP, TO-92 E-B-C; SPICE order C B E
+.model Q2N3905 PNP(Is=650.6e-18 Xti=3 Eg=1.11 Vaf=115.7 Bf=150 Ne=1.5 Ise=54.81e-15 Ikf=0.1078 Xtb=1.5 Br=3.563 Nc=2 Rc=2.5 Cjc=6.083p Mjc=0.3333 Vjc=0.75 Fc=0.5 Cje=4.493p Mje=0.2593 Vje=0.75 Tr=10n Tf=181.2p Rb=10)

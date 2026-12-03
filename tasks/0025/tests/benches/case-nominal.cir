@@ -1,0 +1,35 @@
+floating-balanced-cable-driver nominal
+{{MODELS}}
+.include "{{DUT}}"
+XDUT 0 VN VP INPUT CHASSIS OUTM OUTP DUT
+.temp 27
+.options method=trap
+VPLUS VP 0 12
+VMINUS VN 0 -12
+VIN INPUT 0 SIN(0 1 1000)
+RLOAD OUTP OUTM 600
+RBIASP OUTP 0 100k
+RBIASM OUTM 0 100k
+CCABLEP OUTP CHASSIS 100p
+CCABLEM OUTM CHASSIS 100p
+BD DIFF 0 V=v(OUTP)-v(OUTM)
+BC COMMON 0 V=(v(OUTP)+v(OUTM))/2
+BIP IP 0 V=abs((v(xdut.x_l2.w)-v(OUTP))/5)
+BIM IM 0 V=abs((v(xdut.x_l1.w)-v(OUTM))/5)
+BPD POWER 0 V=v(VP)*(-i(VPLUS))+v(VN)*(-i(VMINUS))
+.tran 5e-07 0.010001 0 5e-07
+.meas tran finished FIND time AT=0.01
+.meas tran differential_pp PP v(DIFF) FROM=0.008 TO=0.01
+.meas tran positive_phase FIND v(DIFF) AT=0.00825
+.meas tran negative_phase FIND v(DIFF) AT=0.00875
+.meas tran differential_offset AVG v(DIFF) FROM=0.008 TO=0.01
+.meas tran common_mode_offset AVG v(COMMON) FROM=0.008 TO=0.01
+.meas tran positive_coil_current MAX v(IP) FROM=0.008 TO=0.01
+.meas tran negative_coil_current MAX v(IM) FROM=0.008 TO=0.01
+.meas tran board_input_power AVG v(POWER) FROM=0.008 TO=0.01
+.meas tran chassis_bond_voltage MAX v(CHASSIS) FROM=0.008 TO=0.01
+.meas tran output_balance PP v(COMMON) FROM=0.008 TO=0.01
+.meas tran outp_swing PP v(OUTP) FROM=0.008 TO=0.01
+.meas tran outm_swing PP v(OUTM) FROM=0.008 TO=0.01
+.options rshunt=1e12
+.end

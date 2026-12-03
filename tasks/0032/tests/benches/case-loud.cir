@@ -1,0 +1,37 @@
+loud full actualPCB envelope-controlledresonancefilter
+{{MODELS}}
+.param POT_RV1=0.2
+.include "{{DUT}}"
+XDUT VP 0 IN OUT DUT
+.temp 25
+.options method=gear numdgt=10
+VP VP 0 9
+VIN IN 0 SIN(0 0.4 150)
+RL OUT 0 100000
+.tran 5e-06 3.000005 0 5e-06
+.meas tran finished FIND time AT=3
+.meas tran buffer_pp PP v(xdut.pcb_node_2) FROM=2.933333333333333 TO=3
+.meas tran vb AVG v(xdut.pcb_node_19) FROM=2.933333333333333 TO=3
+.meas tran out_dc AVG v(OUT) FROM=2.933333333333333 TO=3
+.meas tran out_pp PP v(OUT) FROM=2.933333333333333 TO=3
+.meas tran envelope_drop AVG v(xdut.pcb_node_19) FROM=2.933333333333333 TO=3
+.meas tran envelope AVG v(xdut.pcb_node_3) FROM=2.933333333333333 TO=3
+.meas tran control_bias AVG v(xdut.pcb_node_1) FROM=2.933333333333333 TO=3
+.meas tran bias_current AVG i(v.xdut.x_u2.vbias_a) FROM=2.933333333333333 TO=3
+.meas tran rectified_drop PARAM='vb-envelope'
+.meas tran envelope_ripple PP v(xdut.pcb_node_3) FROM=2.933333333333333 TO=3
+.meas tran current_control PARAM='bias_current-1.5199999999999998e-05'
+.meas tran buf_min MIN v(xdut.pcb_node_2) FROM=2.933333333333333 TO=3
+.meas tran buf_max MAX v(xdut.pcb_node_2) FROM=2.933333333333333 TO=3
+.meas tran filter_out_min MIN v(xdut.pcb_node_4) FROM=2.933333333333333 TO=3
+.meas tran filter_out_max MAX v(xdut.pcb_node_4) FROM=2.933333333333333 TO=3
+.meas tran envelope_min MIN v(xdut.pcb_node_3) FROM=2.933333333333333 TO=3
+.meas tran envelope_max MAX v(xdut.pcb_node_3) FROM=2.933333333333333 TO=3
+.meas tran ota_out_min MIN v(xdut.pcb_node_17) FROM=2.933333333333333 TO=3
+.meas tran ota_out_max MAX v(xdut.pcb_node_17) FROM=2.933333333333333 TO=3
+.meas tran ota_in_min MIN v(xdut.pcb_node_16) FROM=2.933333333333333 TO=3
+.meas tran ota_in_max MAX v(xdut.pcb_node_16) FROM=2.933333333333333 TO=3
+.meas tran abc_min MIN v(xdut.pcb_node_1) FROM=2.933333333333333 TO=3
+.meas tran abc_max MAX v(xdut.pcb_node_1) FROM=2.933333333333333 TO=3
+.options rshunt=1e12
+.end

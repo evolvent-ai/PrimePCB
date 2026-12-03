@@ -1,0 +1,34 @@
+transfer_nominal actualPCB DCfoldtransfer
+{{MODELS}}
+.param POT_RV5=0 POT_RV6=.5 POT_RV90=0.17
+.include "{{DUT}}"
+XDUT VP 0 VN IN CV OUT DUT
+VP VP 0 12
+VN VN 0 -12
+VCV CV 0 0
+VIN IN 0 0
+RL OUT 0 100000
+.temp 25
+.options numdgt=10
+.dc VIN 0 2.8 .025
+.meas dc finished FIND v(IN) AT=2.75
+.meas dc transfer_0 FIND v(OUT) AT=0.1
+.meas dc transfer_1 FIND v(OUT) AT=0.2
+.meas dc transfer_2 FIND v(OUT) AT=0.3
+.meas dc transfer_3 FIND v(OUT) AT=0.4
+.meas dc transfer_4 FIND v(OUT) AT=0.5
+.meas dc transfer_5 FIND v(OUT) AT=0.65
+.meas dc transfer_6 FIND v(OUT) AT=0.75
+.meas dc transfer_7 FIND v(OUT) AT=0.95
+.meas dc transfer_8 FIND v(OUT) AT=1.05
+.meas dc transfer_9 FIND v(OUT) AT=1.25
+.meas dc transfer_10 FIND v(OUT) AT=1.35
+.meas dc transfer_11 FIND v(OUT) AT=1.6
+.meas dc transfer_12 FIND v(OUT) AT=1.75
+.meas dc transfer_13 FIND v(OUT) AT=1.95
+.meas dc transfer_14 FIND v(OUT) AT=2.1
+.meas dc transfer_15 FIND v(OUT) AT=2.5
+.meas dc transfer_16 FIND v(OUT) AT=2.675
+.meas dc transfer_17 FIND v(OUT) AT=2.75
+.options rshunt=1e12
+.end

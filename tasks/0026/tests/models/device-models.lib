@@ -1,0 +1,92 @@
+* Independent nominal functional OPA171 model; not a TI manufacturer macro.
+* Finite A0=120 dB, GBW=3 MHz, SR=1.5 V/us, Iq=475 uA/channel.
+* Nominal offset=250 uV, input bias=8 pA, Rout=40 ohm inside feedback.
+* 27 C only. Noise, temperature drift, detailed overload recovery are excluded.
+.subckt OPA171 INP INN VCC VEE OUT
+.param A0=1MEG GBW=3MEG GM=1m SR=1.5MEG
+.param RD={A0/GM} CD={GM/(6.283185307179586*GBW)} ILIM={SR*CD}
+EMID MID VEE VCC VEE .5
+IBP INP VEE 8p
+IBN INN VEE 8p
+RIP INP INN 1t
+CIP INP INN 3p
+IQ VCC VEE 475u
+BGIN MID DOM I={ILIM*tanh(GM*(v(INP,INN)+250u)/ILIM)}
+RDOM DOM MID {RD}
+CDOM DOM MID {CD}
+BUP VCC OUT I={max(0,min(.025,(min(v(VCC)-.05,max(v(VEE)+.05,v(DOM)))-v(OUT))/40))}
+BDN OUT VEE I={max(0,min(.025,(v(OUT)-min(v(VCC)-.05,max(v(VEE)+.05,v(DOM))))/40))}
+VHI HI VCC -.05
+VLO LO VEE .05
+DH DOM HI DANTI
+DL LO DOM DANTI
+.model DANTI D(is=1e-15 n=.1)
+.ends OPA171
+* MMBFJ309LT1G functional N-channel JFET model (impl r10)
+* Independently authored from public datasheet limits (onsemi MMBFJ309LT1):
+*   IDSS 12..30 mA, VGS(off) -1..-4 V, gfs 8..18 mS, Ciss <= 5 pF, Crss <= 2.5 pF,
+*   IGSS <= 1 nA. Level-1 Shichman-Hodges parameters chosen by the task author.
+* License: CC0-1.0. Nominal 27 C functional model; no PVT/noise claims.
+.MODEL mmbfj309_cc0 njf
++VTO=-1.8 BETA=0.006 LAMBDA=0.02 RD=0.2 RS=0.2 IS=1e-12
++CGS=4.5e-12 CGD=2.2e-12 PB=1.0 FC=0.5
+
+***********************************************************
+*
+* 1N4148
+*
+* Nexperia
+*
+* High-speed diodes
+* IFmax = 200mA
+* VRmax = 100V
+* VFmax = 1V      @ IF = 10mA
+* IRmax = 25nA    @ VR = 20V
+*
+*
+*
+* Package pinning does not match Spice model pinning.
+* Package: SOD27 (DO-35)
+*
+* Package Pin 1: Cathode
+* Package Pin 2: Anode
+*
+*
+*
+* Extraction date (week/year): #
+* Simulator: PSPICE
+*
+***********************************************************
+*
+* The resistor R1 does not reflect
+* a physical device. Instead it
+* improves modeling in the reverse
+* mode of operation.
+*
+.SUBCKT 1N4148 1 2
+R1 1 2 5.827E+9
+D1 1 2 1N4148
+*
+.MODEL 1N4148 D
++ IS = 4.352E-9
++ N = 1.906
++ BV = 110
++ IBV = 0.0001
++ RS = 0.6458
++ CJO = 7.048E-13
++ VJ = 0.869
++ M = 0.03
++ FC = 0.5
++ TT = 3.48E-9
+.ENDS
+*
+.SUBCKT OPA4171_PACKAGE 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+XA 3 2 4 11 1 OPA171
+XB 5 6 4 11 7 OPA171
+XC 10 9 4 11 8 OPA171
+XD 12 13 4 11 14 OPA171
+.ENDS
+.SUBCKT MMBFJ309_PACKAGE D S G
+JCORE D G S mmbfj309_cc0
+RGLEAK G S 1e12
+.ENDS

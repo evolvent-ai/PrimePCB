@@ -1,0 +1,21 @@
+smartknob strain readout input_filter
+{{MODELS}}
+.include "{{DUT}}"
+XDUT V33 0 SCK DOUT EXC SP SN AGND DUT
+.options rshunt=1e12 method=gear
+VPOWER V33 0 PWL(0 0 10u 3.3)
+.temp 27
+.options reltol=.0001 abstol=1n
+ROUT DOUT 0 100k
+COUT DOUT 0 20p
+VSCK SCK 0 0
+BINJ INJ 0 V=0.01*sin(2*3.141592653589793*20000*time)*ternary_fcn(time>55m,1,0)
+RINJ INJ SP 10k
+BDIN DIN 0 V=v(xdut.pcb_node_4)-v(xdut.pcb_node_3)
+BDPORT DPORT 0 V=v(SP)-v(SN)
+.meas tran din_pp PP v(DIN) FROM=58m TO=60m
+.meas tran dport_pp PP v(DPORT) FROM=58m TO=60m
+.meas tran filter_ratio PARAM='din_pp/dport_pp'
+.tran 2u 0.06 0 5e-07 uic
+.meas tran finished FIND time AT=0.06
+.end

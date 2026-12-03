@@ -1,0 +1,9 @@
+* BS170 N-channel enhancement MOSFET, TO-92 pins 1=D 2=G 3=S
+* Built by hand from typical onsemi BS170 datasheet values (onsemi BS170-D datasheet):
+* VGS(th) 0.8-3.0 V (typ 2.1 V); RDS(on) typ 1.2 ohm at 10 V; Ciss typ 24 pF.
+* Not a vendor model. Fitted to datasheet values, not to this circuit's outputs.
+* Subcircuit pin order: 1=D 2=G 3=S (physical TO-92 pad order)
+.subckt BS170 D G S
+M1 D G S BS170_VD
+.model BS170_VD VDMOS(Vto=2.1 Kp=0.25 Rd=0.5 Rs=0.3 Rg=10 lambda=0.01 Cgdmax=20p Cgdmin=3p Cgs=24p Cjo=20p Is=1e-13 Rb=0.5 ksubthres=0.1)
+.ends BS170

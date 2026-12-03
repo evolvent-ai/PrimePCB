@@ -1,0 +1,16 @@
+dual-source-ideal-diode source_handover
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 BACKUP OUT DUT
+.options rshunt=1e12 method=gear
+VPOWER VCC 0 PWL(0 5 1m 5 1.01m 4.0 3m 4.0 3.01m 5)
+VBACK BACKUP 0 4.8
+RLOAD OUT 0 20
+.tran 1u 5m 0 1u
+.meas tran output_backup_interval AVG v(OUT) FROM=2m TO=2.9m
+.meas tran output_restored AVG v(OUT) FROM=4m TO=5m
+.meas tran minimum_handover_voltage MIN v(OUT) FROM=.9m TO=3.2m
+.meas tran backfeed_after_handover MAX i(VPOWER) FROM=2m TO=2.9m
+.meas tran output_ripple PP v(OUT) FROM=4m TO=5m
+.meas tran finished FIND time AT=5m
+.end

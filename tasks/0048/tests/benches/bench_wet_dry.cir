@@ -1,0 +1,21 @@
+* Main function, channel A: water bridging J1 pins 1-2 pulls OUT (J2 pin 8) low; a dry probe leaves OUT high
+{{MODELS}}
+.include "{{DUT}}"
+VCC vcc 0 DC 3.3
+XDUT vcc 0 out probe outb probeb DUT
+* water across the J1 terminals (probe <-> +3.3V): 100k while wet, 1T while dry; channel B probe open
+VCTL ctl 0 PULSE(0 1 1m 1u 1u 5m 100m)
+SW vcc probe ctl 0 SWATER
+.model SWATER sw(vt=0.5 vh=0.1 ron=100k roff=1e12)
+.tran 10u 40m
+* dry before 1 ms: expect OUT > 3.2 V (only leakage through R1)
+.measure tran vout_dry FIND v(out) AT=0.9m
+* wet: gate ~3.27 V, drain sinks about 1.5 mA through 2k2; expect OUT < 0.3 V
+.measure tran vout_wet FIND v(out) AT=5m
+* the other channel must not respond to water on this one
+.measure tran voutb_idle FIND v(outb) AT=5m
+* water removed at 6 ms: gate decays with tau = R2*C1 = 10 ms
+* expected release = 10ms*ln(3.27/Vth): 0.86 ms at Vth=3.0 V, 14 ms at Vth=0.8 V
+.measure tran t_release TRIG v(ctl) VAL=0.5 FALL=1 TARG v(out) VAL=1.65 RISE=1
+.options method=trap reltol=1e-4 abstol=1e-12 vntol=1e-7 itl1=1000 itl4=200 rshunt=1e12
+.end

@@ -1,0 +1,252 @@
+* Full-pin device models and package wrappers. Manufacturer versus independently authored functional-model provenance and scope are stated in each model and profile.
+* TL072 OPERATIONAL AMPLIFIER "MACROMODEL" SUBCIRCUIT
+* CREATED USING PARTS RELEASE 4.01 ON 06/16/89 AT 13:08
+* (REV N/A)      SUPPLY VOLTAGE: +/-15V
+* CONNECTIONS:   NON-INVERTING INPUT
+*                | INVERTING INPUT
+*                | | POSITIVE POWER SUPPLY
+*                | | | NEGATIVE POWER SUPPLY
+*                | | | | OUTPUT
+*                | | | | |
+.SUBCKT TL072    1 2 3 4 5
+*
+  C1   11 12 3.498E-12
+  C2    6  7 15.00E-12
+  DC    5 53 DX
+  DE   54  5 DX
+  DLP  90 91 DX
+  DLN  92 90 DX
+  DP    4  3 DX
+  EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+  FB    7 99 POLY(5) VB VC VE VLP VLN 0 4.715E6 -5E6 5E6 5E6 -5E6
+  GA    6  0 11 12 282.8E-6
+  GCM   0  6 10 99 8.942E-9
+  ISS   3 10 DC 195.0E-6
+  HLIM 90  0 VLIM 1K
+  J1   11  2 10 JX
+  J2   12  1 10 JX
+  R2    6  9 100.0E3
+  RD1   4 11 3.536E3
+  RD2   4 12 3.536E3
+  RO1   8  5 150
+  RO2   7 99 150
+  RP    3  4 2.143E3
+  RSS  10 99 1.026E6
+  VB    9  0 DC 0
+  VC    3 53 DC 2.200
+  VE   54  4 DC 2.200
+  VLIM  7  8 DC 0
+  VLP  91  0 DC 25
+  VLN   0 92 DC 25
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=15.00E-12 BETA=270.1E-6 VTO=-1)
+.ENDS
+
+* Explicit TI10-tap threshold correction to Holger Vogt BSD functional model; original retained.
+* LM3914 Bar/dot display driver
+* V3.1
+* Based on data sheet from https://www.ti.com/lit/ds/symlink/lm3914.pdf
+* Copyright: Holger Vogt
+* Modified BSD license
+* adapted for ngspice
+
+* Model development started by by Geoff Western.
+* (see https://www.electro-tech-online.com/threads/simulation-model-for-the-lm3915-logarithmic-bar-dot-display-driver.134305/)
+
+* D1 V- V+ Rlo Sig Rhi Ref Adj Mode D10 D9 D8 D7 D6 D5 D4 D3 D2
+.subckt lm3914  L1 V- V+ Rlo Sig Rhi Ref Adj Mode L10 L9 L8 L7 L6 L5 L4 L3 L2
+
+* see Fig. 14 of data sheet: B source drives base of bip devices, 50 Ohm series
+* resistance in emitter line (output see Fig. 13 of data sheet),
+* so to avoid any current source at an output terminal (may lead to totally unrealistic
+* results or errors if e.g. terminal is left open).
+* Comparator C1 (Fig. 14) is integrated into the B source.
+* Comparator C2 is extra.
+* -12u at source B1 are addding approx. 120u according to manual p. 10 last section.
+* This current will start only when D2 is switched on.
+* node Mode: reference against V+ − 100mV:
+* V+ for Bar mode.
+* 200mV below V+ (or open circuit) for dot mode.
+* Thermal modelling has been added
+
+* missing: true dynamic behaviour (not detailed in data sheet)
+* missing: smooth 1 mV overlap between LEDs
+
+B1 LB1 V- I=i(Vmref)*(V(dvin)>V(dv))*((V(dvin)<(2*V(dv)+1m))||(V(Mode)+0.1>=V(v+))) - 12u * (V(dvin) > 2*V(dv))
+Q1 L1 LB1 LE1 QP
+R1 LE1 V- 50
+B2 LB2 V- I=i(Vmref)*(V(dvin)>2*V(dv))*((V(dvin)<3*V(dv)+1m)||(V(Mode)+0.1>=V(v+)))
+Q2 L2 LB2 LE2 QP
+R2 LE2 V- 50
+B3 LB3 V- I=i(Vmref)*(V(dvin)>3*V(dv))*((V(dvin)<4*V(dv)+1m)||(V(Mode)+0.1>=V(v+)))
+Q3 L3 LB3 LE3 QP
+R3 LE3 V- 50
+B4 LB4 V- I=i(Vmref)*(V(dvin)>4*V(dv))*((V(dvin)<5*V(dv)+1m)||(V(Mode)+0.1>=V(v+)))
+Q4 L4 LB4 LE4 QP
+R4 LE4 V- 50
+B5 LB5 V- I=i(Vmref)*(V(dvin)>5*V(dv))*((V(dvin)<6*V(dv)+1m)||(V(Mode)+0.1>=V(v+)))
+Q5 L5 LB5 LE5 QP
+R5 LE5 V- 50
+B6 LB6 V- I=i(Vmref)*(V(dvin)>6*V(dv))*((V(dvin)<7*V(dv)+1m)||(V(Mode)+0.1>=V(v+)))
+Q6 L6 LB6 LE6 QP
+R6 LE6 V- 50
+B7 LB7 V- I=i(Vmref)*(V(dvin)>7*V(dv))*((V(dvin)<8*V(dv)+1m)||(V(Mode)+0.1>=V(v+)))
+Q7 L7 LB7 LE7 QP
+R7 LE7 V- 50
+B8 LB8 V- I=i(Vmref)*(V(dvin)>8*V(dv))*((V(dvin)<9*V(dv)+1m)||(V(Mode)+0.1>=V(v+)))
+Q8 L8 LB8 LE8 QP
+R8 LE8 V- 50
+B9 LB9 V- I=i(Vmref)*(V(dvin)>9*V(dv))*((V(dvin)<10*V(dv)+1m)||(V(Mode)+0.1>=V(v+)))
+Q9 L9 LB9 LE9 QP
+R9 LE9 V- 50
+B10 LB10 V- I=i(Vmref)*(V(dvin)>10*V(dv))
+Q10 L10 LB10 LE10 QP
+R10 LE10 V- 50
+
+* input circuit, p. 8
+Rsig sig sigint 20k
+Dsig v- sigint D
+* additional clamping against positive overvoltage
+Dsi2 sigint vmax D
+VDsi2max vmax v- 35
+* Input resistor (100nA at 20 V)
+Rinp sigint V- 200Meg
+
+B12 dvin 0 V=v(sigint)-v(rlo)
+B13 dv 0 V=(v(rhi)-v(rlo))/10
+
+Rladder Rhi Rlo 12k
+
+* Comparator C2 (Fig. 14)
+BC2 C2 V- V = ternary_fcn(V(L9) - 0.9 > v(Mode), 0, V(v+,v-))
+DC2 LB10 C2 D
+
+* power consumption and die temperature rise tj
+* emulate standby supply current (5V 2.4mA, 20V 6.1mA typ)
+* use a pnp tansistor in saturation
+Qload Vp qld ve1 QAmod
+RLE1 ve1 v+ 50
+* base current for the transistor with gain 10, linear interpolation
+BLoad qld v+ I = (2.4m + 2.5e-4 * (V(v+,v-) - 5))/10
+
+* add supply current due to reference loading (p. 11, first section)
+* use a pnp tansistor in saturation
+Qload2 Vp qld2 ve2 QBmod
+RLE2 ve2 v+ 50
+* base current for the transistor with gain 40
+BAdj qld2 v+ I = -i(Vmref)/10
+Vpmeas vp v- 0
+
+* add all power dissipated
+* internal power
+BPint pges pd1 v = i(Vpmeas) * V(v+, v-)
+* power per diode driver
+BPD1 pd1 pd2 v = 0.91 * V(LE1, V-) / 50 * V(L1, v-)
+BPD2 pd2 pd3 v = 0.91 * V(LE2, V-) / 50 * V(L2, v-)
+BPD3 pd3 pd4 v = 0.91 * V(LE3, V-) / 50 * V(L3, v-)
+BPD4 pd4 pd5 v = 0.91 * V(LE4, V-) / 50 * V(L4, v-)
+BPD5 pd5 pd6 v = 0.91 * V(LE5, V-) / 50 * V(L5, v-)
+BPD6 pd6 pd7 v = 0.91 * V(LE6, V-) / 50 * V(L6, v-)
+BPD7 pd7 pd8 v = 0.91 * V(LE7, V-) / 50 * V(L7, v-)
+BPD8 pd8 pd9 v = 0.91 * V(LE8, V-) / 50 * V(L8, v-)
+BPD9 pd9 pd10 v = 0.91 * V(LE9, V-) / 50 * V(L9, v-)
+BPD10 pd10 0 v = 0.91 * V(LE10, V-) / 50 * V(L10, v-)
+
+* calculate die (junction) temperature (delta above ambient temperature) by electrothermal calculation:
+* resistance->thermal resistance, potential difference->temparature difference
+* electrical power->heat current flow, capacitance->thermal capacitance
+* total junction temperature the is tj+Ta, e.g. tj + 25°C
+BHeat 0 tj I = v(pges)
+Rja tj 0 55 ; thermal resistance junction to ambient for DIP package, given in page 3, (3)
+Cja tj 0 4.35m ; thermal cap. of Si die, estimated die size 2.6x2.6 mm2
+
+* reference voltage
+* Reference and input leakage follow the device V- terminal under PCB ground impedance.
+*Bref Ref Vint V = v(Adj,V-) + 1.28 - i(Vmref) * 1.25 ; (output resistance due to 0.4% voltage deviation at 4mA)
+* time constant 1us (estimated)
+Rref1 Ref refc 1 ; (output resistance 2 Ohms due to 0.4% voltage deviation at 4mA)
+Rref2 refc Rrefint 1
+Crefint refc v- 1u
+Bref Ref Vint V = v(Adj,V-) + 1.28
+
+* measure the current
+Vmref Vint V- 0
+* current source for Adj (75uA, see p. 9, IAdj)
+* use a pnp tansistor in saturation
+Qadj Adj qadjb v+ QAmod
+* base current for the transistor with gain 10
+IAdj qadjb v+ 7.5u
+
+* clamp mode pin
+RModel Mode V- 10meg
+RModeh Mode mint 350k
+Vmint v+ mint 0.2
+
+
+.model D D
+.model QP NPN(BF=10)
+.model QAmod PNP(BF=10)
+.model QBmod PNP(BF=40)
+
+.ends lm3914
+
+* Extracted without parameter changes from DiodesInc.lib; manufacturer collection distributed by ngspice.
+.MODEL 1N4148W D  ( IS=10.4n RS=51.5m BV=75.0 IBV=1.00u
++ CJO=2.00p  M=0.333 N=2.07 TT=5.76n )
+* Source manufacturer collection: On_Semi.lib; numerical model unchanged.
+.SUBCKT bzx84c5v1l 2 1
+* Model generated on Jun 11, 14
+* MODEL FORMAT: PSpice
+*     anode cathode
+*node: 2      1
+*    Forward Section
+D1 2 1 MD1
+.MODEL MD1 D IS=6.57933e-10 N=1.84949 XTI=1 RS=2
++ CJO=1.22e-10 TT=2e-09
+*    Leakage Current
+R 1 2 MDR 2e+09	
+.MODEL MDR RES TC1=-0.0679198 TC2=0.00155388
+*    Breakdown
+IZG 4 2 0.06
+R4 4 2 105
+D3 2 4 MD3
+.MODEL MD3 D IS=2.5e-12 N=0.199926 XTI=0 EG=0.1
+D2 5 4 MD2
+.MODEL MD2 D IS=2.5e-12 N=0.479402 XTI=0 EG=0.1
+EV1 1 5 6 0 1
+IBV 0 6 0.001
+RBV 6 0 MDRBV 4960.13
+.MODEL MDRBV RES TC1=0
+*-- PSpice DIODE MODEL DEFAULT PARAMETER
+*  VALUES ARE ASSUMED
+*IS=1E-14 RS=0 N=1 TT=0 CJO=0
+*VJ=1 M=0.5 EG=1.11 XTI=3 FC=0.5
+*KF=0 AF=1 BV=inf IBV=1e-3 TNOM=27
+.ENDS bzx84c5v1l
+
+.SUBCKT TL072_PACKAGE 1 2 3 4 5 6 7 8
+XA 3 2 8 4 1 TL072
+XB 5 6 8 4 7 TL072
+.ENDS
+.SUBCKT LM3914_PACKAGE 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+XCORE 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 lm3914
+.ENDS
+.SUBCKT SIGNAL_DIODE A K
+DCORE A K 1N4148W
+.ENDS
+.SUBCKT S2_SWITCH A B
+RCONTACT A B {ternary_fcn(SEL2==1,.01,1e12)}
+.ENDS
+.SUBCKT S3_SWITCH A B
+RCONTACT A B {ternary_fcn(SEL3==1,.01,1e12)}
+.ENDS
+.SUBCKT S4_SWITCH A B
+RCONTACT A B {ternary_fcn(SEL4==1,.01,1e12)}
+.ENDS
+.SUBCKT S5_SWITCH A B
+RCONTACT A B {ternary_fcn(SEL5==1,.01,1e12)}
+.ENDS
+
+.SUBCKT BZX84_PACKAGE A NC K
+XCORE A K bzx84c5v1l
+.ENDS

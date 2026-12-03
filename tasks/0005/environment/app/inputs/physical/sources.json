@@ -1,0 +1,38 @@
+{
+  "jlc_material": {
+    "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+    "retrieved": "2026-11-01",
+    "facts": {
+      "two_layer_fr4_nominal_epsilon_r": 4.5,
+      "average_hole_copper_um": 18,
+      "one_oz_initial_copper_um": 35
+    },
+    "limit": "Capability nominal/average, not a guaranteed finished stackup, minimum plating or batch measurement."
+  },
+  "nbs_standard_annealed_copper": {
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/HB/nbshandbook100.pdf",
+    "retrieved": "2026-11-01",
+    "title": "NBS Handbook 100: Copper Wire Tables",
+    "printed_page": 4,
+    "pdf_page": 10,
+    "source_document_sha256": "3128aaa9fac5688c4e2c4ea9e1b0bb9e20aead7c71039772790859c7fa571af0",
+    "facts": {
+      "resistance_temperature_coefficient_per_c_at_20c": 0.00393
+    },
+    "limit": "Standard annealed copper at 100% conductivity; nominal model coefficient, not measured PCB foil/alloy or roughness."
+  },
+  "fasthenry_example": {
+    "url": "https://github.com/ediloren/FastHenry2",
+    "commit": "363e43ed57ad3b9affa11cba5a86624fad0edaa9",
+    "file": "examples/template.inp",
+    "facts": {
+      "example_conductivity_s_per_m": 58000000.0
+    },
+    "limit": "Nominal conductor conductivity from the cited solver example; not a measurement of this PCB."
+  },
+  "tlc555_model_parameters": {
+    "file": "physical/model-parameters.json",
+    "sha256": "95b9be05f4f5a97e1b2825b8af9fdb911b987b5e3ce40fb8c1a1bc0109514368",
+    "scope": "TLC555 model parameters, timing source and measurement definitions."
+  }
+}

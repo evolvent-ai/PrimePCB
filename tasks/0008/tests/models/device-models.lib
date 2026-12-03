@@ -1,0 +1,214 @@
+* Full-pin device models and package wrappers. Manufacturer versus independently authored functional-model provenance and scope are stated in each model and profile.
+*$
+* LMR14203X
+*****************************************************************************
+* (C) Copyright 2013 Texas Instruments Incorporated. All rights reserved.                                            
+*****************************************************************************
+** This model is designed as an aid for customers of Texas Instruments.
+** TI and its licensors and suppliers make no warranties, either expressed
+** or implied, with respect to this model, including the warranties of 
+** merchantability or fitness for a particular purpose.  The model is
+** provided solely on an "as is" basis.  The entire risk as to its quality
+** and performance is with the customer
+*****************************************************************************
+*
+* This model is subject to change without notice. Texas Instruments
+* Incorporated is not responsible for updating this model.
+*
+*****************************************************************************
+*
+** Released by: WEBENCH Design Center, Texas Instruments Inc.
+* Part: LMR14203X
+* Date: 25JAN2013
+* Model Type: TRANSIENT
+* Simulator: PSPICE
+* Simulator Version: 16.2.0.p001
+* EVM Order Number: AN- 2185 LMR14203/LMR14206
+* EVM Users Guide: SNVA502A November 7, 2011
+* Datasheet: SNVS732B March 23, 2012
+*
+* Model Version: Final 1.00
+*
+*****************************************************************************
+*
+* Updates:
+*
+* Final 1.00
+* Release to Web.
+*
+*****************************************************************************
+.SUBCKT LMR14203X_TRANS Vin FB SW CB GND SHDN
+S1 PSENSE SWOLD SW1 0 _S5_MOD
+.MODEL _S5_MOD SW VT=2 RON=35M ROFF=100K
+VIL1 SWOLD SW
+X6X VR VC RESETx COMP_0
+X3 0 VC VREF FB VCCS_0
+RERR VC 0 1.25MEG
+R3 CB 0 100K
+V4XX VREFX 0 1.6
+D1 VC VREFX _D1_MODX
+.MODEL _D1_MODX D IS=1.0E-12 VJ=0.1
+V4X 12 0 DC=0
+D2 12 VC _D1_MOD
+.MODEL _D1_MOD D IS=1.0E-12 VJ=0.1
+X5X SETx RESET SW1 QN RSFFLOP_0
+E1 VSWI 0 VIN PSENSE 2.0
+VCLOCK CLOCK 0 PULSE 0 5 0 1N 1N 8.0E-9 8.0E-7
+VCLOCK2 Dmax 0 PULSE 0 5 7.44E-7 1N 1N 8.0E-9 8.0E-7
+E_Breset RESET 0 value = {ternary_fcn(v(RESETx)>1.5||v(Dmax)>1.5,3.5,0.3)}
+X5 SLOPECOMP VSWI VR SUM2_0
+E_B6 ILIM 0 value = { ternary_fcn(I(VIL1) > 0.525 , 0 , 5)}
+Rtemp2 SET SETx 20
+Ctemp2 SETx 0 10p
+E_B2 VCTEMP 0 value = { ternary_fcn(V(VC) > 0 , V(VC) , 0)}
+Rtemp VCTEMP TEMP 10
+Ctemp TEMP 0 16u
+E_B4 VREFCLAMP 0 value = { ternary_fcn(V(SS) < 0.765 + V(TEMP )/52.5 , V(SS) , 0.765 + V(TEMP )/52.5)}
+E_B10 VREF 0 value = { ternary_fcn(v(VREFCLAMP ) > 0 , v(VREFCLAMP ) , 0)}
+CERR 37 0 52P
+D3 0 SS _D3_MOD
+.MODEL _D3_MOD D BV=6.95 IBV=2U CJO=0.1P IS=25.2P RS=34.8 M=.33 N=1 TT=50.1N VJ=.75 
+I1 0 SS DC=5U
+CINTERNALSS SS 0 6.25N 
+X7 35 SHDN ENABLE COMPHYST_0
+E_B7 SET 0 value = {ternary_fcn((V(CLOCK)>1.5) && (V(ENABLE)>1.5) && (V(ILIM)>1.5),3.5,0)}
+V13 35 0 DC=1
+SSSWITCH SS 0 SSSHORT 0 _S3_MOD
+.MODEL _S3_MOD SW VT=2.5 RON=1U ROFF=1MEG
+E_B1 SSSHORT 0 value = {ternary_fcn((V(ENABLE)>1.5),0,3.5)}
+R6 VC 37 260K
+C2 VC 0 100F 
+D5 SWOLD PSENSE _D1_MOD
+R14 VIN PSENSE 0.8
+S2 SLOPECOMP 0 QN 0 _S2_MOD
+.MODEL _S2_MOD SW VT=2 RON=3M ROFF=100K
+C11 SLOPECOMP 0 10N
+I3 0 SLOPECOMP DC=5.460M
+.ENDS LMR14203X_TRANS
+*$
+.SUBCKT COMP_0 1 2 3
+* + - S
+E_B1 4 0 value = { ternary_fcn(V(1) > V(2) , 5V , 0)}
+RD 4 3 10
+CD 3 0 10P
+.ENDS
+*$
+.SUBCKT VCCS_0 1 2 3 4
+*CONNECTIONS OUT+ OUT- IN+ IN-
+*PARAMETERS: OFFSET DC VOLTAGE OFFSET IN VOLTS, GAIN GAIN
+G1 1 2 3 4 42.0U
+.ENDS
+*$
+.SUBCKT RSFFLOP_0 6 8 2 1
+E_BQB 10 0 value = { ternary_fcn((V(8)<800M) && (V(2)>800M) , 0 , 5V)}
+E_BQBVSEC 110 0 value = {100*V(10)}
+RQBVSEC 110 0 10MEG
+E_BQ 20 0 value = { ternary_fcn((V(6)<800M) && (V(1)>800M) , 0 , 5V)}
+E_BQVVSEC 120 0 value = {100*V(20)}
+RBQVVSEC 120 0 1MEG
+RD1 10 1 100
+CD1 1 0 10P IC=5
+RD2 20 2 100
+CD2 2 0 10P IC=0
+.ENDS
+*$
+.SUBCKT SUM2_0 1 2 3
+E_B1 3 0 value = { 1.0*V(1) + 1.0*V(2)}
+.ENDS
+*$
+.SUBCKT COMPHYST_0 LO HI OUT
+S1 2 OUT HI LO _S1_MOD
+R1 OUT 0 1K
+E_B2 2 0 value = {3.5}
+R2 LO 0 1E12
+R3 HI 0 1E12
+.MODEL _S1_MOD SW VT=33.0M VH=33.0M ROFF=1MEG
+.ENDS
+*$
+.SUBCKT COUT 2 4 PARAMS: IC=0
+R1 2 3 0.0045
+C1 3 4 4.398173010380623E-5 IC={IC}
+R3 5 4 5
+R2 2 4 2.273671357720098E7
+R4 3 26 999999.9999999998
+R6 3 7 999.9999999999998
+C5 7 1 1.2905552332462398E-6 IC={IC}
+R7 3 10 99.99999999999999
+C6 10 1 1.2905552332462398E-6 IC={IC}
+R8 3 13 9.999999999999998
+C7 13 1 1.2905552332462398E-6 IC={IC}
+C2 26 1 1.2905552332462398E-6 IC={IC}
+R9 3 28 99999.99999999999
+C3 28 1 1.2905552332462398E-6 IC={IC}
+R10 3 29 9999.999999999998
+C4 29 1 1.2905552332462398E-6 IC={IC}
+L8 1 5 15p
+R24 1 5 0.013499999999999998
+L12 5 4 1n
+.ENDS 
+*$
+.SUBCKT COUT1 2 4 PARAMS: IC=0 
+R1 2 3 0.0045
+C1 3 4 3.7509135356103234E-5 IC={IC}
+R3 5 4 5
+R2 2 4 2.6660171995601244E7
+R4 3 26 1000000.0
+R6 3 7 1000.0
+C5 7 1 1.125274060683097E-6 IC={IC}
+R7 3 10 100.0
+C6 10 1 1.125274060683097E-6 IC={IC}
+R8 3 13 10.0
+C7 13 1 1.125274060683097E-6 IC={IC}
+C2 26 1 1.125274060683097E-6 IC={IC}
+R9 3 28 100000.0
+C3 28 1 1.125274060683097E-6 IC={IC}
+R10 3 29 10000.0
+C4 29 1 1.125274060683097E-6 IC={IC}
+L8 1 5 15p
+R24 1 5 0.013499999999999998
+L12 5 4 1n
+.ENDS
+*$
+.SUBCKT LDCR IN OUT
++ PARAMS:  L=1u DCR=0.01 IC=0.3
+L	IN 1  {L} IC={IC}
+RDCR	1 OUT {DCR}
+.ENDS LDCR
+*$
+.MODEL DIODE d IS=1e-06 RS=0.115754 N=0.874519 EG=0.6
++XTI=2.49881 BV=20 IBV=2e-05 CJO=2.0213e-10
++VJ=0.386524 M=0.463886 FC=0.5 TT=1e-09
++KF=0 AF=1
+*$
+.MODEL DIODE_SCHOTTKY_1 D BV=500 CJO=470E-12 EG=0.69 IBV=1E-6
++ IS=9E-6 M=0.8 N=1.442 RS=60E-3 VJ=1 XTI=2
+*$
+* Extracted without parameter changes from DiodesInc_FET.lib; manufacturer collection distributed by ngspice.
+.MODEL 2N7002A  NMOS( LEVEL=1 VTO=2.00 KP=55.7m  GAMMA=2.48
++ PHI=.75  LAMBDA=69.6u RD=0.700 RS=0.700
++ IS=57.5f  PB=0.800 MJ=0.460 CBD=9.88p 
++ CBS=11.9p  CGSO=16.8n CGDO=14.0n CGBO=199n  )
+* Extracted without parameter changes from DiodesInc_FET.lib; manufacturer collection distributed by ngspice.
+.MODEL DMN3200U  NMOS( LEVEL=1 VTO=1.00 KP=11.4  GAMMA=1.24
++ PHI=.75  LAMBDA=139u RD=12.6m RS=12.6m
++ IS=1.10p  PB=0.800 MJ=0.460 CBD=103p 
++ CBS=123p  CGSO=420n CGDO=350n CGBO=2.13u  )
+* Extracted without parameter changes from DiodesInc.lib; manufacturer collection distributed by ngspice.
+.MODEL B160 D  ( IS=15.7u RS=42.0m BV=60.0 IBV=500u
++ CJO=133p  M=0.333 N=1.70 TT=7.20n )
+
+.SUBCKT B160_DEVICE A K
+DCORE A K B160
+.ENDS
+.SUBCKT L15U_DCR A B
+LCORE A N 15u
+RDCR N B .0852
+.ENDS
+
+.SUBCKT 2N7002A_DEVICE D G S
+MCORE D G S S 2N7002A
+.ENDS
+
+.SUBCKT DMN3200U_DEVICE D G S
+MCORE D G S S DMN3200U
+.ENDS

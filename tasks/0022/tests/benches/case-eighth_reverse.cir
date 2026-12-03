@@ -1,0 +1,49 @@
+microstep-current-chopper eighth_reverse
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VM VCC 0 OUT1A OUT1B OUT2A OUT2B STEP DIR MS1 MS2 ENABLE RESET SLEEP PFD DUT
+.temp 27
+.options method=trap reltol=.001
+.param CURRENT_SETTING=0.74
+VV VCC 0 5
+VSOURCE VMSOURCE 0 12
+RLEAD VMSOURCE VM .1
+VD DIR 0 0
+V1 MS1 0 5
+V2 MS2 0 5
+VRESET RESET 0 PWL(0 0 10u 0 10.1u 5)
+VSTEP STEP 0 PULSE(0 5 .002 20n 20n 10u .002)
+L1 OUT1A A1 4m
+RL1 A1 OUT1B 8
+L2 OUT2A A2 4m
+RL2 A2 OUT2B 8
+BIA IA 0 V=v(A1,OUT1B)/8
+BIB IB 0 V=v(A2,OUT2B)/8
+BREF REFMON 0 V=v(xdut.pcb_node_20)
+BRC RCVMON 0 V=v(xdut.pcb_node_10)
+BSENSE SNSMON 0 V=v(xdut.pcb_node_14)
+.tran 250n 0.018000000000000002 0 250n
+.meas tran reference AVG v(REFMON) FROM=.003 TO=.005
+.meas tran phase_a0 AVG v(IA) FROM=0.0016 TO=0.00195
+.meas tran phase_b0 AVG v(IB) FROM=0.0016 TO=0.00195
+.meas tran phase_a1 AVG v(IA) FROM=0.0036 TO=0.00395
+.meas tran phase_b1 AVG v(IB) FROM=0.0036 TO=0.00395
+.meas tran phase_a2 AVG v(IA) FROM=0.0056 TO=0.00595
+.meas tran phase_b2 AVG v(IB) FROM=0.0056 TO=0.00595
+.meas tran phase_a3 AVG v(IA) FROM=0.0076 TO=0.00795
+.meas tran phase_b3 AVG v(IB) FROM=0.0076 TO=0.00795
+.meas tran phase_a4 AVG v(IA) FROM=0.009600000000000001 TO=0.00995
+.meas tran phase_b4 AVG v(IB) FROM=0.009600000000000001 TO=0.00995
+.meas tran phase_a5 AVG v(IA) FROM=0.011600000000000001 TO=0.01195
+.meas tran phase_b5 AVG v(IB) FROM=0.011600000000000001 TO=0.01195
+.meas tran phase_a6 AVG v(IA) FROM=0.013600000000000001 TO=0.01395
+.meas tran phase_b6 AVG v(IB) FROM=0.013600000000000001 TO=0.01395
+.meas tran phase_a7 AVG v(IA) FROM=0.015600000000000001 TO=0.01595
+.meas tran phase_b7 AVG v(IB) FROM=0.015600000000000001 TO=0.01595
+.meas tran phase_a8 AVG v(IA) FROM=0.0176 TO=0.01795
+.meas tran phase_b8 AVG v(IB) FROM=0.0176 TO=0.01795
+.meas tran current_safety_a MAX v(IA) FROM=.001 TO=0.018000000000000002
+.meas tran current_safety_b MAX v(IB) FROM=.001 TO=0.018000000000000002
+.meas tran finished FIND time AT=0.018000000000000002
+.options rshunt=1e12
+.end

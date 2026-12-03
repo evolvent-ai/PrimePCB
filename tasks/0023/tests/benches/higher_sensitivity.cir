@@ -1,0 +1,31 @@
+pir-bandpass-pulse-discriminator higher_sensitivity
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 OUT ANALOG VREF PIR MODE XLED DUT
+.temp 27
+.options method=gear
+.param SENSITIVITY=0.75 CLOCK_SETTING=0.169
+VV VCC 0 5
+VPIR PSOURCE 0 DC 1
+BPIR PSTIM PSOURCE V=1e-05*sin(2*pi*2*time)
+RSOURCE PSTIM PIR 100
+RREFERENCE VREF 0 100k
+RLOAD OUT 0 100k
+RANALOG ANALOG 0 1meg
+VM MODE 0 0
+VE XLED 0 0
+BCLOCK CK 0 V=v(xdut.pcb_node_11)/5
+BLED LM 0 V=v(xdut.pcb_node_5)
+BLEDI LI 0 V=(v(xdut.pcb_node_6)-v(xdut.pcb_node_5))/1000
+.tran 200u 36.001 0 200u uic
+.meas tran clock_period TRIG v(CK) VAL=.5 RISE=100 TARG v(CK) VAL=.5 RISE=101
+.meas tran reference AVG v(VREF) FROM=30 TO=31
+.meas tran startup_suppressed MAX v(OUT) FROM=1 TO=10
+.meas tran startup_blink PP v(LM) FROM=1 TO=10
+.meas tran analog_center AVG v(ANALOG) FROM=30 TO=31
+.meas tran indicator_current_limit MAX v(LI) FROM=1 TO=36
+.meas tran finished FIND time AT=36
+.meas tran analog_gain_pp PP v(ANALOG) FROM=35 TO=36
+.meas tran no_trigger MAX v(OUT) FROM=30 TO=36
+.options rshunt=1e12
+.end

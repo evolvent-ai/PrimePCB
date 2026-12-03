@@ -1,0 +1,104 @@
+ac_cv_high fullactualPCBdual-modefilter
+{{MODELS}}
+.param MODE=0 POT_RV1=0.5 POT_RV2=0.5 RESONANCE=0.98
+.include "{{DUT}}"
+XDUT VP 0 VN IN CV OUT DUT
+VP VP 0 12
+VN VN 0 -12
+VCV CV 0 1
+VIN IN 0 DC 0 AC 1 SIN(0 0.01 1000)
+RL OUT 0 100000
+.temp 25
+.options method=gear numdgt=10
+.ac dec 160 20 20500
+.control
+run
+let outmag=mag(v(OUT))
+let outre=real(v(OUT))
+let outim=imag(v(OUT))
+let stage1mag=mag(v(xdut.pcb_node_28))
+let stage1re=real(v(xdut.pcb_node_28))
+let stage1im=imag(v(xdut.pcb_node_28))
+let stage2mag=mag(v(xdut.pcb_node_29))
+let stage2re=real(v(xdut.pcb_node_29))
+let stage2im=imag(v(xdut.pcb_node_29))
+let bridge_outmag=mag(v(xdut.pcb_node_2))
+let bridge_outre=real(v(xdut.pcb_node_2))
+let bridge_outim=imag(v(xdut.pcb_node_2))
+meas ac finished FIND frequency AT=20000
+meas ac stage1_gain_50 FIND stage1mag AT=50
+meas ac stage1_re_50 FIND stage1re AT=50
+meas ac stage1_im_50 FIND stage1im AT=50
+meas ac stage2_gain_50 FIND stage2mag AT=50
+meas ac stage2_re_50 FIND stage2re AT=50
+meas ac stage2_im_50 FIND stage2im AT=50
+meas ac out_gain_50 FIND outmag AT=50
+meas ac out_re_50 FIND outre AT=50
+meas ac out_im_50 FIND outim AT=50
+meas ac bridge_out_gain_50 FIND bridge_outmag AT=50
+meas ac bridge_out_re_50 FIND bridge_outre AT=50
+meas ac bridge_out_im_50 FIND bridge_outim AT=50
+meas ac stage1_gain_100 FIND stage1mag AT=100
+meas ac stage1_re_100 FIND stage1re AT=100
+meas ac stage1_im_100 FIND stage1im AT=100
+meas ac stage2_gain_100 FIND stage2mag AT=100
+meas ac stage2_re_100 FIND stage2re AT=100
+meas ac stage2_im_100 FIND stage2im AT=100
+meas ac out_gain_100 FIND outmag AT=100
+meas ac out_re_100 FIND outre AT=100
+meas ac out_im_100 FIND outim AT=100
+meas ac bridge_out_gain_100 FIND bridge_outmag AT=100
+meas ac bridge_out_re_100 FIND bridge_outre AT=100
+meas ac bridge_out_im_100 FIND bridge_outim AT=100
+meas ac stage1_gain_300 FIND stage1mag AT=300
+meas ac stage1_re_300 FIND stage1re AT=300
+meas ac stage1_im_300 FIND stage1im AT=300
+meas ac stage2_gain_300 FIND stage2mag AT=300
+meas ac stage2_re_300 FIND stage2re AT=300
+meas ac stage2_im_300 FIND stage2im AT=300
+meas ac out_gain_300 FIND outmag AT=300
+meas ac out_re_300 FIND outre AT=300
+meas ac out_im_300 FIND outim AT=300
+meas ac bridge_out_gain_300 FIND bridge_outmag AT=300
+meas ac bridge_out_re_300 FIND bridge_outre AT=300
+meas ac bridge_out_im_300 FIND bridge_outim AT=300
+meas ac stage1_gain_1000 FIND stage1mag AT=1000
+meas ac stage1_re_1000 FIND stage1re AT=1000
+meas ac stage1_im_1000 FIND stage1im AT=1000
+meas ac stage2_gain_1000 FIND stage2mag AT=1000
+meas ac stage2_re_1000 FIND stage2re AT=1000
+meas ac stage2_im_1000 FIND stage2im AT=1000
+meas ac out_gain_1000 FIND outmag AT=1000
+meas ac out_re_1000 FIND outre AT=1000
+meas ac out_im_1000 FIND outim AT=1000
+meas ac bridge_out_gain_1000 FIND bridge_outmag AT=1000
+meas ac bridge_out_re_1000 FIND bridge_outre AT=1000
+meas ac bridge_out_im_1000 FIND bridge_outim AT=1000
+meas ac stage1_gain_3000 FIND stage1mag AT=3000
+meas ac stage1_re_3000 FIND stage1re AT=3000
+meas ac stage1_im_3000 FIND stage1im AT=3000
+meas ac stage2_gain_3000 FIND stage2mag AT=3000
+meas ac stage2_re_3000 FIND stage2re AT=3000
+meas ac stage2_im_3000 FIND stage2im AT=3000
+meas ac out_gain_3000 FIND outmag AT=3000
+meas ac out_re_3000 FIND outre AT=3000
+meas ac out_im_3000 FIND outim AT=3000
+meas ac bridge_out_gain_3000 FIND bridge_outmag AT=3000
+meas ac bridge_out_re_3000 FIND bridge_outre AT=3000
+meas ac bridge_out_im_3000 FIND bridge_outim AT=3000
+meas ac stage1_gain_10000 FIND stage1mag AT=10000
+meas ac stage1_re_10000 FIND stage1re AT=10000
+meas ac stage1_im_10000 FIND stage1im AT=10000
+meas ac stage2_gain_10000 FIND stage2mag AT=10000
+meas ac stage2_re_10000 FIND stage2re AT=10000
+meas ac stage2_im_10000 FIND stage2im AT=10000
+meas ac out_gain_10000 FIND outmag AT=10000
+meas ac out_re_10000 FIND outre AT=10000
+meas ac out_im_10000 FIND outim AT=10000
+meas ac bridge_out_gain_10000 FIND bridge_outmag AT=10000
+meas ac bridge_out_re_10000 FIND bridge_outre AT=10000
+meas ac bridge_out_im_10000 FIND bridge_outim AT=10000
+quit
+.endc
+.options rshunt=1e12
+.end

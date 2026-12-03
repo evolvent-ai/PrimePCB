@@ -1,0 +1,30 @@
+overcharge_cutoff_recovery
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 TEMP CC1 CC2 BAT BMINUS DUT
+.options method=gear rshunt=1e12
+.temp 27
+VS VCC 0 0
+VB CELL BMINUS PWL(0 4.15 .01 4.15 .01001 4.35 .12 4.35 .12001 4.0)
+RBC CELL BS .02
+VBC BS BAT 0
+VT TEMP 0 0
+VCCONE CCA 0 5
+VCCSECOND CCB 0 5
+RP1 CCA CC1 56k
+RP2 CCB CC2 56k
+RLOAD BAT 0 1e12
+BIM IM 0 V=-i(VBC)
+BPATH PATH 0 V=-v(BMINUS)
+BOCG OCG 0 V=v(xdut.pcb_node_9,BMINUS)
+BLRED LRED 0 V=(v(xdut.pcb_node_8)-v(xdut.pcb_node_5))/2200
+VFAULT FAULT 0 4.5
+RFAULT FAULT BAT 100
+BFI FI 0 V=(v(FAULT)-v(BAT))/100
+.tran 2e-06 0.15 0 2e-06
+.meas tran initial_charge FIND v(FI) AT=.008
+.meas tran delay_held FIND v(FI) AT=.05
+.meas tran charge_cutoff FIND v(FI) AT=.11
+.meas tran charge_released FIND v(FI) AT=.14
+.meas tran finished FIND time AT=0.15
+.end

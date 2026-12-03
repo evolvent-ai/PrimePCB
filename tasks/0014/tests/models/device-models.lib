@@ -1,0 +1,113 @@
+* Full-pin device models and package wrappers. Manufacturer versus independently authored functional-model provenance and scope are stated in each model and profile.
+* Independently authored nominal L298 functional model, NOT from ST.
+* Reference: ST L298 DS0218 Rev5, tables 3,4,5.
+* Qualified scope: 27C, VS=9..15V, VSS=4.75..5.25V, <=1A per bridge.
+* Control edges >=1us; <=1kHz; disable >=100us before reversing direction.
+* Static high/low saturation fit: 0.7+.65*I / 0.7+.5*I volts.
+* These nominal fits reproduce 1.35V/1.2V at 1A, not a PVT guarantee.
+* 1us control filtering, 10p input and 50p output capacitance are declared
+* assumptions. No microsecond switching-time, thermal or standby-I tests.
+.SUBCKT L298_LEG IN EN VSS VS SENSE GND OUT
+RIN IN GND 100k
+REN EN GND 100k
+CIN IN GND 10p
+CEN EN GND 10p
+BIN CI 0 V=.5*(1+tanh((v(IN,GND)-1.9)/.05))
+BEN CE 0 V=.5*(1+tanh((v(EN,GND)-1.9)/.05))*.5*(1+tanh((v(VSS,GND)-4.3)/.05))
+RI CI FI 1k
+CI FI 0 1n
+RE CE FE 1k
+CE FE 0 1n
+BHI VS OUT I=max(0,min(1,v(FE)))*max(0,min(1,v(FI)))*.5*(v(VS,OUT)-.7+sqrt((v(VS,OUT)-.7)^2+1e-12))/.65
+BLO OUT SENSE I=max(0,min(1,v(FE)))*(1-max(0,min(1,v(FI))))*.5*(v(OUT,SENSE)-.7+sqrt((v(OUT,SENSE)-.7)^2+1e-12))/.5
+ROUT OUT GND 1g
+COUT OUT GND 50p
+.ENDS
+.SUBCKT L298P_FUNCTIONAL 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+X1 7 8 12 6 2 1 4 L298_LEG
+X2 9 8 12 6 2 1 5 L298_LEG
+X3 13 14 12 6 19 1 16 L298_LEG
+X4 15 14 12 6 19 1 17 L298_LEG
+RG10 10 1 1m
+RG11 11 1 1m
+RG20 20 1 1m
+RTHERMAL 21 1 1m
+RNC3 3 1 1e15
+RNC18 18 1 1e15
+.ENDS
+
+* Independent nominal functional models, 2026-10-08; NOT TI models.
+* Scope: stable 3.0..5.25V, 27C; input edges slower than 20ns, <=100kHz.
+* No PVT, metastability, guaranteed setup/hold, ESD or brownout signoff.
+* Schmitt typical threshold points are from TI public LVC model tables.
+* Output 15-ohm resistance and 25mA smooth limiting are nominal assumptions.
+.SUBCKT LVC_OUTPUT CMD Y VCC GND
+GHI VCC Y VALUE={min(max(v(CMD),0),1)*.025*tanh(v(VCC,Y)/.375)}
+GLO Y GND VALUE={(1-min(max(v(CMD),0),1))*.025*tanh(v(Y,GND)/.375)}
+COUT Y GND 6p
+RQ Y GND 1g
+BIQ VCC GND I=1u*tanh(v(VCC,GND))
+.ENDS
+.SUBCKT LVC_SCHMITT A Y VCC GND PARAMS: INV=0
+RIN A GND 220meg
+CIN A GND 4.5p
+* Local linear interpolation of the TI 3.0,4.5,5.5V typical points.
+BUP UP 0 V=ternary_fcn(v(VCC,GND)<4.5,1.7+(v(VCC,GND)-3)*.5,2.45+(v(VCC,GND)-4.5)*.55)
+BLO LO 0 V=ternary_fcn(v(VCC,GND)<4.5,1.05+(v(VCC,GND)-3)*.4466666667,1.72+(v(VCC,GND)-4.5)*.38)
+BNORM CTL 0 V=(v(A,GND)-(v(UP)+v(LO))/2)/max(.1,v(UP)-v(LO))
+VONE ONE 0 1
+SSTATE ONE STATE CTL 0 HYST
+RSTATE STATE 0 1k
+.model HYST SW(Ron=.001 Roff=1e12 Vt=0 Vh=.5)
+BCMD CMD 0 V=ternary_fcn(INV,1-v(STATE),v(STATE))
+XOUT CMD Y VCC GND LVC_OUTPUT
+.ENDS
+.SUBCKT SN74LVC1G14_FUNCTIONAL NC A GND Y VCC
+XG A Y VCC GND LVC_SCHMITT INV=1
+RNC NC GND 1e15
+.ENDS
+.SUBCKT SN74LVC1G17_FUNCTIONAL NC A GND Y VCC
+XG A Y VCC GND LVC_SCHMITT INV=0
+RNC NC GND 1e15
+.ENDS
+.SUBCKT SN74LVC1G175_FUNCTIONAL CLK GND D Q VCC CLRB
+RCLK CLK GND 1g
+RDATA D GND 1g
+RCLR CLRB GND 1g
+CCLK CLK GND 4p
+CDATA D GND 4p
+CCLR CLRB GND 4p
+BDATA DN 0 V=v(D,GND)/max(v(VCC,GND),.1)
+BCLK CN 0 V=v(CLK,GND)/max(v(VCC,GND),.1)
+BRESET RN 0 V=1-v(CLRB,GND)/max(v(VCC,GND),.1)
+AADC [DN CN RN] [DD DC DR] LOGIC_ADC
+.model LOGIC_ADC adc_bridge(in_low=.3 in_high=.7)
+* Unknown startup state: the circuit must apply asynchronous clear.
+AFF DD DC NULL DR DQ NULL LOGIC_DFF
+.model LOGIC_DFF d_dff(clk_delay=2n reset_delay=2n rise_delay=1n fall_delay=1n ic=2)
+ADAC [DQ] [CMD] LOGIC_DAC
+.model LOGIC_DAC dac_bridge(out_low=0 out_high=1 out_undef=.5 t_rise=1n t_fall=1n)
+XOUT CMD Q VCC GND LVC_OUTPUT
+.ENDS
+
+* B160_DSFIT -- independently authored behavioural Schottky model for the
+* Diodes Inc. B160 (SMA, 60 V / 1 A).  Original work of the task author, MIT license
+* Parameters are fitted to published facts in Diodes Inc.
+* datasheet DS13002 Rev.20-2 (Fig.2 T=25C typical VF curve 0.02..1.1 A; VRRM;
+* CT@4V).  No manufacturer SPICE file content is used.  25 C nominal only; no
+* temperature, reverse-recovery or breakdown-accuracy claim.
+.MODEL B160_DSFIT D ( IS=3.981e-08 N=1.06 RS=0.1526 BV=60 IBV=500u
++ CJO=188p M=0.333 VJ=1 TT=0 )
+.SUBCKT B160_DEVICE A K
+DCORE A K B160_DSFIT
+.ENDS
+.SUBCKT C100U_ESR P N
+RESR P C .15
+CCORE C N 100u
+.ENDS
+
+* 20-pad PowerSO20 wrapper: the exposed pad shares pad number 10 (GND) on the board,
+* so model pin 21 (exposed pad) is tied to pad 10. Core model unchanged.
+.SUBCKT L298P_FUNCTIONAL_EP10 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+XCORE 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 10 L298P_FUNCTIONAL
+.ENDS

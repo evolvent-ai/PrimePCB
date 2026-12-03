@@ -1,0 +1,23 @@
+biopotential-bandpass-rld signal_and_rld
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 OUT REFOUT LA RA RL DUT
+.options rshunt=1e12 method=gear
+VPOWER VCC 0 3.3
+VLA LA BODY SIN(0 .25m 15)
+VRA RA BODY SIN(0 .25m 15 0 0 180)
+RBODY RL BODY 100k
+RLEAK BODY 0 100meg
+IINTERFERENCE 0 BODY SIN(0 50n 60)
+RLOAD OUT 0 100k
+BERR REFERR 0 V=v(BODY)-v(REFOUT)
+.tran 100u 2.001 0 100u
+.meas tran signal_peak_to_peak PP v(OUT) FROM=1 TO=2
+.meas tran output_headroom_low MIN v(OUT) FROM=1 TO=2
+.meas tran output_headroom_high MAX v(OUT) FROM=1 TO=2
+.meas tran body_bias_error AVG v(REFERR) FROM=1 TO=2
+.meas tran body_interference_rejection PP v(BODY) FROM=1 TO=2
+.meas tran driven_reference_response PP v(RL) FROM=1 TO=2
+.meas tran reference_bias AVG v(REFOUT) FROM=1 TO=2
+.meas tran finished FIND time AT=2
+.end

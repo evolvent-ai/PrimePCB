@@ -1,0 +1,28 @@
+hall-current-programmable-readout high_supply_gain20
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 OUT VREF IP IM DUT
+.options rshunt=1e12 method=gear
+VPOWER VCC 0 5.25
+.param GSEL=20
+IINPUT 0 IP PWL(0 -0.2 1m -0.2 1.001m 0.2 3m 0.2 3.001m -0.2)
+RRETURN IM 0 1
+RLOAD OUT 0 100k
+RREFLOAD VREF 0 1meg
+.tran 1u 5m 0 1u
+.meas tran output_positive_current AVG v(OUT) FROM=2m TO=2.9m
+.meas tran output_negative_current AVG v(OUT) FROM=4m TO=5m
+.meas tran reference AVG v(VREF) FROM=2m TO=5m
+.meas tran hall_positive AVG v(xdut.pnode_R2_2) FROM=2m TO=2.9m
+.meas tran hall_negative AVG v(xdut.pnode_R2_2) FROM=4m TO=5m
+BLOSS PRIMARY_DROP 0 V=v(IP)-v(IM)
+* R=V/I during the positive-current steady-state window, including PCB copper.
+BPATH PRIMARY_R 0 V=v(PRIMARY_DROP)/0.2
+BERROR GAIN_ERROR 0 V=v(OUT)-(v(VREF)-20*(v(xdut.pnode_R2_2)-v(VREF)))
+.meas tran primary_resistance AVG v(PRIMARY_R) FROM=2m TO=2.9m
+.meas tran primary_path_drop AVG v(PRIMARY_DROP) FROM=2m TO=2.9m
+.meas tran gain_error AVG v(GAIN_ERROR) FROM=2m TO=2.9m
+.meas tran settled_after_200us FIND v(OUT) AT=1.201m
+.meas tran supply_current AVG i(VPOWER) FROM=2m TO=3m
+.meas tran finished FIND time AT=5m
+.end

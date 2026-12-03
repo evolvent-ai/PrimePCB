@@ -1,0 +1,89 @@
+* Functional device models for nominal circuit simulation.
+* License: CC0-style, as supplied by the model authors.
+* Parameter references: TI SLLS654E; onsemi MJD44H11/D; Diodes DS13002.
+*
+* MC33063A-Q1 functional model, package pin order:
+*   CII=pin5 comparator input, DC=pin8 driver collector, GND=pin4,
+*   IPK=pin7 current-sense input, SC=pin1 switch collector, SE=pin2 switch emitter,
+*   TC=pin3 timing capacitor, VCC=pin6
+* Oscillator: CT charged with ICHG and discharged with ICHG*RATIO between VLO and VHI
+*   (datasheet 6.3: upper 1.25 V, lower 0.75 V; ratio 6.5 typ). With the 0.5 V
+*   swing, Ichg 35 uA typ would give about 60 kHz at 1 nF, outside fosc 24-42 kHz
+*   (5.5). The author therefore calibrates ICHG to the datasheet minimum 24 uA,
+*   which keeps Ichg (24-42 uA), Idischg (156 uA, 140-260) and fosc at 1 nF all
+*   inside the published limits.
+* Current limit: when VCC-IPK exceeds about VIPK (300 mV typ, 5.5), an extra CT
+*   charge current (Fig 6-2 behaviour) drives CT quickly to the upper threshold.
+* Comparator: VTH 1.25 V (5.7). Latch set while charging and CII<VTH; reset when
+*   discharging begins (6.3 functional description).
+* Output stage: driver NPN (collector DC) feeding switch NPN (SC->SE) with the
+*   100 ohm base-emitter resistor of the switch (datasheet note to 5.6).
+*   Switch hFE 75 typ (5.6). Quiescent current and temperature not modelled.
+* ---------------------------------------------------------------------------
+.SUBCKT MC33063A_NOMINAL CII DC GND IPK SC SE TC VCC
++ PARAMS: ICHG=24u RATIO=6.5 VHI=1.25 VLO=0.75 VTH=1.25 VIPK=0.30 ILIM=3m
+* oscillator state: 1 = discharging
+BOSC OSCR 0 V={V(TC,GND) > VHI ? 1 : (V(TC,GND) < VLO ? 0 : (V(OSCF) > 0.5 ? 1 : 0))}
+ROSC OSCR OSCF 100
+COSC OSCF 0 100p
+* comparator: 1 when feedback is below the reference
+BCMP CMPR 0 V={V(CII,GND) < VTH ? 1 : 0}
+RCMP CMPR CMPF 100
+CCMP CMPF 0 100p
+* output latch
+BLAT QR 0 V={V(OSCF) > 0.5 ? 0 : ((V(CMPF) > 0.5) ? 1 : (V(QF) > 0.5 ? 1 : 0))}
+RLAT QR QF 100
+CLAT QF 0 100p
+* timing capacitor current: charge (with current-limit boost) or discharge
+BCT GND TC I={V(VCC,GND) > 10m ? (V(OSCF) > 0.5 ? -ICHG*RATIO : ICHG + ILIM*0.5*(1+tanh((V(VCC,IPK)-VIPK)/5m))) : 0}
+DCTL GND TC DFAC_CLAMP
+DCTH TC VCC DFAC_CLAMP
+* driver base current source from VCC while the latch is set
+BDRV VCC B1 I={2m*V(QF)}
+RB1 B1 SE 20k
+QDRV DC B1 B2 QFAC_INT
+RBE B2 SE 100
+QSW SC B2 SE QFAC_SW
+.MODEL DFAC_CLAMP D (IS=1e-14 N=1)
+.MODEL QFAC_INT NPN (IS=1e-15 BF=75 VAF=60 RC=2 TF=1n CJC=2p CJE=2p)
+.MODEL QFAC_SW NPN (IS=5e-14 BF=75 IKF=1.5 VAF=60 RC=0.2 RE=0.05 TF=2n TR=200n CJC=20p CJE=20p)
+.ENDS MC33063A_NOMINAL
+*
+* ---------------------------------------------------------------------------
+* MJD44H11 NPN, Gummel-Poon parameters chosen by the author to meet onsemi
+* MJD44H11/D Rev.21 characteristics: hFE >= 60 at IC 2 A / VCE 1 V, >= 40 at
+* 4 A; VCE(sat) <= 1 V at 8 A / IB 0.4 A; VBE(sat) <= 1.5 V at 8 A / 0.8 A;
+* Ccb 45 pF typ at VCB 10 V; fT 85 MHz typ; ts 500 ns typ (5 A, 0.5/0.5 A).
+* ---------------------------------------------------------------------------
+.MODEL QFAC_MJD44H11 NPN (IS=2e-13 NF=1 BF=150 IKF=5 VAF=100 BR=5 NR=1
++ ISE=5e-12 NE=1.6 RB=0.3 RC=0.04 RE=0.02 CJC=135p VJC=0.7 MJC=0.4
++ CJE=600p VJE=0.75 MJE=0.4 TF=1.8n TR=800n)
+.SUBCKT MJD44H11_NOMINAL C B E
+QCORE C B E QFAC_MJD44H11
+.ENDS MJD44H11_NOMINAL
+*
+* ---------------------------------------------------------------------------
+* B160 Schottky, author-chosen diode equation parameters meeting Diodes DS13002:
+* VF <= 0.7 V at 1 A (25 C), IR <= 0.5 mA at 60 V, CT 110 pF typ at VR 4 V.
+* ---------------------------------------------------------------------------
+.MODEL DFAC_B160 D (IS=10u N=1.4 RS=0.05 CJO=330p VJ=0.5 M=0.5 BV=60 IBV=0.5m TT=0)
+.SUBCKT B160_NOMINAL A K
+DCORE A K DFAC_B160
+.ENDS B160_NOMINAL
+*
+* ---------------------------------------------------------------------------
+* Passive wrappers (author-written; values from Bourns SRN6045TA-101M datasheet
+* DCR 456 mOhm +20 %, and the declared 0.15 ohm capacitor ESR / 29 k trim setting).
+* ---------------------------------------------------------------------------
+.SUBCKT L100U_NOMINAL A B
+LCORE A N 100u
+RDCR N B .5472
+.ENDS L100U_NOMINAL
+.SUBCKT C100U_NOMINAL P N
+RESR P C .15
+CCORE C N 100u
+.ENDS C100U_NOMINAL
+.SUBCKT TRIM100K_NOMINAL A W B
+RLOWER A W 71k
+RUPPER W B 29k
+.ENDS TRIM100K_NOMINAL

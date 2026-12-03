@@ -1,0 +1,50 @@
+burst_slow complete actual PCB feedback compressor
+{{MODELS}}
+.param POT_RV1=0.9 POT_RV2=0.5 POT_RV3=0.8 POT_RV4=0.5
+.include "{{DUT}}"
+XDUT VP 0 IN OUT DUT
+.temp 25
+.options method=gear numdgt=10
+VPLUS VP 0 PWL(0 9 0.9 9 0.92 9 1 9 1.01 9 1.02 9 1.37 9 1.39 9 1.4 9 1.41 9 1.43 9 1.8 9 1.82 9 2.47 9 2.48 9 2.49 9 2.5 9 2.500002 9)
+BINPUT IN_SOURCE 0 V=(time<1 ? .02 : (time<1.4 ? 0.4 : .02))*sin(6283.185307179586*time)
+VIN IN IN_SOURCE 0
+RL OUT 0 100000
+.tran 2e-06 2.500002 0 2e-06
+.meas tran out_pp PP v(OUT) FROM=2.48 TO=2.5
+.meas tran amp_pp PP v(xdut.pcb_node_2) FROM=2.48 TO=2.5
+.meas tran buffer_pp PP v(xdut.pcb_node_4) FROM=2.48 TO=2.5
+.meas tran output_divider PARAM='out_pp/amp_pp'
+.meas tran buffer_dc AVG v(xdut.pcb_node_4) FROM=2.48 TO=2.5
+.meas tran reference_dc AVG v(xdut.pcb_node_3) FROM=2.48 TO=2.5
+.meas tran level_dc AVG v(xdut.pcb_node_6) FROM=2.48 TO=2.5
+.meas tran amp_dc AVG v(xdut.pcb_node_2) FROM=2.48 TO=2.5
+.meas tran out_dc AVG v(OUT) FROM=2.48 TO=2.5
+.meas tran supply AVG i(VPLUS) FROM=2.48 TO=2.5
+.meas tran finished FIND time AT=2.5
+.meas tran amp_in_lo MIN v(xdut.pcb_node_1) FROM=2.48 TO=2.5
+.meas tran amp_in_hi MAX v(xdut.pcb_node_1) FROM=2.48 TO=2.5
+.meas tran amp_out_lo MIN v(xdut.pcb_node_2) FROM=2.48 TO=2.5
+.meas tran amp_out_hi MAX v(xdut.pcb_node_2) FROM=2.48 TO=2.5
+.meas tran n15_lo MIN v(xdut.pcb_node_12) FROM=2.48 TO=2.5
+.meas tran n15_hi MAX v(xdut.pcb_node_12) FROM=2.48 TO=2.5
+.meas tran n14_lo MIN v(xdut.pcb_node_11) FROM=2.48 TO=2.5
+.meas tran n14_hi MAX v(xdut.pcb_node_11) FROM=2.48 TO=2.5
+.meas tran n16_lo MIN v(xdut.pcb_node_13) FROM=2.48 TO=2.5
+.meas tran n16_hi MAX v(xdut.pcb_node_13) FROM=2.48 TO=2.5
+.meas tran n17_lo MIN v(xdut.pcb_node_14) FROM=2.48 TO=2.5
+.meas tran n17_hi MAX v(xdut.pcb_node_14) FROM=2.48 TO=2.5
+.meas tran n18_lo MIN v(xdut.pcb_node_15) FROM=2.48 TO=2.5
+.meas tran n18_hi MAX v(xdut.pcb_node_15) FROM=2.48 TO=2.5
+.meas tran rect_lo MIN v(xdut.pcb_node_21) FROM=2.48 TO=2.5
+.meas tran rect_hi MAX v(xdut.pcb_node_21) FROM=2.48 TO=2.5
+.meas tran pre_envelope AVG v(xdut.pcb_node_21) FROM=.9 TO=.92
+.meas tran attack_envelope AVG v(xdut.pcb_node_21) FROM=1.01 TO=1.02
+.meas tran active_envelope AVG v(xdut.pcb_node_21) FROM=1.37 TO=1.39
+.meas tran early_release AVG v(xdut.pcb_node_21) FROM=1.41 TO=1.43
+.meas tran late_release AVG v(xdut.pcb_node_21) FROM=1.8 TO=1.82
+.meas tran gate_active AVG v(xdut.pcb_node_12) FROM=1.37 TO=1.39
+.meas tran gate_late AVG v(xdut.pcb_node_12) FROM=2.47 TO=2.49
+.meas tran envelope_release_ratio PARAM='late_release/active_envelope'
+.meas tran gate_release_ratio PARAM='gate_late/gate_active'
+.options rshunt=1e12
+.end

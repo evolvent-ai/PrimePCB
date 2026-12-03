@@ -1,0 +1,54 @@
+transient_low_supply fullactualPCBdual-modefilter
+{{MODELS}}
+.param MODE=0 POT_RV1=0.5 POT_RV2=0.5 RESONANCE=0.98
+.include "{{DUT}}"
+XDUT VP 0 VN IN CV OUT DUT
+VP VP 0 11.5
+VN VN 0 -11.5
+VCV CV 0 0.8
+VIN IN 0 DC 0 AC 1 SIN(0 0.01 1000)
+RL OUT 0 100000
+.temp 25
+.options method=gear numdgt=10
+BR5 MONR5 0 V=(v(xdut.pcb_node_27)-v(xdut.pcb_node_23))/10000
+BR13 MONR13 0 V=(v(xdut.pcb_node_27)-v(xdut.pcb_node_19))/10000
+Bh1c MONh1c 0 V=v(OUT)*cos(6283.185307179586*time)
+Bh1s MONh1s 0 V=v(OUT)*sin(6283.185307179586*time)
+Bh2c MONh2c 0 V=v(OUT)*cos(12566.370614359172*time)
+Bh2s MONh2s 0 V=v(OUT)*sin(12566.370614359172*time)
+Bh3c MONh3c 0 V=v(OUT)*cos(18849.55592153876*time)
+Bh3s MONh3s 0 V=v(OUT)*sin(18849.55592153876*time)
+Bh5c MONh5c 0 V=v(OUT)*cos(31415.926535897932*time)
+Bh5s MONh5s 0 V=v(OUT)*sin(31415.926535897932*time)
+.tran 5e-7 0.200001 0 5e-7
+.meas tran finished FIND time AT=0.2
+.meas tran base_dc AVG v(xdut.pcb_node_1) FROM=0.19 TO=0.2
+.meas tran emitter_dc AVG v(xdut.pcb_node_5) FROM=0.19 TO=0.2
+.meas tran scaled_dc AVG v(xdut.pcb_node_27) FROM=0.19 TO=0.2
+.meas tran control_out_dc AVG v(xdut.pcb_node_3) FROM=0.19 TO=0.2
+.meas tran r5_bias_current AVG v(MONR5) FROM=0.19 TO=0.2
+.meas tran r13_bias_current AVG v(MONR13) FROM=0.19 TO=0.2
+.meas tran out_pp PP v(OUT) FROM=0.19 TO=0.2
+.meas tran stage1_pp PP v(xdut.pcb_node_28) FROM=0.19 TO=0.2
+.meas tran stage2_pp PP v(xdut.pcb_node_29) FROM=0.19 TO=0.2
+.meas tran bridge_out_pp PP v(xdut.pcb_node_2) FROM=0.19 TO=0.2
+.meas tran stage1_dc AVG v(xdut.pcb_node_28) FROM=0.19 TO=0.2
+.meas tran stage2_dc AVG v(xdut.pcb_node_29) FROM=0.19 TO=0.2
+.meas tran bridge_out_dc AVG v(xdut.pcb_node_2) FROM=0.19 TO=0.2
+.meas tran out_dc AVG v(OUT) FROM=0.19 TO=0.2
+.meas tran out_min MIN v(OUT) FROM=0.19 TO=0.2
+.meas tran out_max MAX v(OUT) FROM=0.19 TO=0.2
+.meas tran h1c AVG v(MONh1c) FROM=0.19 TO=0.2
+.meas tran h1s AVG v(MONh1s) FROM=0.19 TO=0.2
+.meas tran h2c AVG v(MONh2c) FROM=0.19 TO=0.2
+.meas tran h2s AVG v(MONh2s) FROM=0.19 TO=0.2
+.meas tran h3c AVG v(MONh3c) FROM=0.19 TO=0.2
+.meas tran h3s AVG v(MONh3s) FROM=0.19 TO=0.2
+.meas tran h5c AVG v(MONh5c) FROM=0.19 TO=0.2
+.meas tran h5s AVG v(MONh5s) FROM=0.19 TO=0.2
+.meas tran fundamental_gain PARAM='2*sqrt(h1c*h1c+h1s*h1s)/0.01'
+.meas tran distortion PARAM='sqrt(h2c*h2c+h2s*h2s+h3c*h3c+h3s*h3s+h5c*h5c+h5s*h5s)/sqrt(h1c*h1c+h1s*h1s)'
+.meas tran supply_p AVG i(VP) FROM=0.19 TO=0.2
+.meas tran supply_n AVG i(VN) FROM=0.19 TO=0.2
+.options rshunt=1e12
+.end

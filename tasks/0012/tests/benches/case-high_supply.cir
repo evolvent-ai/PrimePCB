@@ -1,0 +1,34 @@
+three-channel-dimmable-current-driver high_supply
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 CTRL1 CTRL2 CTRL3 LED1P LED1N LED2P LED2N LED3P LED3N DUT
+.options rshunt=1e12 method=trap reltol=1e-5 itl4=500
+VPOWER VRAW 0 PWL(0 0 10u 20)
+RWIRE VRAW VCC .1
+VC1 CTRL1 0 3.3
+VC2 CTRL2 0 3.3
+VC3 CTRL3 0 PWL(0 3.3 400u 3.3 400.1u 0 800u 0 800.1u 3.3)
+VMEASURE1 LED1P LOAD1 0
+BLOAD1 LOAD1 LED1N I=.5*(v(LOAD1,LED1N)-9+sqrt((v(LOAD1,LED1N)-9)^2+1e-8))/.8
+VMEASURE2 LED2P LOAD2 0
+BLOAD2 LOAD2 LED2N I=.5*(v(LOAD2,LED2N)-9+sqrt((v(LOAD2,LED2N)-9)^2+1e-8))/.8
+VMEASURE3 LED3P LOAD3 0
+BLOAD3 LOAD3 LED3N I=.5*(v(LOAD3,LED3N)-9+sqrt((v(LOAD3,LED3N)-9)^2+1e-8))/.8
+.tran 20n 1.2001m 0 20n uic
+.meas tran channel1_current AVG i(VMEASURE1) FROM=300u TO=390u
+.meas tran channel1_restored AVG i(VMEASURE1) FROM=1.1m TO=1.2m
+.meas tran channel1_current_ripple PP i(VMEASURE1) FROM=300u TO=390u
+.meas tran channel1_switching_period TRIG v(xdut.pnode_D1_2) VAL=10.0 TD=300u RISE=1 TARG v(xdut.pnode_D1_2) VAL=10.0 TD=300u RISE=2
+.meas tran channel2_current AVG i(VMEASURE2) FROM=300u TO=390u
+.meas tran channel2_restored AVG i(VMEASURE2) FROM=1.1m TO=1.2m
+.meas tran channel2_current_ripple PP i(VMEASURE2) FROM=300u TO=390u
+.meas tran channel2_switching_period TRIG v(xdut.pnode_D2_2) VAL=10.0 TD=300u RISE=1 TARG v(xdut.pnode_D2_2) VAL=10.0 TD=300u RISE=2
+.meas tran channel3_current AVG i(VMEASURE3) FROM=300u TO=390u
+.meas tran channel3_restored AVG i(VMEASURE3) FROM=1.1m TO=1.2m
+.meas tran channel3_current_ripple PP i(VMEASURE3) FROM=300u TO=390u
+.meas tran channel3_switching_period TRIG v(xdut.pnode_D3_2) VAL=10.0 TD=300u RISE=1 TARG v(xdut.pnode_D3_2) VAL=10.0 TD=300u RISE=2
+.meas tran channel3_shutdown AVG i(VMEASURE3) FROM=700u TO=790u
+.meas tran channel1_undisturbed AVG i(VMEASURE1) FROM=700u TO=790u
+.meas tran channel2_undisturbed AVG i(VMEASURE2) FROM=700u TO=790u
+.meas tran finished FIND time AT=1.2m
+.end

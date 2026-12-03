@@ -1,0 +1,42 @@
+manual_high complete actual-PCB five pulse shaper
+{{MODELS}}
+.param SEL2=1 SEL3=1 SEL4=1 SEL5=1
+.include "{{DUT}}"
+XDUT VP 0 VN IN CV MAN OUT DUT
+.temp 25
+.options method=gear numdgt=10
+VP VP 0 PWL(0 12 0.09207227248657622 12 0.09293718148120672 12 0.09380209047583721 12 0.0946669994704677 12 0.095 12 0.0955319084650982 12 0.09639681745972868 12 0.09726172645435918 12 0.09812663544898967 12 0.09927954497315246 12 0.1 12 0.100001 12)
+VN VN 0 -12
+VIN IN 0 PWL(0 -5 0.009999000000000001 5 0.01 -5) R=0
+VCV CV 0 0
+VMAN MAN 0 2.3
+RL OUT 0 100000
+.tran 1e-06 0.100001 0 1e-06
+.meas tran finished FIND time AT=0.1
+.meas tran out_pp PP v(OUT) FROM=0.09002 TO=0.09998
+.meas tran out_dc AVG v(OUT) FROM=0.09002 TO=0.09998
+.meas tran zneg AVG v(xdut.pcb_node_30) FROM=0.09002 TO=0.09998
+.meas tran raw_reference AVG v(xdut.pcb_node_27) FROM=0.09002 TO=0.09998
+.meas tran rhi AVG v(xdut.pcb_node_26) FROM=0.09002 TO=0.09998
+.meas tran q_middle FIND v(xdut.pcb_node_25) AT=0.095
+.meas tran first_pulse_high FIND v(OUT) AT=0.09207227248657622
+.meas tran gap1_low FIND v(OUT) AT=0.09293718148120672
+.meas tran pulse2_level FIND v(OUT) AT=0.09380209047583721
+.meas tran gap2_low FIND v(OUT) AT=0.0946669994704677
+.meas tran pulse3_level FIND v(OUT) AT=0.0955319084650982
+.meas tran gap3_low FIND v(OUT) AT=0.09639681745972868
+.meas tran pulse4_level FIND v(OUT) AT=0.09726172645435918
+.meas tran gap4_low FIND v(OUT) AT=0.09812663544898967
+.meas tran pulse5_level FIND v(OUT) AT=0.09927954497315246
+.meas tran pulse_count WHEN v(OUT)=0 RISE=5 TD=0.0901
+.meas tran n28_min MIN v(xdut.pcb_node_15) FROM=0.09002 TO=0.09998
+.meas tran n28_max MAX v(xdut.pcb_node_15) FROM=0.09002 TO=0.09998
+.meas tran n29_min MIN v(xdut.pcb_node_16) FROM=0.09002 TO=0.09998
+.meas tran n29_max MAX v(xdut.pcb_node_16) FROM=0.09002 TO=0.09998
+.meas tran n31_min MIN v(xdut.pcb_node_18) FROM=0.09002 TO=0.09998
+.meas tran n31_max MAX v(xdut.pcb_node_18) FROM=0.09002 TO=0.09998
+.meas tran n5_min MIN v(xdut.pcb_node_21) FROM=0.09002 TO=0.09998
+.meas tran n5_max MAX v(xdut.pcb_node_21) FROM=0.09002 TO=0.09998
+.meas tran positive_cap_current PARAM='(12-raw_reference)/3900'
+.options rshunt=1e12
+.end

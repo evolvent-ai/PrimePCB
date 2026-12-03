@@ -1,0 +1,31 @@
+ultrasonic-bandpass-threshold-receiver burst_high_supply
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 RX CONTROL DETECT DUT
+.options rshunt=1e12 method=gear
+VPOWER VCC 0 3.6
+.options reltol=1e-4
+VCONTROL CONTROL 0 1.6363636363636362
+RLOAD DETECT 0 100000
+CLOAD DETECT 0 2e-11
+RSRC STIM RX 1k
+BPOST_OUT OBS_POST_OUT 0 V=v(xdut.pnode_R2_2)
+BPRE_OUT OBS_PRE_OUT 0 V=v(xdut.pnode_R15_1)
+BFILTER_OUT OBS_FILTER_OUT 0 V=v(xdut.pnode_C11_2)
+BTHRESHOLD OBS_THRESHOLD 0 V=v(xdut.pnode_C3_1)
+BVMID OBS_VMID 0 V=v(xdut.pnode_C15_2)
+BSIGNAL STIM 0 V=0.02*sin(2*pi*40000*time)*(time>500u)*(time<1m)
+.tran .1u 2.0001m 0 .1u
+.meas tran midpoint_bias AVG v(OBS_VMID) FROM=300u TO=400u
+.meas tran threshold_bias AVG v(OBS_THRESHOLD) FROM=300u TO=400u
+.meas tran idle_output AVG v(DETECT) FROM=300u TO=400u
+.meas tran recovered_output MAX v(DETECT) FROM=1.8m TO=2m
+.meas tran bias_stability PP v(OBS_VMID) FROM=300u TO=2m
+.meas tran detected_high MAX v(DETECT) FROM=700u TO=1m
+.meas tran detected_low MIN v(DETECT) FROM=700u TO=1m
+.meas tran pulse_activity AVG v(DETECT) FROM=700u TO=1m
+.meas tran carrier_period TRIG v(DETECT) VAL=1.8 RISE=1 TD=700u TARG v(DETECT) VAL=1.8 RISE=10 TD=700u
+.meas tran detection_latency WHEN v(DETECT)=1.8 RISE=1
+.meas tran analog_amplitude PP v(OBS_POST_OUT) FROM=700u TO=1m
+.meas tran finished FIND time AT=2m
+.end

@@ -1,0 +1,4273 @@
+{
+  "version": "pcb-engineering-v3.1",
+  "rules": [
+    {
+      "id": "candidate_parse",
+      "version": "1",
+      "method": "native_parse",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {},
+      "requires": [],
+      "basis": {
+        "source": "The submitted file must be a readable KiCad PCB."
+      },
+      "parameters": {},
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "circuit_integrity"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "design_integrity",
+      "version": "1",
+      "method": "check_design_integrity",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "placement_constraints": {
+          "allowed_component_layers": {}
+        }
+      },
+      "requires": [
+        "candidate_parse"
+      ],
+      "basis": {
+        "source": "Preserve the specified component, circuit, board and fixed-pose constraints."
+      },
+      "parameters": {},
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "circuit_integrity"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "manufacturing_drc",
+      "version": "1",
+      "method": "check_native_manufacturing_drc",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {},
+      "requires": [
+        "design_integrity"
+      ],
+      "basis": {
+        "source": "Meet the published manufacturing dimensions and design rules."
+      },
+      "parameters": {},
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "circuit_integrity",
+        "manufacturing_rules"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "physical_connectivity",
+      "version": "1",
+      "method": "check_physical_connectivity",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {},
+      "requires": [
+        "design_integrity"
+      ],
+      "basis": {
+        "source": "Connect every required physical pad with copper and isolate different nets."
+      },
+      "parameters": {},
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "circuit_integrity"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "schematic_parity",
+      "version": "1",
+      "method": "check_schematic_parity",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {},
+      "requires": [
+        "candidate_parse"
+      ],
+      "basis": {
+        "source": "Preserve component values and pin-to-net connectivity from the supplied schematic."
+      },
+      "parameters": {},
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "circuit_integrity"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "circuit_assertions",
+      "version": "1",
+      "method": "check_netlist_assertions",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {},
+      "requires": [
+        "design_integrity"
+      ],
+      "basis": {
+        "source": "Preserve the named component, pin and network relationships."
+      },
+      "parameters": {},
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "circuit_integrity"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "reference_readability",
+      "version": "1",
+      "method": "routing_witness",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {},
+      "requires": [
+        "design_integrity"
+      ],
+      "basis": {
+        "source": "Visible component-side references with horizontal or vertical baselines and the published text dimensions, clearance and footprint distance."
+      },
+      "parameters": {
+        "criterion": "reference_readability"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "board_routing"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "placement_consistency",
+      "version": "1",
+      "method": "routing_witness",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {},
+      "requires": [
+        "design_integrity"
+      ],
+      "basis": {
+        "source": "Movable components use 90-degree orientations; declared access groups retain their specified alignment."
+      },
+      "parameters": {
+        "criterion": "placement_consistency"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "board_routing"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "routing_geometry",
+      "version": "3",
+      "method": "routing_witness",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {},
+      "requires": [
+        "manufacturing_drc",
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Straight tracks use 45-degree increments within 0.5 degrees; arcs and declared plane-net copper zones are allowed."
+      },
+      "parameters": {
+        "criterion": "routing_geometry"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "board_routing"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "routing_redundancy",
+      "version": "3",
+      "method": "routing_witness",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {},
+      "requires": [
+        "manufacturing_drc",
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "No removable staircases, unnecessary bends, avoidable detours, redundant signal vias or dangling signal stubs with a replacement preserving all declared electrical-layout limits, copper connectivity and manufacturing rules."
+      },
+      "parameters": {
+        "criterion": "routing_redundancy"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "board_routing"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mechanical_model",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {},
+      "requires": [
+        "design_integrity"
+      ],
+      "basis": {
+        "source": "Valid exact solid board/component models"
+      },
+      "parameters": {
+        "selection": "model"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_containment_pcb",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "pcb"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "containment"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_enclosure_pcb",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "pcb"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "enclosure"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_containment_C1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "C1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "containment"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_enclosure_C1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "C1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "enclosure"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_pcb_collision_C1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "C1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Exact component-to-PCB interference"
+      },
+      "parameters": {
+        "selection": "pcb_collision"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_containment_C2",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "C2"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "containment"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_enclosure_C2",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "C2"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "enclosure"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_pcb_collision_C2",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "C2"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Exact component-to-PCB interference"
+      },
+      "parameters": {
+        "selection": "pcb_collision"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_containment_C3",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "C3"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "containment"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_enclosure_C3",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "C3"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "enclosure"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_pcb_collision_C3",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "C3"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Exact component-to-PCB interference"
+      },
+      "parameters": {
+        "selection": "pcb_collision"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_containment_D1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "D1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "containment"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_enclosure_D1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "D1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "enclosure"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_pcb_collision_D1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "D1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Exact component-to-PCB interference"
+      },
+      "parameters": {
+        "selection": "pcb_collision"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_containment_D90",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "D90"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "containment"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_enclosure_D90",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "D90"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "enclosure"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_pcb_collision_D90",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "D90"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Exact component-to-PCB interference"
+      },
+      "parameters": {
+        "selection": "pcb_collision"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_containment_J1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "J1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "containment"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_enclosure_J1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "J1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "enclosure"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_pcb_collision_J1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "J1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Exact component-to-PCB interference"
+      },
+      "parameters": {
+        "selection": "pcb_collision"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_containment_J2",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "J2"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "containment"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_enclosure_J2",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "J2"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "enclosure"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_pcb_collision_J2",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "J2"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Exact component-to-PCB interference"
+      },
+      "parameters": {
+        "selection": "pcb_collision"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_containment_L1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "L1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "containment"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_enclosure_L1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "L1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "enclosure"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_pcb_collision_L1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "L1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Exact component-to-PCB interference"
+      },
+      "parameters": {
+        "selection": "pcb_collision"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_containment_Q1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "Q1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "containment"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_enclosure_Q1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "Q1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "enclosure"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_pcb_collision_Q1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "Q1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Exact component-to-PCB interference"
+      },
+      "parameters": {
+        "selection": "pcb_collision"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_containment_R1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "R1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "containment"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_enclosure_R1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "R1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "enclosure"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_pcb_collision_R1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "R1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Exact component-to-PCB interference"
+      },
+      "parameters": {
+        "selection": "pcb_collision"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_containment_R2",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "R2"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "containment"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_enclosure_R2",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "R2"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "enclosure"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_pcb_collision_R2",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "R2"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Exact component-to-PCB interference"
+      },
+      "parameters": {
+        "selection": "pcb_collision"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_containment_R3",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "R3"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "containment"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_enclosure_R3",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "R3"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "enclosure"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_pcb_collision_R3",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "R3"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Exact component-to-PCB interference"
+      },
+      "parameters": {
+        "selection": "pcb_collision"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_containment_R4",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "R4"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "containment"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_enclosure_R4",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "R4"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "enclosure"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_pcb_collision_R4",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "R4"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Exact component-to-PCB interference"
+      },
+      "parameters": {
+        "selection": "pcb_collision"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_containment_R6",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "R6"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "containment"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_enclosure_R6",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "R6"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "enclosure"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_pcb_collision_R6",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "R6"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Exact component-to-PCB interference"
+      },
+      "parameters": {
+        "selection": "pcb_collision"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_containment_U1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "U1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "containment"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_enclosure_U1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "U1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published assembly-space/height or enclosure/rib clearance"
+      },
+      "parameters": {
+        "selection": "enclosure"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit",
+        "assembly_clearance"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mech_pcb_collision_U1",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "reference": "U1"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Exact component-to-PCB interference"
+      },
+      "parameters": {
+        "selection": "pcb_collision"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mechanical_component_collisions",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {},
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Exact pairwise component intersections"
+      },
+      "parameters": {
+        "selection": "part_collisions"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mating_J1-mating-housing-and-wire",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "terminal": "J1-mating-housing-and-wire"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published connector/adjuster access envelope"
+      },
+      "parameters": {
+        "selection": "terminal"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mating_J2-mating-housing-and-wire",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "terminal": "J2-mating-housing-and-wire"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published connector/adjuster access envelope"
+      },
+      "parameters": {
+        "selection": "terminal"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "mating_R4-adjustment-tool",
+      "version": "1",
+      "method": "mechanical_checks",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "terminal": "R4-adjustment-tool"
+      },
+      "requires": [
+        "mechanical_model"
+      ],
+      "basis": {
+        "source": "Published connector/adjuster access envelope"
+      },
+      "parameters": {
+        "selection": "terminal"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "mechanical_fit"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "exposure_FB_SW",
+      "version": "2",
+      "method": "sensitive_exposure",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "victim": "/FB",
+        "aggressor": "/SW"
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared copper clearance, adjacent length and projected overlap limits for the named networks."
+      },
+      "parameters": {
+        "exposure_geometry_policy": {
+          "version": "sensitive-copper-v2",
+          "minimum_same_layer_gap_mm": 0.4,
+          "adjacency_gap_mm": 1.0,
+          "arc_chord_tolerance_mm": 0.001
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "same_layer_clearance_shortfall_mm": {
+              "max": 1e-06
+            },
+            "adjacent_route_length_mm": {
+              "max": 10.0
+            },
+            "cross_layer_overlap_area_mm2": {
+              "max": 1.0
+            },
+            "adjacent_zone_area_mm2": {
+              "max": 1e-06
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "sensitive_node_exposure"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "exposure_FB_BASE",
+      "version": "2",
+      "method": "sensitive_exposure",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "victim": "/FB",
+        "aggressor": "/BASE"
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared copper clearance, adjacent length and projected overlap limits for the named networks."
+      },
+      "parameters": {
+        "exposure_geometry_policy": {
+          "version": "sensitive-copper-v2",
+          "minimum_same_layer_gap_mm": 0.4,
+          "adjacency_gap_mm": 1.0,
+          "arc_chord_tolerance_mm": 0.001
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "same_layer_clearance_shortfall_mm": {
+              "max": 1e-06
+            },
+            "adjacent_route_length_mm": {
+              "max": 10.0
+            },
+            "cross_layer_overlap_area_mm2": {
+              "max": 1.0
+            },
+            "adjacent_zone_area_mm2": {
+              "max": 1e-06
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "sensitive_node_exposure"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "exposure_FB_DRIVE",
+      "version": "2",
+      "method": "sensitive_exposure",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "victim": "/FB",
+        "aggressor": "/DRIVE"
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared copper clearance, adjacent length and projected overlap limits for the named networks."
+      },
+      "parameters": {
+        "exposure_geometry_policy": {
+          "version": "sensitive-copper-v2",
+          "minimum_same_layer_gap_mm": 0.4,
+          "adjacency_gap_mm": 1.0,
+          "arc_chord_tolerance_mm": 0.001
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "same_layer_clearance_shortfall_mm": {
+              "max": 1e-06
+            },
+            "adjacent_route_length_mm": {
+              "max": 10.0
+            },
+            "cross_layer_overlap_area_mm2": {
+              "max": 1.0
+            },
+            "adjacent_zone_area_mm2": {
+              "max": 1e-06
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "sensitive_node_exposure"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "exposure_SENSE_SW",
+      "version": "2",
+      "method": "sensitive_exposure",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "victim": "/SENSE",
+        "aggressor": "/SW"
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared copper clearance, adjacent length and projected overlap limits for the named networks."
+      },
+      "parameters": {
+        "exposure_geometry_policy": {
+          "version": "sensitive-copper-v2",
+          "minimum_same_layer_gap_mm": 0.2,
+          "adjacency_gap_mm": 1.0,
+          "arc_chord_tolerance_mm": 0.001
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "same_layer_clearance_shortfall_mm": {
+              "max": 1e-06
+            },
+            "adjacent_route_length_mm": {
+              "max": 10.0
+            },
+            "cross_layer_overlap_area_mm2": {
+              "max": 2.0
+            },
+            "adjacent_zone_area_mm2": {
+              "max": 1e-06
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "sensitive_node_exposure"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "exposure_SENSE_BASE",
+      "version": "2",
+      "method": "sensitive_exposure",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "victim": "/SENSE",
+        "aggressor": "/BASE"
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared copper clearance, adjacent length and projected overlap limits for the named networks."
+      },
+      "parameters": {
+        "exposure_geometry_policy": {
+          "version": "sensitive-copper-v2",
+          "minimum_same_layer_gap_mm": 0.2,
+          "adjacency_gap_mm": 1.0,
+          "arc_chord_tolerance_mm": 0.001
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "same_layer_clearance_shortfall_mm": {
+              "max": 1e-06
+            },
+            "adjacent_route_length_mm": {
+              "max": 10.0
+            },
+            "cross_layer_overlap_area_mm2": {
+              "max": 2.0
+            },
+            "adjacent_zone_area_mm2": {
+              "max": 1e-06
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "sensitive_node_exposure"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "exposure_SENSE_DRIVE",
+      "version": "2",
+      "method": "sensitive_exposure",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "victim": "/SENSE",
+        "aggressor": "/DRIVE"
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared copper clearance, adjacent length and projected overlap limits for the named networks."
+      },
+      "parameters": {
+        "exposure_geometry_policy": {
+          "version": "sensitive-copper-v2",
+          "minimum_same_layer_gap_mm": 0.2,
+          "adjacency_gap_mm": 1.0,
+          "arc_chord_tolerance_mm": 0.001
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "same_layer_clearance_shortfall_mm": {
+              "max": 1e-06
+            },
+            "adjacent_route_length_mm": {
+              "max": 10.0
+            },
+            "cross_layer_overlap_area_mm2": {
+              "max": 2.0
+            },
+            "adjacent_zone_area_mm2": {
+              "max": 1e-06
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "sensitive_node_exposure"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "exposure_CT_SW",
+      "version": "2",
+      "method": "sensitive_exposure",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "victim": "/CT",
+        "aggressor": "/SW"
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared copper clearance, adjacent length and projected overlap limits for the named networks."
+      },
+      "parameters": {
+        "exposure_geometry_policy": {
+          "version": "sensitive-copper-v2",
+          "minimum_same_layer_gap_mm": 0.4,
+          "adjacency_gap_mm": 1.0,
+          "arc_chord_tolerance_mm": 0.001
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "same_layer_clearance_shortfall_mm": {
+              "max": 1e-06
+            },
+            "adjacent_route_length_mm": {
+              "max": 10.0
+            },
+            "cross_layer_overlap_area_mm2": {
+              "max": 1.0
+            },
+            "adjacent_zone_area_mm2": {
+              "max": 1e-06
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "sensitive_node_exposure"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "exposure_CT_BASE",
+      "version": "2",
+      "method": "sensitive_exposure",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "victim": "/CT",
+        "aggressor": "/BASE"
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared copper clearance, adjacent length and projected overlap limits for the named networks."
+      },
+      "parameters": {
+        "exposure_geometry_policy": {
+          "version": "sensitive-copper-v2",
+          "minimum_same_layer_gap_mm": 0.4,
+          "adjacency_gap_mm": 1.0,
+          "arc_chord_tolerance_mm": 0.001
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "same_layer_clearance_shortfall_mm": {
+              "max": 1e-06
+            },
+            "adjacent_route_length_mm": {
+              "max": 10.0
+            },
+            "cross_layer_overlap_area_mm2": {
+              "max": 1.0
+            },
+            "adjacent_zone_area_mm2": {
+              "max": 1e-06
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "sensitive_node_exposure"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "exposure_CT_DRIVE",
+      "version": "2",
+      "method": "sensitive_exposure",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "victim": "/CT",
+        "aggressor": "/DRIVE"
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared copper clearance, adjacent length and projected overlap limits for the named networks."
+      },
+      "parameters": {
+        "exposure_geometry_policy": {
+          "version": "sensitive-copper-v2",
+          "minimum_same_layer_gap_mm": 0.4,
+          "adjacency_gap_mm": 1.0,
+          "arc_chord_tolerance_mm": 0.001
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "same_layer_clearance_shortfall_mm": {
+              "max": 1e-06
+            },
+            "adjacent_route_length_mm": {
+              "max": 10.0
+            },
+            "cross_layer_overlap_area_mm2": {
+              "max": 1.0
+            },
+            "adjacent_zone_area_mm2": {
+              "max": 1e-06
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "sensitive_node_exposure"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "layout_spice_nominal",
+      "version": "1",
+      "method": "run_layout_spice_cases",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "case_id": "nominal"
+      },
+      "requires": [
+        "manufacturing_drc",
+        "physical_connectivity",
+        "schematic_parity",
+        "candidate_parse",
+        "design_integrity",
+        "circuit_assertions",
+        "routing_geometry",
+        "routing_redundancy",
+        "mechanical_model",
+        "mech_containment_pcb",
+        "mech_enclosure_pcb",
+        "mech_containment_C1",
+        "mech_enclosure_C1",
+        "mech_pcb_collision_C1",
+        "mech_containment_C2",
+        "mech_enclosure_C2",
+        "mech_pcb_collision_C2",
+        "mech_containment_C3",
+        "mech_enclosure_C3",
+        "mech_pcb_collision_C3",
+        "mech_containment_D1",
+        "mech_enclosure_D1",
+        "mech_pcb_collision_D1",
+        "mech_containment_D90",
+        "mech_enclosure_D90",
+        "mech_pcb_collision_D90",
+        "mech_containment_J1",
+        "mech_enclosure_J1",
+        "mech_pcb_collision_J1",
+        "mech_containment_J2",
+        "mech_enclosure_J2",
+        "mech_pcb_collision_J2",
+        "mech_containment_L1",
+        "mech_enclosure_L1",
+        "mech_pcb_collision_L1",
+        "mech_containment_Q1",
+        "mech_enclosure_Q1",
+        "mech_pcb_collision_Q1",
+        "mech_containment_R1",
+        "mech_enclosure_R1",
+        "mech_pcb_collision_R1",
+        "mech_containment_R2",
+        "mech_enclosure_R2",
+        "mech_pcb_collision_R2",
+        "mech_containment_R3",
+        "mech_enclosure_R3",
+        "mech_pcb_collision_R3",
+        "mech_containment_R4",
+        "mech_enclosure_R4",
+        "mech_pcb_collision_R4",
+        "mech_containment_R6",
+        "mech_enclosure_R6",
+        "mech_pcb_collision_R6",
+        "mech_containment_U1",
+        "mech_enclosure_U1",
+        "mech_pcb_collision_U1",
+        "mechanical_component_collisions",
+        "mating_J1-mating-housing-and-wire",
+        "mating_J2-mating-housing-and-wire",
+        "mating_R4-adjustment-tool",
+        "exposure_FB_SW",
+        "exposure_FB_BASE",
+        "exposure_FB_DRIVE",
+        "exposure_SENSE_SW",
+        "exposure_SENSE_BASE",
+        "exposure_SENSE_DRIVE",
+        "exposure_CT_SW",
+        "exposure_CT_BASE",
+        "exposure_CT_DRIVE",
+        "object_C1_feed",
+        "object_C1_return",
+        "object_C1_connections",
+        "object_C2_feed",
+        "object_C2_return",
+        "object_C2_connections",
+        "object_C3_feed",
+        "object_C3_return",
+        "object_C3_connections",
+        "object_return",
+        "object_power",
+        "object_global",
+        "functional_stage_paths",
+        "baker_clamp_paths",
+        "switching_power_paths",
+        "sense_and_driver_paths",
+        "feedback_paths"
+      ],
+      "basis": {
+        "source": "Meet the electrical limits for the stated operating case with the declared PCB interconnect model."
+      },
+      "parameters": {
+        "case_id": "nominal"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "operating_case_simulation",
+        "pcb_parasitic_cases"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "layout_spice_low_input",
+      "version": "1",
+      "method": "run_layout_spice_cases",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "case_id": "low_input"
+      },
+      "requires": [
+        "manufacturing_drc",
+        "physical_connectivity",
+        "schematic_parity",
+        "candidate_parse",
+        "design_integrity",
+        "circuit_assertions",
+        "routing_geometry",
+        "routing_redundancy",
+        "mechanical_model",
+        "mech_containment_pcb",
+        "mech_enclosure_pcb",
+        "mech_containment_C1",
+        "mech_enclosure_C1",
+        "mech_pcb_collision_C1",
+        "mech_containment_C2",
+        "mech_enclosure_C2",
+        "mech_pcb_collision_C2",
+        "mech_containment_C3",
+        "mech_enclosure_C3",
+        "mech_pcb_collision_C3",
+        "mech_containment_D1",
+        "mech_enclosure_D1",
+        "mech_pcb_collision_D1",
+        "mech_containment_D90",
+        "mech_enclosure_D90",
+        "mech_pcb_collision_D90",
+        "mech_containment_J1",
+        "mech_enclosure_J1",
+        "mech_pcb_collision_J1",
+        "mech_containment_J2",
+        "mech_enclosure_J2",
+        "mech_pcb_collision_J2",
+        "mech_containment_L1",
+        "mech_enclosure_L1",
+        "mech_pcb_collision_L1",
+        "mech_containment_Q1",
+        "mech_enclosure_Q1",
+        "mech_pcb_collision_Q1",
+        "mech_containment_R1",
+        "mech_enclosure_R1",
+        "mech_pcb_collision_R1",
+        "mech_containment_R2",
+        "mech_enclosure_R2",
+        "mech_pcb_collision_R2",
+        "mech_containment_R3",
+        "mech_enclosure_R3",
+        "mech_pcb_collision_R3",
+        "mech_containment_R4",
+        "mech_enclosure_R4",
+        "mech_pcb_collision_R4",
+        "mech_containment_R6",
+        "mech_enclosure_R6",
+        "mech_pcb_collision_R6",
+        "mech_containment_U1",
+        "mech_enclosure_U1",
+        "mech_pcb_collision_U1",
+        "mechanical_component_collisions",
+        "mating_J1-mating-housing-and-wire",
+        "mating_J2-mating-housing-and-wire",
+        "mating_R4-adjustment-tool",
+        "exposure_FB_SW",
+        "exposure_FB_BASE",
+        "exposure_FB_DRIVE",
+        "exposure_SENSE_SW",
+        "exposure_SENSE_BASE",
+        "exposure_SENSE_DRIVE",
+        "exposure_CT_SW",
+        "exposure_CT_BASE",
+        "exposure_CT_DRIVE",
+        "object_C1_feed",
+        "object_C1_return",
+        "object_C1_connections",
+        "object_C2_feed",
+        "object_C2_return",
+        "object_C2_connections",
+        "object_C3_feed",
+        "object_C3_return",
+        "object_C3_connections",
+        "object_return",
+        "object_power",
+        "object_global",
+        "functional_stage_paths",
+        "baker_clamp_paths",
+        "switching_power_paths",
+        "sense_and_driver_paths",
+        "feedback_paths"
+      ],
+      "basis": {
+        "source": "Meet the electrical limits for the stated operating case with the declared PCB interconnect model."
+      },
+      "parameters": {
+        "case_id": "low_input"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "operating_case_simulation",
+        "pcb_parasitic_cases"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "layout_spice_high_input",
+      "version": "1",
+      "method": "run_layout_spice_cases",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "case_id": "high_input"
+      },
+      "requires": [
+        "manufacturing_drc",
+        "physical_connectivity",
+        "schematic_parity",
+        "candidate_parse",
+        "design_integrity",
+        "circuit_assertions",
+        "routing_geometry",
+        "routing_redundancy",
+        "mechanical_model",
+        "mech_containment_pcb",
+        "mech_enclosure_pcb",
+        "mech_containment_C1",
+        "mech_enclosure_C1",
+        "mech_pcb_collision_C1",
+        "mech_containment_C2",
+        "mech_enclosure_C2",
+        "mech_pcb_collision_C2",
+        "mech_containment_C3",
+        "mech_enclosure_C3",
+        "mech_pcb_collision_C3",
+        "mech_containment_D1",
+        "mech_enclosure_D1",
+        "mech_pcb_collision_D1",
+        "mech_containment_D90",
+        "mech_enclosure_D90",
+        "mech_pcb_collision_D90",
+        "mech_containment_J1",
+        "mech_enclosure_J1",
+        "mech_pcb_collision_J1",
+        "mech_containment_J2",
+        "mech_enclosure_J2",
+        "mech_pcb_collision_J2",
+        "mech_containment_L1",
+        "mech_enclosure_L1",
+        "mech_pcb_collision_L1",
+        "mech_containment_Q1",
+        "mech_enclosure_Q1",
+        "mech_pcb_collision_Q1",
+        "mech_containment_R1",
+        "mech_enclosure_R1",
+        "mech_pcb_collision_R1",
+        "mech_containment_R2",
+        "mech_enclosure_R2",
+        "mech_pcb_collision_R2",
+        "mech_containment_R3",
+        "mech_enclosure_R3",
+        "mech_pcb_collision_R3",
+        "mech_containment_R4",
+        "mech_enclosure_R4",
+        "mech_pcb_collision_R4",
+        "mech_containment_R6",
+        "mech_enclosure_R6",
+        "mech_pcb_collision_R6",
+        "mech_containment_U1",
+        "mech_enclosure_U1",
+        "mech_pcb_collision_U1",
+        "mechanical_component_collisions",
+        "mating_J1-mating-housing-and-wire",
+        "mating_J2-mating-housing-and-wire",
+        "mating_R4-adjustment-tool",
+        "exposure_FB_SW",
+        "exposure_FB_BASE",
+        "exposure_FB_DRIVE",
+        "exposure_SENSE_SW",
+        "exposure_SENSE_BASE",
+        "exposure_SENSE_DRIVE",
+        "exposure_CT_SW",
+        "exposure_CT_BASE",
+        "exposure_CT_DRIVE",
+        "object_C1_feed",
+        "object_C1_return",
+        "object_C1_connections",
+        "object_C2_feed",
+        "object_C2_return",
+        "object_C2_connections",
+        "object_C3_feed",
+        "object_C3_return",
+        "object_C3_connections",
+        "object_return",
+        "object_power",
+        "object_global",
+        "functional_stage_paths",
+        "baker_clamp_paths",
+        "switching_power_paths",
+        "sense_and_driver_paths",
+        "feedback_paths"
+      ],
+      "basis": {
+        "source": "Meet the electrical limits for the stated operating case with the declared PCB interconnect model."
+      },
+      "parameters": {
+        "case_id": "high_input"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "operating_case_simulation",
+        "pcb_parasitic_cases"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "object_C1_feed",
+      "version": "2",
+      "method": "pin_path",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "source": [
+          "C1",
+          "1"
+        ],
+        "target": [
+          "U1",
+          "6"
+        ]
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the copper-path length and layer-transition limits between the declared physical pad endpoints."
+      },
+      "parameters": {
+        "path_geometry_policy": {
+          "version": "copper-path-budget-v1",
+          "endpoint_distance_factor": 1.6,
+          "escape_allowance_mm": 5.0
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "max_path_allowance_excess_mm": {
+              "max": 1e-06
+            },
+            "max_path_layer_transitions": {
+              "max": 2
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "local_feedback",
+        "local_bypass",
+        "local_bias",
+        "local_timing",
+        "local_current_loop"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "object_C1_return",
+      "version": "2",
+      "method": "pin_path",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "source": [
+          "C1",
+          "2"
+        ],
+        "target": [
+          "U1",
+          "4"
+        ]
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the copper-path length and layer-transition limits between the declared physical pad endpoints."
+      },
+      "parameters": {
+        "path_geometry_policy": {
+          "version": "copper-path-budget-v1",
+          "endpoint_distance_factor": 1.6,
+          "escape_allowance_mm": 5.0
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "max_path_allowance_excess_mm": {
+              "max": 1e-06
+            },
+            "max_path_layer_transitions": {
+              "max": 2
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "local_feedback",
+        "local_bypass",
+        "local_bias",
+        "local_timing",
+        "local_current_loop"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "object_C1_connections",
+      "version": "2",
+      "method": "local_copper_loop",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "legs": [
+          {
+            "source": [
+              "C1",
+              "1"
+            ],
+            "target": [
+              "U1",
+              "6"
+            ]
+          },
+          {
+            "source": [
+              "C1",
+              "2"
+            ],
+            "target": [
+              "U1",
+              "4"
+            ]
+          }
+        ],
+        "component": "C1"
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared feed, return and combined copper-path limits for the specified local connections."
+      },
+      "parameters": {
+        "path_geometry_policy": {
+          "version": "copper-path-budget-v1",
+          "endpoint_distance_factor": 1.6,
+          "escape_allowance_mm": 5.0
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "max_path_allowance_excess_mm": {
+              "max": 1e-06
+            },
+            "max_path_layer_transitions": {
+              "max": 2
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "local_feedback",
+        "local_bypass",
+        "local_bias",
+        "local_timing",
+        "local_current_loop"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "object_C2_feed",
+      "version": "2",
+      "method": "pin_path",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "source": [
+          "C2",
+          "1"
+        ],
+        "target": [
+          "U1",
+          "4"
+        ]
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the copper-path length and layer-transition limits between the declared physical pad endpoints."
+      },
+      "parameters": {
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "layer_transitions": {
+              "max": 2
+            },
+            "endpoint_budget_excess_mm": {
+              "max": 1e-06
+            }
+          }
+        },
+        "max_visibility_vertices": 4096,
+        "endpoint_budget": {
+          "distance_factor": 3.0,
+          "escape_allowance_mm": 5.0
+        }
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "local_feedback",
+        "local_bypass",
+        "local_bias",
+        "local_timing",
+        "local_current_loop"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "object_C2_return",
+      "version": "2",
+      "method": "pin_path",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "source": [
+          "C2",
+          "2"
+        ],
+        "target": [
+          "U1",
+          "3"
+        ]
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the copper-path length and layer-transition limits between the declared physical pad endpoints."
+      },
+      "parameters": {
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "layer_transitions": {
+              "max": 2
+            },
+            "endpoint_budget_excess_mm": {
+              "max": 1e-06
+            }
+          }
+        },
+        "max_visibility_vertices": 4096,
+        "endpoint_budget": {
+          "distance_factor": 3.0,
+          "escape_allowance_mm": 5.0
+        }
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "local_feedback",
+        "local_bypass",
+        "local_bias",
+        "local_timing",
+        "local_current_loop"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "object_C2_connections",
+      "version": "2",
+      "method": "local_copper_loop",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "legs": [
+          {
+            "source": [
+              "C2",
+              "1"
+            ],
+            "target": [
+              "U1",
+              "4"
+            ]
+          },
+          {
+            "source": [
+              "C2",
+              "2"
+            ],
+            "target": [
+              "U1",
+              "3"
+            ]
+          }
+        ],
+        "component": "C2"
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared feed, return and combined copper-path limits for the specified local connections."
+      },
+      "parameters": {
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "layer_transitions": {
+              "max": 4
+            },
+            "endpoint_budget_excess_mm": {
+              "max": 1e-06
+            }
+          }
+        },
+        "max_visibility_vertices": 4096,
+        "endpoint_budget": {
+          "distance_factor": 3.0,
+          "escape_allowance_mm": 5.0
+        }
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "local_feedback",
+        "local_bypass",
+        "local_bias",
+        "local_timing",
+        "local_current_loop"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "object_C3_feed",
+      "version": "2",
+      "method": "pin_path",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "source": [
+          "C3",
+          "1"
+        ],
+        "target": [
+          "D1",
+          "1"
+        ]
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the copper-path length and layer-transition limits between the declared physical pad endpoints."
+      },
+      "parameters": {
+        "path_geometry_policy": {
+          "version": "copper-path-budget-v1",
+          "endpoint_distance_factor": 1.6,
+          "escape_allowance_mm": 5.0
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "max_path_allowance_excess_mm": {
+              "max": 1e-06
+            },
+            "max_path_layer_transitions": {
+              "max": 2
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "local_feedback",
+        "local_bypass",
+        "local_bias",
+        "local_timing",
+        "local_current_loop"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "object_C3_return",
+      "version": "2",
+      "method": "pin_path",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "source": [
+          "C3",
+          "2"
+        ],
+        "target": [
+          "Q1",
+          "3"
+        ]
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the copper-path length and layer-transition limits between the declared physical pad endpoints."
+      },
+      "parameters": {
+        "path_geometry_policy": {
+          "version": "copper-path-budget-v1",
+          "endpoint_distance_factor": 1.6,
+          "escape_allowance_mm": 5.0
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "max_path_allowance_excess_mm": {
+              "max": 1e-06
+            },
+            "max_path_layer_transitions": {
+              "max": 2
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "local_feedback",
+        "local_bypass",
+        "local_bias",
+        "local_timing",
+        "local_current_loop"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "object_C3_connections",
+      "version": "2",
+      "method": "local_copper_loop",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "legs": [
+          {
+            "source": [
+              "C3",
+              "1"
+            ],
+            "target": [
+              "D1",
+              "1"
+            ]
+          },
+          {
+            "source": [
+              "C3",
+              "2"
+            ],
+            "target": [
+              "Q1",
+              "3"
+            ]
+          }
+        ],
+        "component": "C3"
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared feed, return and combined copper-path limits for the specified local connections."
+      },
+      "parameters": {
+        "path_geometry_policy": {
+          "version": "copper-path-budget-v1",
+          "endpoint_distance_factor": 1.6,
+          "escape_allowance_mm": 5.0
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "max_path_allowance_excess_mm": {
+              "max": 1e-06
+            },
+            "max_path_layer_transitions": {
+              "max": 2
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "local_feedback",
+        "local_bypass",
+        "local_bias",
+        "local_timing",
+        "local_current_loop"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "object_return",
+      "version": "2",
+      "method": "return_reference",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "signal_source": [
+          "R4",
+          "2"
+        ],
+        "signal_target": [
+          "U1",
+          "5"
+        ],
+        "return_source": [
+          "R2",
+          "1"
+        ],
+        "return_target": [
+          "U1",
+          "4"
+        ]
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Provide the specified connected reference copper and meet the declared coverage and return-path limits."
+      },
+      "parameters": {
+        "reference_geometry_policy": {
+          "version": "connected-reference-backing-v1",
+          "reference_layers": {
+            "F.Cu": "B.Cu",
+            "B.Cu": "F.Cu"
+          },
+          "arc_chord_tolerance_mm": 0.001,
+          "foreign_copper_clearance_allowance_mm": 0.2
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "reference_uncovered_length_mm": {
+              "max": 25.0
+            },
+            "reference_longest_gap_mm": {
+              "max": 10.0
+            },
+            "reference_unexplained_gap_mm": {
+              "max": 2.0
+            },
+            "unsupported_signal_layer_length_mm": {
+              "max": 1e-06
+            },
+            "signal_zone_area_mm2": {
+              "max": 1e-06
+            },
+            "return_budget_excess_mm": {
+              "max": 1e-06
+            }
+          }
+        },
+        "max_visibility_vertices": 4096,
+        "endpoint_budget": {
+          "distance_factor": 3.0,
+          "escape_allowance_mm": 5.0
+        }
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "return_path",
+        "reference_continuity",
+        "shared_return"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "object_power",
+      "version": "2",
+      "method": "power_branch",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "feed_legs": [
+          {
+            "source": [
+              "J1",
+              "1"
+            ],
+            "target": [
+              "R1",
+              "1"
+            ]
+          },
+          {
+            "source": [
+              "C1",
+              "1"
+            ],
+            "target": [
+              "R1",
+              "1"
+            ]
+          },
+          {
+            "source": [
+              "R1",
+              "2"
+            ],
+            "target": [
+              "L1",
+              "1"
+            ]
+          },
+          {
+            "source": [
+              "L1",
+              "2"
+            ],
+            "target": [
+              "Q1",
+              "2"
+            ]
+          },
+          {
+            "source": [
+              "Q1",
+              "2"
+            ],
+            "target": [
+              "D1",
+              "2"
+            ]
+          },
+          {
+            "source": [
+              "D1",
+              "1"
+            ],
+            "target": [
+              "C3",
+              "1"
+            ]
+          },
+          {
+            "source": [
+              "C3",
+              "1"
+            ],
+            "target": [
+              "J2",
+              "1"
+            ]
+          }
+        ],
+        "return_legs": [
+          {
+            "source": [
+              "Q1",
+              "3"
+            ],
+            "target": [
+              "C1",
+              "2"
+            ]
+          },
+          {
+            "source": [
+              "C3",
+              "2"
+            ],
+            "target": [
+              "Q1",
+              "3"
+            ]
+          },
+          {
+            "source": [
+              "J2",
+              "2"
+            ],
+            "target": [
+              "C3",
+              "2"
+            ]
+          },
+          {
+            "source": [
+              "U1",
+              "4"
+            ],
+            "target": [
+              "J1",
+              "2"
+            ]
+          }
+        ]
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared supply and return path, width and layer-transition requirements."
+      },
+      "parameters": {
+        "path_geometry_policy": {
+          "version": "copper-path-budget-v1",
+          "endpoint_distance_factor": 1.6,
+          "escape_allowance_mm": 5.0,
+          "minimum_routed_track_width_mm": 0.4,
+          "width_tolerance_mm": 1e-06
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "max_path_allowance_excess_mm": {
+              "max": 1e-06
+            },
+            "max_path_layer_transitions": {
+              "max": 4
+            },
+            "paths_without_minimum_routed_width": {
+              "max": 0
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "current_path"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "object_global",
+      "version": "2",
+      "method": "board_organization",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "nets": [
+          "/0",
+          "/BASE",
+          "/CT",
+          "/DRIVE",
+          "/FB",
+          "/OUT",
+          "/SENSE",
+          "/SW",
+          "/VCC"
+        ],
+        "net_roles": {
+          "/0": "shared_reference_and_power_return",
+          "/BASE": "external_switch_base_drive",
+          "/CT": "controller_timing",
+          "/DRIVE": "controller_driver_supply",
+          "/FB": "fixed_trimmer_feedback",
+          "/OUT": "rectified_output",
+          "/SENSE": "inductor_feed_and_peak_current_sense",
+          "/SW": "boost_switching_node",
+          "/VCC": "input_supply"
+        }
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the per-network routing allowance and permitted copper-zone conditions."
+      },
+      "parameters": {
+        "organization_geometry_policy": {
+          "version": "board-route-organization-v1",
+          "route_tree_factor": 1.6,
+          "terminal_and_obstacle_allowance_mm": 5.0,
+          "arc_chord_tolerance_mm": 0.001,
+          "max_ports_per_net": 64,
+          "plane_nets": [
+            "/0"
+          ],
+          "zone_allowed_nets": [
+            "/0"
+          ]
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "worst_net_route_allowance_excess_mm": {
+              "max": 1e-06
+            },
+            "nonpermitted_zone_area_mm2": {
+              "max": 1e-06
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "board_routing"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "functional_stage_paths",
+      "version": "2",
+      "method": "local_copper_loop",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "legs": [
+          {
+            "source": [
+              "R1",
+              "2"
+            ],
+            "target": [
+              "U1",
+              "7"
+            ]
+          },
+          {
+            "source": [
+              "U1",
+              "8"
+            ],
+            "target": [
+              "R3",
+              "2"
+            ]
+          },
+          {
+            "source": [
+              "U1",
+              "2"
+            ],
+            "target": [
+              "Q1",
+              "1"
+            ]
+          },
+          {
+            "source": [
+              "Q1",
+              "2"
+            ],
+            "target": [
+              "D1",
+              "2"
+            ]
+          },
+          {
+            "source": [
+              "D1",
+              "1"
+            ],
+            "target": [
+              "J2",
+              "1"
+            ]
+          },
+          {
+            "source": [
+              "R4",
+              "2"
+            ],
+            "target": [
+              "U1",
+              "5"
+            ]
+          }
+        ]
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared feed, return and combined copper-path limits for the specified local connections."
+      },
+      "parameters": {
+        "path_geometry_policy": {
+          "version": "copper-path-budget-v1",
+          "endpoint_distance_factor": 1.6,
+          "escape_allowance_mm": 5.0
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "max_path_allowance_excess_mm": {
+              "max": 1e-06
+            },
+            "max_path_layer_transitions": {
+              "max": 2
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "functional_signal_flow"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "baker_clamp_paths",
+      "version": "2",
+      "method": "local_copper_loop",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "legs": [
+          {
+            "source": [
+              "D90",
+              "2"
+            ],
+            "target": [
+              "Q1",
+              "1"
+            ]
+          },
+          {
+            "source": [
+              "D90",
+              "1"
+            ],
+            "target": [
+              "Q1",
+              "2"
+            ]
+          }
+        ]
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared feed, return and combined copper-path limits for the specified local connections."
+      },
+      "parameters": {
+        "path_geometry_policy": {
+          "version": "copper-path-budget-v1",
+          "endpoint_distance_factor": 1.6,
+          "escape_allowance_mm": 5.0
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "max_path_allowance_excess_mm": {
+              "max": 1e-06
+            },
+            "max_path_layer_transitions": {
+              "max": 2
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "local_feedback",
+        "local_bypass",
+        "local_bias",
+        "local_timing",
+        "local_current_loop"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "switching_power_paths",
+      "version": "2",
+      "method": "local_copper_loop",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "legs": [
+          {
+            "source": [
+              "R1",
+              "2"
+            ],
+            "target": [
+              "L1",
+              "1"
+            ]
+          },
+          {
+            "source": [
+              "L1",
+              "2"
+            ],
+            "target": [
+              "Q1",
+              "2"
+            ]
+          },
+          {
+            "source": [
+              "Q1",
+              "2"
+            ],
+            "target": [
+              "D1",
+              "2"
+            ]
+          },
+          {
+            "source": [
+              "D1",
+              "1"
+            ],
+            "target": [
+              "C3",
+              "1"
+            ]
+          }
+        ]
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared feed, return and combined copper-path limits for the specified local connections."
+      },
+      "parameters": {
+        "path_geometry_policy": {
+          "version": "copper-path-budget-v1",
+          "endpoint_distance_factor": 1.6,
+          "escape_allowance_mm": 5.0
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "max_path_allowance_excess_mm": {
+              "max": 1e-06
+            },
+            "max_path_layer_transitions": {
+              "max": 2
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "local_feedback",
+        "local_bypass",
+        "local_bias",
+        "local_timing",
+        "local_current_loop"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "sense_and_driver_paths",
+      "version": "2",
+      "method": "local_copper_loop",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "legs": [
+          {
+            "source": [
+              "R1",
+              "2"
+            ],
+            "target": [
+              "U1",
+              "7"
+            ]
+          },
+          {
+            "source": [
+              "R3",
+              "2"
+            ],
+            "target": [
+              "U1",
+              "8"
+            ]
+          },
+          {
+            "source": [
+              "R6",
+              "2"
+            ],
+            "target": [
+              "Q1",
+              "1"
+            ]
+          },
+          {
+            "source": [
+              "R6",
+              "1"
+            ],
+            "target": [
+              "Q1",
+              "3"
+            ]
+          }
+        ]
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared feed, return and combined copper-path limits for the specified local connections."
+      },
+      "parameters": {
+        "path_geometry_policy": {
+          "version": "copper-path-budget-v1",
+          "endpoint_distance_factor": 1.6,
+          "escape_allowance_mm": 5.0
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "max_path_allowance_excess_mm": {
+              "max": 1e-06
+            },
+            "max_path_layer_transitions": {
+              "max": 2
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "local_feedback",
+        "local_bypass",
+        "local_bias",
+        "local_timing",
+        "local_current_loop"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "feedback_paths",
+      "version": "2",
+      "method": "local_copper_loop",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {
+        "legs": [
+          {
+            "source": [
+              "R2",
+              "2"
+            ],
+            "target": [
+              "U1",
+              "5"
+            ]
+          },
+          {
+            "source": [
+              "R4",
+              "2"
+            ],
+            "target": [
+              "U1",
+              "5"
+            ]
+          }
+        ]
+      },
+      "requires": [
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Meet the declared feed, return and combined copper-path limits for the specified local connections."
+      },
+      "parameters": {
+        "path_geometry_policy": {
+          "version": "copper-path-budget-v1",
+          "endpoint_distance_factor": 1.6,
+          "escape_allowance_mm": 5.0
+        },
+        "acceptance": {
+          "approved_by": "TASK_SPECIFICATION",
+          "source": "The applicable limits are listed in parameters.acceptance.bounds. Use the endpoint, width, reference-copper and routing definitions in this rule's objects and parameters.",
+          "bounds": {
+            "max_path_allowance_excess_mm": {
+              "max": 1e-06
+            },
+            "max_path_layer_transitions": {
+              "max": 2
+            }
+          }
+        },
+        "max_visibility_vertices": 4096
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "local_feedback",
+        "local_bypass",
+        "local_bias",
+        "local_timing",
+        "local_current_loop"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    },
+    {
+      "id": "reference_plane_cleanup",
+      "version": "1",
+      "method": "routing_witness",
+      "phase": "submission",
+      "severity": "hard",
+      "objects": {},
+      "requires": [
+        "manufacturing_drc",
+        "physical_connectivity"
+      ],
+      "basis": {
+        "source": "Remove reference-plane tracks when a refilled replacement preserves the complete physical copper union, every via and all manufacturing constraints."
+      },
+      "parameters": {
+        "criterion": "reference_plane_cleanup"
+      },
+      "applicability": {
+        "status": "APPLICABLE"
+      },
+      "requirement_ids": [
+        "board_routing"
+      ],
+      "evidence": [
+        "raw result and object witness"
+      ]
+    }
+  ],
+  "coverage": {
+    "functional": {
+      "rule_ids": [
+        "functional_stage_paths"
+      ],
+      "required_rule_ids": [
+        "functional_stage_paths"
+      ]
+    },
+    "local_loops": {
+      "rule_ids": [
+        "object_C1_connections",
+        "object_C1_feed",
+        "object_C1_return",
+        "object_C2_connections",
+        "object_C2_feed",
+        "object_C2_return",
+        "object_C3_connections",
+        "object_C3_feed",
+        "object_C3_return",
+        "baker_clamp_paths",
+        "switching_power_paths",
+        "sense_and_driver_paths",
+        "feedback_paths"
+      ],
+      "required_rule_ids": [
+        "object_C1_connections",
+        "object_C1_feed",
+        "object_C1_return",
+        "object_C2_connections",
+        "object_C2_feed",
+        "object_C2_return",
+        "object_C3_connections",
+        "object_C3_feed",
+        "object_C3_return",
+        "baker_clamp_paths",
+        "switching_power_paths",
+        "sense_and_driver_paths",
+        "feedback_paths"
+      ]
+    },
+    "sensitive": {
+      "rule_ids": [
+        "exposure_CT_BASE",
+        "exposure_CT_DRIVE",
+        "exposure_CT_SW",
+        "exposure_FB_BASE",
+        "exposure_FB_DRIVE",
+        "exposure_FB_SW",
+        "exposure_SENSE_BASE",
+        "exposure_SENSE_DRIVE",
+        "exposure_SENSE_SW"
+      ],
+      "required_rule_ids": [
+        "exposure_CT_BASE",
+        "exposure_CT_DRIVE",
+        "exposure_CT_SW",
+        "exposure_FB_BASE",
+        "exposure_FB_DRIVE",
+        "exposure_FB_SW",
+        "exposure_SENSE_BASE",
+        "exposure_SENSE_DRIVE",
+        "exposure_SENSE_SW"
+      ]
+    },
+    "return": {
+      "rule_ids": [
+        "object_return"
+      ],
+      "required_rule_ids": [
+        "object_return"
+      ]
+    },
+    "power": {
+      "rule_ids": [
+        "object_power"
+      ],
+      "required_rule_ids": [
+        "object_power"
+      ]
+    },
+    "global": {
+      "rule_ids": [
+        "object_global",
+        "routing_geometry",
+        "routing_redundancy",
+        "placement_consistency",
+        "reference_readability",
+        "reference_plane_cleanup"
+      ],
+      "required_rule_ids": [
+        "object_global",
+        "routing_geometry",
+        "routing_redundancy"
+      ]
+    },
+    "layout_parasitics": {
+      "rule_ids": [
+        "layout_spice_high_input",
+        "layout_spice_low_input",
+        "layout_spice_nominal"
+      ],
+      "required_rule_ids": [
+        "layout_spice_high_input",
+        "layout_spice_low_input",
+        "layout_spice_nominal"
+      ]
+    }
+  },
+  "electrical_conditions": {
+    "cases": [
+      {
+        "id": "nominal",
+        "deck": "benches/case-nominal.cir",
+        "measures": {
+          "regulated_output": {
+            "min": 12,
+            "max": 12.45
+          },
+          "loaded_output": {
+            "min": 12,
+            "max": 12.45
+          },
+          "restored_output": {
+            "min": 12,
+            "max": 12.45
+          },
+          "ripple": {
+            "min": 0,
+            "max": 0.15
+          },
+          "loaded_ripple": {
+            "min": 0,
+            "max": 0.15
+          },
+          "peak_current": {
+            "min": 0.5,
+            "max": 1.2
+          },
+          "rms_current": {
+            "min": 0.1,
+            "max": 0.92
+          },
+          "feedback_bias": {
+            "min": 1.22,
+            "max": 1.28
+          },
+          "timer_period": {
+            "min": 1e-05,
+            "max": 0.0001
+          },
+          "startup_peak": {
+            "min": 12,
+            "max": 13
+          },
+          "finished": {
+            "min": 0.0199999,
+            "max": 0.0200001
+          }
+        }
+      },
+      {
+        "id": "low_input",
+        "deck": "benches/case-low_input.cir",
+        "measures": {
+          "regulated_output": {
+            "min": 12,
+            "max": 12.45
+          },
+          "loaded_output": {
+            "min": 12,
+            "max": 12.45
+          },
+          "restored_output": {
+            "min": 12,
+            "max": 12.45
+          },
+          "ripple": {
+            "min": 0,
+            "max": 0.15
+          },
+          "loaded_ripple": {
+            "min": 0,
+            "max": 0.15
+          },
+          "peak_current": {
+            "min": 0.5,
+            "max": 1.2
+          },
+          "rms_current": {
+            "min": 0.1,
+            "max": 0.92
+          },
+          "feedback_bias": {
+            "min": 1.22,
+            "max": 1.28
+          },
+          "timer_period": {
+            "min": 1e-05,
+            "max": 0.0001
+          },
+          "startup_peak": {
+            "min": 12,
+            "max": 13
+          },
+          "finished": {
+            "min": 0.0199999,
+            "max": 0.0200001
+          }
+        }
+      },
+      {
+        "id": "high_input",
+        "deck": "benches/case-high_input.cir",
+        "measures": {
+          "regulated_output": {
+            "min": 12,
+            "max": 12.45
+          },
+          "loaded_output": {
+            "min": 12,
+            "max": 12.45
+          },
+          "restored_output": {
+            "min": 12,
+            "max": 12.45
+          },
+          "ripple": {
+            "min": 0,
+            "max": 0.15
+          },
+          "loaded_ripple": {
+            "min": 0,
+            "max": 0.15
+          },
+          "peak_current": {
+            "min": 0.5,
+            "max": 1.2
+          },
+          "rms_current": {
+            "min": 0.1,
+            "max": 0.92
+          },
+          "feedback_bias": {
+            "min": 1.22,
+            "max": 1.28
+          },
+          "timer_period": {
+            "min": 1e-05,
+            "max": 0.0001
+          },
+          "startup_peak": {
+            "min": 12,
+            "max": 13
+          },
+          "finished": {
+            "min": 0.0199999,
+            "max": 0.0200001
+          }
+        }
+      }
+    ],
+    "bench_sources": {
+      "benches/case-nominal.cir": {
+        "text": "external-transistor-current-limited-boost nominal\n{{MODELS}}\n.include \"{{DUT}}\"\nXDUT VCC 0 OUT DUT\n.options rshunt=1e12 method=gear\nVPOWER VCC 0 PWL(0 0 10u 5)\nRLOAD OUT 0 120\nBSTEP OUT 0 I=.0125*(1+tanh((time-8m)/1u))*(1-tanh((time-14m)/1u))\nBMON IMON 0 V=(v(VCC)-v(xdut.pnode_L1_1))/.33\n.tran 1u 20.001m 0 1u\n.meas tran regulated_output AVG v(OUT) FROM=6m TO=7m\n.meas tran loaded_output AVG v(OUT) FROM=12m TO=13m\n.meas tran restored_output AVG v(OUT) FROM=18m TO=19m\n.meas tran ripple PP v(OUT) FROM=6m TO=7m\n.meas tran loaded_ripple PP v(OUT) FROM=12m TO=13m\n.meas tran peak_current MAX v(IMON) FROM=1m TO=20m\n.meas tran rms_current RMS v(IMON) FROM=12m TO=13m\n.meas tran feedback_bias AVG v(xdut.pnode_R2_2) FROM=18m TO=19m\n.meas tran timer_period TRIG v(xdut.pnode_C2_2) VAL=1 TD=6m RISE=1 TARG v(xdut.pnode_C2_2) VAL=1 TD=6m RISE=2\n.meas tran startup_peak MAX v(OUT) FROM=0 TO=8m\n.meas tran finished FIND time AT=20m\n.end\n",
+        "sha256": "0f71f8514c7c16d46abf1868c1c68f7740450aba55788a3122a31c0cb27430e4"
+      },
+      "benches/case-low_input.cir": {
+        "text": "external-transistor-current-limited-boost low_input\n{{MODELS}}\n.include \"{{DUT}}\"\nXDUT VCC 0 OUT DUT\n.options rshunt=1e12 method=gear\nVPOWER VCC 0 PWL(0 0 10u 4.5)\nRLOAD OUT 0 120\nBSTEP OUT 0 I=.0125*(1+tanh((time-8m)/1u))*(1-tanh((time-14m)/1u))\nBMON IMON 0 V=(v(VCC)-v(xdut.pnode_L1_1))/.33\n.tran 1u 20.001m 0 1u\n.meas tran regulated_output AVG v(OUT) FROM=6m TO=7m\n.meas tran loaded_output AVG v(OUT) FROM=12m TO=13m\n.meas tran restored_output AVG v(OUT) FROM=18m TO=19m\n.meas tran ripple PP v(OUT) FROM=6m TO=7m\n.meas tran loaded_ripple PP v(OUT) FROM=12m TO=13m\n.meas tran peak_current MAX v(IMON) FROM=1m TO=20m\n.meas tran rms_current RMS v(IMON) FROM=12m TO=13m\n.meas tran feedback_bias AVG v(xdut.pnode_R2_2) FROM=18m TO=19m\n.meas tran timer_period TRIG v(xdut.pnode_C2_2) VAL=1 TD=6m RISE=1 TARG v(xdut.pnode_C2_2) VAL=1 TD=6m RISE=2\n.meas tran startup_peak MAX v(OUT) FROM=0 TO=8m\n.meas tran finished FIND time AT=20m\n.end\n",
+        "sha256": "ddd7c8f17691713e4547c7d2c92041ca280e557713da2328bfc358607c07fd4b"
+      },
+      "benches/case-high_input.cir": {
+        "text": "external-transistor-current-limited-boost high_input\n{{MODELS}}\n.include \"{{DUT}}\"\nXDUT VCC 0 OUT DUT\n.options rshunt=1e12 method=gear\nVPOWER VCC 0 PWL(0 0 10u 5.5)\nRLOAD OUT 0 120\nBSTEP OUT 0 I=.0125*(1+tanh((time-8m)/1u))*(1-tanh((time-14m)/1u))\nBMON IMON 0 V=(v(VCC)-v(xdut.pnode_L1_1))/.33\n.tran 1u 20.001m 0 1u\n.meas tran regulated_output AVG v(OUT) FROM=6m TO=7m\n.meas tran loaded_output AVG v(OUT) FROM=12m TO=13m\n.meas tran restored_output AVG v(OUT) FROM=18m TO=19m\n.meas tran ripple PP v(OUT) FROM=6m TO=7m\n.meas tran loaded_ripple PP v(OUT) FROM=12m TO=13m\n.meas tran peak_current MAX v(IMON) FROM=1m TO=20m\n.meas tran rms_current RMS v(IMON) FROM=12m TO=13m\n.meas tran feedback_bias AVG v(xdut.pnode_R2_2) FROM=18m TO=19m\n.meas tran timer_period TRIG v(xdut.pnode_C2_2) VAL=1 TD=6m RISE=1 TARG v(xdut.pnode_C2_2) VAL=1 TD=6m RISE=2\n.meas tran startup_peak MAX v(OUT) FROM=0 TO=8m\n.meas tran finished FIND time AT=20m\n.end\n",
+        "sha256": "a0514e96dc34853fad63e2ef62f75e0e8ecde4128a6ff5eaa19876dfd4a73b95"
+      }
+    },
+    "model_sources": {
+      "models/device-models.lib": {
+        "text": "* Functional device models for nominal circuit simulation.\n* License: CC0-style, as supplied by the model authors.\n* Parameter references: TI SLLS654E; onsemi MJD44H11/D; Diodes DS13002.\n*\n* MC33063A-Q1 functional model, package pin order:\n*   CII=pin5 comparator input, DC=pin8 driver collector, GND=pin4,\n*   IPK=pin7 current-sense input, SC=pin1 switch collector, SE=pin2 switch emitter,\n*   TC=pin3 timing capacitor, VCC=pin6\n* Oscillator: CT charged with ICHG and discharged with ICHG*RATIO between VLO and VHI\n*   (datasheet 6.3: upper 1.25 V, lower 0.75 V; ratio 6.5 typ). With the 0.5 V\n*   swing, Ichg 35 uA typ would give about 60 kHz at 1 nF, outside fosc 24-42 kHz\n*   (5.5). The author therefore calibrates ICHG to the datasheet minimum 24 uA,\n*   which keeps Ichg (24-42 uA), Idischg (156 uA, 140-260) and fosc at 1 nF all\n*   inside the published limits.\n* Current limit: when VCC-IPK exceeds about VIPK (300 mV typ, 5.5), an extra CT\n*   charge current (Fig 6-2 behaviour) drives CT quickly to the upper threshold.\n* Comparator: VTH 1.25 V (5.7). Latch set while charging and CII<VTH; reset when\n*   discharging begins (6.3 functional description).\n* Output stage: driver NPN (collector DC) feeding switch NPN (SC->SE) with the\n*   100 ohm base-emitter resistor of the switch (datasheet note to 5.6).\n*   Switch hFE 75 typ (5.6). Quiescent current and temperature not modelled.\n* ---------------------------------------------------------------------------\n.SUBCKT MC33063A_NOMINAL CII DC GND IPK SC SE TC VCC\n+ PARAMS: ICHG=24u RATIO=6.5 VHI=1.25 VLO=0.75 VTH=1.25 VIPK=0.30 ILIM=3m\n* oscillator state: 1 = discharging\nBOSC OSCR 0 V={V(TC,GND) > VHI ? 1 : (V(TC,GND) < VLO ? 0 : (V(OSCF) > 0.5 ? 1 : 0))}\nROSC OSCR OSCF 100\nCOSC OSCF 0 100p\n* comparator: 1 when feedback is below the reference\nBCMP CMPR 0 V={V(CII,GND) < VTH ? 1 : 0}\nRCMP CMPR CMPF 100\nCCMP CMPF 0 100p\n* output latch\nBLAT QR 0 V={V(OSCF) > 0.5 ? 0 : ((V(CMPF) > 0.5) ? 1 : (V(QF) > 0.5 ? 1 : 0))}\nRLAT QR QF 100\nCLAT QF 0 100p\n* timing capacitor current: charge (with current-limit boost) or discharge\nBCT GND TC I={V(VCC,GND) > 10m ? (V(OSCF) > 0.5 ? -ICHG*RATIO : ICHG + ILIM*0.5*(1+tanh((V(VCC,IPK)-VIPK)/5m))) : 0}\nDCTL GND TC DFAC_CLAMP\nDCTH TC VCC DFAC_CLAMP\n* driver base current source from VCC while the latch is set\nBDRV VCC B1 I={2m*V(QF)}\nRB1 B1 SE 20k\nQDRV DC B1 B2 QFAC_INT\nRBE B2 SE 100\nQSW SC B2 SE QFAC_SW\n.MODEL DFAC_CLAMP D (IS=1e-14 N=1)\n.MODEL QFAC_INT NPN (IS=1e-15 BF=75 VAF=60 RC=2 TF=1n CJC=2p CJE=2p)\n.MODEL QFAC_SW NPN (IS=5e-14 BF=75 IKF=1.5 VAF=60 RC=0.2 RE=0.05 TF=2n TR=200n CJC=20p CJE=20p)\n.ENDS MC33063A_NOMINAL\n*\n* ---------------------------------------------------------------------------\n* MJD44H11 NPN, Gummel-Poon parameters chosen by the author to meet onsemi\n* MJD44H11/D Rev.21 characteristics: hFE >= 60 at IC 2 A / VCE 1 V, >= 40 at\n* 4 A; VCE(sat) <= 1 V at 8 A / IB 0.4 A; VBE(sat) <= 1.5 V at 8 A / 0.8 A;\n* Ccb 45 pF typ at VCB 10 V; fT 85 MHz typ; ts 500 ns typ (5 A, 0.5/0.5 A).\n* ---------------------------------------------------------------------------\n.MODEL QFAC_MJD44H11 NPN (IS=2e-13 NF=1 BF=150 IKF=5 VAF=100 BR=5 NR=1\n+ ISE=5e-12 NE=1.6 RB=0.3 RC=0.04 RE=0.02 CJC=135p VJC=0.7 MJC=0.4\n+ CJE=600p VJE=0.75 MJE=0.4 TF=1.8n TR=800n)\n.SUBCKT MJD44H11_NOMINAL C B E\nQCORE C B E QFAC_MJD44H11\n.ENDS MJD44H11_NOMINAL\n*\n* ---------------------------------------------------------------------------\n* B160 Schottky, author-chosen diode equation parameters meeting Diodes DS13002:\n* VF <= 0.7 V at 1 A (25 C), IR <= 0.5 mA at 60 V, CT 110 pF typ at VR 4 V.\n* ---------------------------------------------------------------------------\n.MODEL DFAC_B160 D (IS=10u N=1.4 RS=0.05 CJO=330p VJ=0.5 M=0.5 BV=60 IBV=0.5m TT=0)\n.SUBCKT B160_NOMINAL A K\nDCORE A K DFAC_B160\n.ENDS B160_NOMINAL\n*\n* ---------------------------------------------------------------------------\n* Passive wrappers (author-written; values from Bourns SRN6045TA-101M datasheet\n* DCR 456 mOhm +20 %, and the declared 0.15 ohm capacitor ESR / 29 k trim setting).\n* ---------------------------------------------------------------------------\n.SUBCKT L100U_NOMINAL A B\nLCORE A N 100u\nRDCR N B .5472\n.ENDS L100U_NOMINAL\n.SUBCKT C100U_NOMINAL P N\nRESR P C .15\nCCORE C N 100u\n.ENDS C100U_NOMINAL\n.SUBCKT TRIM100K_NOMINAL A W B\nRLOWER A W 71k\nRUPPER W B 29k\n.ENDS TRIM100K_NOMINAL\n",
+        "sha256": "f40fa06589abd7e63341f9fd07df3b6ed88442bf9e0e485ec8bfcb3162fa8bb6"
+      }
+    },
+    "timeout_seconds": 240,
+    "dut_interface": {
+      "name": "DUT",
+      "pins": [
+        "VCC",
+        "COM",
+        "OUT"
+      ],
+      "allowed_elements": [
+        "R",
+        "C",
+        "L",
+        "X"
+      ],
+      "max_devices": 13
+    },
+    "device_models": {
+      "MC33063A_NOMINAL": {
+        "kind": "subckt",
+        "pins": 8,
+        "file": "models/device-models.lib"
+      },
+      "MJD44H11_NOMINAL": {
+        "kind": "subckt",
+        "pins": 3,
+        "file": "models/device-models.lib"
+      },
+      "B160_NOMINAL": {
+        "kind": "subckt",
+        "pins": 2,
+        "file": "models/device-models.lib"
+      },
+      "L100U_NOMINAL": {
+        "kind": "subckt",
+        "pins": 2,
+        "file": "models/device-models.lib"
+      },
+      "C100U_NOMINAL": {
+        "kind": "subckt",
+        "pins": 2,
+        "file": "models/device-models.lib"
+      },
+      "TRIM100K_NOMINAL": {
+        "kind": "subckt",
+        "pins": 3,
+        "file": "models/device-models.lib"
+      }
+    },
+    "probe_aliases": {
+      "/0": "pnode_C1_2",
+      "/BASE": "pnode_D90_2",
+      "/CT": "pnode_C2_2",
+      "/DRIVE": "pnode_R3_2",
+      "/FB": "pnode_R2_2",
+      "/OUT": "pnode_C3_1",
+      "/SENSE": "pnode_L1_1",
+      "/SW": "pnode_D1_2",
+      "/VCC": "pnode_C1_1",
+      "unconnected-(R4-Pad1)": "pnode_R4_1"
+    },
+    "description": "Electrical operating cases, source and load conditions, analysis and measurement windows, inclusive limits and device model definitions."
+  },
+  "layout_conditions": {
+    "version": "pcb-engineering-v3.1",
+    "placement": {
+      "angle_step_deg": 90,
+      "angle_tolerance_deg": 0.5,
+      "axis_spread_mm": 0.15,
+      "gap_spread_mm": 0.25,
+      "groups": []
+    },
+    "routing": {
+      "angle_step_deg": 45,
+      "angle_tolerance_deg": 0.5,
+      "arcs": "allowed",
+      "plane_nets": [
+        "/0"
+      ],
+      "protected_nets": [
+        "/BASE",
+        "/CT",
+        "/DRIVE",
+        "/FB",
+        "/SENSE",
+        "/SW"
+      ],
+      "staircase_segments": 4,
+      "short_segment_width_factor": 2.0,
+      "replacement_max_segments": 3,
+      "window_max_segments": 8,
+      "window_max_span_mm": 6.0,
+      "corridor_margin_mm": 0.5,
+      "detour_min_saving_mm": 1.0,
+      "detour_min_saving_ratio": 0.1,
+      "bend_min_reduction": 2,
+      "bend_replacement_max_segments": 3,
+      "bend_search": "all_contiguous_chain_windows",
+      "bend_region": "original_window_bounding_rectangle",
+      "max_drc_probes": 256,
+      "track_direction": "octilinear",
+      "reference_plane_cleanup": "copper_equivalent_refilled_witness"
+    },
+    "references": {
+      "angle_tolerance_deg": 0.5,
+      "max_distance_mm": 4.5,
+      "angle_step_deg": 90,
+      "distance_basis": "pad_convex_hull"
+    }
+  },
+  "placement_conditions": {
+    "allowed_component_layers": {}
+  }
+}

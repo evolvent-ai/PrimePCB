@@ -1,0 +1,115 @@
+* Full-pin device models and package wrappers. Manufacturer versus independently authored functional-model provenance and scope are stated in each model and profile.
+* Independent nominal TP4056H-4.2V model; physical pin order1..9.
+* TEMP hard-grounded or a legal static input, 27C, tested low power only.
+* 1050 current ratio, 1V PROG, 4.2V regulation from TP4056H Rev1.0.
+* .65ohm pass limit is an assumed compliance limit, not a specified H parameter.
+* CV feedback slope100/V and 20us first-order softstart are modeling assumptions.
+.SUBCKT TP4056H_NOMINAL TEMP PROG VSS VCC BAT STDBY CHRG CE EP
+.model AI adc_bridge(in_low=.3 in_high=.7)
+.model AO dac_bridge(out_low=0 out_high=1 out_undef=0 t_rise=.1u t_fall=.1u)
+BZERO ZERO 0 V=0
+AZERO [ZERO] [DZ] AI
+.model FF d_dff(clk_delay=.1u set_delay=.1u reset_delay=.1u rise_delay=.1u fall_delay=.1u ic=0)
+
+REPAD EP VSS 1m
+RTEMP TEMP VSS 1g
+RCE CE VSS 1g
+BVALID VALID 0 V=ternary_fcn(v(VCC,VSS)>4.0 && v(VCC,VSS)<6.3 && v(BAT,VSS)>=0 && v(VCC,BAT)>.1 && v(CE,VSS)>.8 && (v(TEMP,VSS)<.01 || (v(TEMP,VSS)>.45*v(VCC,VSS) && v(TEMP,VSS)<.8*v(VCC,VSS))),1,0)
+BRATIO RATIO 0 V=ternary_fcn(v(BAT,VSS)<2.9,.2,max(0,min(1,100*(4.2-v(BAT,VSS)))))
+BTTERM 0 TTERM I=ternary_fcn((v(VALID)>.5 && v(BAT,VSS)>4.1 && v(RATIO)<.1),min(1u,(0.01-v(TTERM))/1),-v(TTERM)/1)
+CTTERM TTERM 0 1u IC=0
+BTRECH 0 TRECH I=ternary_fcn((v(BAT,VSS)<4.08),min(1u,(0.01-v(TRECH))/1),-v(TRECH)/1)
+CTRECH TRECH 0 1u IC=0
+BSDONE SDONE 0 V=ternary_fcn((v(TTERM)>.0015 && v(VALID)>.5),1,0)
+BRDONE RDONE 0 V=ternary_fcn((v(TRECH)>.0015 || v(VALID)<.5),1,0)
+ADONE [SDONE RDONE] [DSDONE DRDONE] AI
+ALDONE DZ DZ DSDONE DRDONE DQDONE NULL FF
+AQDONE [DQDONE] [DONE] AO
+BEN EN 0 V=v(VALID)*(1-v(DONE))
+RSOFT EN SOFT 20k
+CSOFT SOFT 0 1n IC=0
+BPG PDR VSS V=v(SOFT)*v(RATIO)
+VSENSE PDR PROG 0
+GCHARGE VCC BAT VALUE={max(0,min(1050*i(VSENSE),v(VCC,BAT)/.65))}
+GIQ VCC VSS VALUE={ternary_fcn(v(VCC,VSS)>1,85u+35u*v(EN),0)}
+RLEAK BAT VSS 10meg
+BCHRG CHRG VSS I=v(CHRG,VSS)*ternary_fcn(v(EN)>.5,1/60,1e-12)
+BSTDBY STDBY VSS I=v(STDBY,VSS)*ternary_fcn(v(DONE)>.5 && v(VALID)>.5,1/60,1e-12)
+.ENDS TP4056H_NOMINAL
+
+* DW01-G nominal thresholds and timing, all6physicalpins. TD left open.
+* Initialized normal state; no precision startup/power-down leakage certification.
+* Electrical table:80ms OVP,40ms UVP,10ms OC nominal;5us SC minimum.
+* Charge recovery requires VBAT>3.0V; test-pin accelerated operation unsupported.
+.SUBCKT DW01G_NOMINAL OD CS OC TD VCC VSS
+.model AI adc_bridge(in_low=.3 in_high=.7)
+.model AO dac_bridge(out_low=0 out_high=1 out_undef=0 t_rise=.1u t_fall=.1u)
+BZERO ZERO 0 V=0
+AZERO [ZERO] [DZ] AI
+.model FF d_dff(clk_delay=.1u set_delay=.1u reset_delay=.1u rise_delay=.1u fall_delay=.1u ic=0)
+BTOV 0 TOV I=ternary_fcn((v(VCC,VSS)>4.25),min(1u,(0.3-v(TOV))/1),-v(TOV)/1)
+CTOV TOV 0 1u IC=0
+BTUV 0 TUV I=ternary_fcn((v(VCC,VSS)<2.4),min(1u,(0.2-v(TUV))/1),-v(TUV)/1)
+CTUV TUV 0 1u IC=0
+BTOI 0 TOI I=ternary_fcn((v(UV)<.5 && v(OI)<.5 && v(CS,VSS)>.15),min(1u,(0.1-v(TOI))/1),-v(TOI)/1)
+CTOI TOI 0 1u IC=0
+BTSI 0 TSI I=ternary_fcn((v(UV)<.5 && v(OI)<.5 && v(CS,VSS)>1.35),min(1u,(0.01-v(TSI))/1),-v(TSI)/1)
+CTSI TSI 0 1u IC=0
+BSOV SOV 0 V=ternary_fcn((v(TOV)>.08),1,0)
+BROV ROV 0 V=ternary_fcn((v(VCC,VSS)<4.05 || (v(VCC,VSS)<4.25 && v(CS,VSS)>.01)),1,0)
+AOV [SOV ROV] [DSOV DROV] AI
+ALOV DZ DZ DSOV DROV DQOV NULL FF
+AQOV [DQOV] [OV] AO
+BSUV SUV 0 V=ternary_fcn((v(TUV)>.04),1,0)
+BRUV RUV 0 V=ternary_fcn((v(VCC,VSS)>3.0),1,0)
+AUV [SUV RUV] [DSUV DRUV] AI
+ALUV DZ DZ DSUV DRUV DQUV NULL FF
+AQUV [DQUV] [UV] AO
+BSOI SOI 0 V=ternary_fcn(((v(TOI)>.01 || v(TSI)>5u) && v(UV)<.5),1,0)
+BROI ROI 0 V=ternary_fcn((v(CS,VSS)<.05),1,0)
+AOI [SOI ROI] [DSOI DROI] AI
+ALOI DZ DZ DSOI DROI DQOI NULL FF
+AQOI [DQOI] [OI] AO
+BOD OD0 VSS V=ternary_fcn(v(UV)>.5 || v(OI)>.5,.1,max(0,v(VCC,VSS)-.02))
+BOC OC0 VSS V=ternary_fcn(v(OV)>.5,.1,max(0,v(VCC,VSS)-.02))
+ROD OD0 OD 100
+ROC OC0 OC 100
+RTD TD VSS 1g
+* OI recovery represents the documented >500kohm external-load criterion.
+* Internal pulldown is unspecified: derive it with the assumed 50mV reset
+* threshold so the external terminal resistance, not an invented silicon
+* resistance, controls recovery. R7 creates a small additional path resistance.
+BCSPULL CS VSS I=ternary_fcn(v(UV)>.5,(v(CS,VCC))/500k,ternary_fcn(v(OI)>.5,v(CS,VSS)/(500k*.05/max(.1,v(VCC,VSS)-.05)),v(CS,VSS)/1g))
+BIQ VCC VSS I=ternary_fcn(v(VCC,VSS)>1,ternary_fcn(v(UV)>.5,.1u,3u),0)
+.ENDS DW01G_NOMINAL
+
+* FS8205A common-drain8pin package. Native diode/MOS equations, no ideal switches.
+* KP/RD fitted to25C nominal RDS=30m@2.5V and23m@4.5V in Rev1.8.
+* Cgs200p/Cgd40p assumed; no gate-charge or RF switching guarantee.
+.SUBCKT FS8205A_NOMINAL D12A S1A S1B G1 G2 S2A S2B D12B
+RD1 D12A DC 1m
+RD2 D12B DC 1m
+RS1 S1A SS1 1m
+RS2 S1B SS1 1m
+RS3 S2A SS2 1m
+RS4 S2B SS2 1m
+M1 DC G1 SS1 SS1 FET
+M2 DC G2 SS2 SS2 FET
+D1 SS1 DC BODY
+D2 SS2 DC BODY
+CG1 G1 SS1 200p
+CG2 G2 SS2 200p
+CD1 G1 DC 40p
+CD2 G2 DC 40p
+RG1 G1 SS1 1g
+RG2 G2 SS2 1g
+.model FET NMOS(level=1 VTO=.75 KP=43.53 RD=.01687 IS=1p)
+.model BODY D(IS=10n N=1.5 RS=.02 BV=20 IBV=250u)
+.ENDS FS8205A_NOMINAL
+
+* KP-2012EC nominal indicator; Shockley fit is independently authored.
+* Electrical load only: no luminous-intensity, spectrum or optical model.
+.SUBCKT KP2012EC_NOMINAL A K
+DCORE A K RED
+.model RED D(IS=1e-18 N=2 RS=10)
+.ENDS

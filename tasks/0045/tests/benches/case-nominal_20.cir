@@ -1,0 +1,125 @@
+complete-two-opamp-instrumentation-bandpass nominal_20
+{{MODELS}}
+.include "{{DUT}}"
+XDUT OUT 0 VCC RETURN INP INM DUT
+.temp 25
+VWINDOW WINDOW 0 PWL(0 0 0.5 0 0.500000001 1 0.9 1 0.900000001 0 0.900005 0)
+.options method=gear itl1=1000 itl4=300
+VPOWER VCC 0 5.0
+VBIAS BIAS 0 2.5
+VCM CM BIAS SIN(0 0.0 20.0)
+VINP INP CM SIN(0 1e-05 20.0)
+VINM INM CM SIN(0 -1e-05 20.0)
+RLOAD OUT 0 100k
+RRETURN RETURN 0 1meg
+BSIGNAL ACOUT 0 V=v(OUT)-v(xdut.pcb_node_11)
+.tran 5e-06 0.90002 0 5e-06
+.meas tran output_rms RMS v(ACOUT) FROM=0.5 TO=0.9
+.meas tran front_a_pp PP v(xdut.pcb_node_4) FROM=0.5 TO=0.9
+.meas tran ina_out_pp PP v(xdut.pcb_node_6) FROM=0.5 TO=0.9
+.meas tran reference AVG v(xdut.pcb_node_11) FROM=0.5 TO=0.9
+.meas tran output_bias AVG v(OUT) FROM=0.5 TO=0.9
+.meas tran reference_ripple PP v(xdut.pcb_node_11) FROM=0.5 TO=0.9
+.meas tran supply_current AVG i(VPOWER) FROM=0.5 TO=0.9
+BOBS_a_feedback OBS_a_feedback 0 V=abs(v(INM)-v(xdut.pcb_node_1))
+.meas tran a_feedback MAX v(OBS_a_feedback) FROM=0 TO=0.9
+BOBS_a_low_input OBS_a_low_input 0 V=v(INM)
+.meas tran a_low_input MIN v(OBS_a_low_input) FROM=0 TO=0.9
+BOBS_a_high_input OBS_a_high_input 0 V=v(INM)
+.meas tran a_high_input MAX v(OBS_a_high_input) FROM=0 TO=0.9
+BOBS_a_low_output OBS_a_low_output 0 V=v(xdut.pcb_node_4)
+.meas tran a_low_output MIN v(OBS_a_low_output) FROM=0 TO=0.9
+BOBS_a_high_output OBS_a_high_output 0 V=v(xdut.pcb_node_4)
+.meas tran a_high_output MAX v(OBS_a_high_output) FROM=0 TO=0.9
+BOBS_b_feedback OBS_b_feedback 0 V=abs(v(INP)-v(xdut.pcb_node_2))
+.meas tran b_feedback MAX v(OBS_b_feedback) FROM=0 TO=0.9
+BOBS_b_low_input OBS_b_low_input 0 V=v(INP)
+.meas tran b_low_input MIN v(OBS_b_low_input) FROM=0 TO=0.9
+BOBS_b_high_input OBS_b_high_input 0 V=v(INP)
+.meas tran b_high_input MAX v(OBS_b_high_input) FROM=0 TO=0.9
+BOBS_b_low_output OBS_b_low_output 0 V=v(xdut.pcb_node_6)
+.meas tran b_low_output MIN v(OBS_b_low_output) FROM=0 TO=0.9
+BOBS_b_high_output OBS_b_high_output 0 V=v(xdut.pcb_node_6)
+.meas tran b_high_output MAX v(OBS_b_high_output) FROM=0 TO=0.9
+BOBS_c_feedback OBS_c_feedback 0 V=abs(v(xdut.pcb_node_11)-v(xdut.pcb_node_3))
+.meas tran c_feedback MAX v(OBS_c_feedback) FROM=0 TO=0.9
+BOBS_c_low_input OBS_c_low_input 0 V=v(xdut.pcb_node_11)
+.meas tran c_low_input MIN v(OBS_c_low_input) FROM=0 TO=0.9
+BOBS_c_high_input OBS_c_high_input 0 V=v(xdut.pcb_node_11)
+.meas tran c_high_input MAX v(OBS_c_high_input) FROM=0 TO=0.9
+BOBS_c_low_output OBS_c_low_output 0 V=v(OUT)
+.meas tran c_low_output MIN v(OBS_c_low_output) FROM=0 TO=0.9
+BOBS_c_high_output OBS_c_high_output 0 V=v(OUT)
+.meas tran c_high_output MAX v(OBS_c_high_output) FROM=0 TO=0.9
+BOBS_d_feedback OBS_d_feedback 0 V=abs(v(xdut.pcb_node_9)-v(xdut.pcb_node_11))
+.meas tran d_feedback MAX v(OBS_d_feedback) FROM=0 TO=0.9
+BOBS_d_low_input OBS_d_low_input 0 V=v(xdut.pcb_node_9)
+.meas tran d_low_input MIN v(OBS_d_low_input) FROM=0 TO=0.9
+BOBS_d_high_input OBS_d_high_input 0 V=v(xdut.pcb_node_9)
+.meas tran d_high_input MAX v(OBS_d_high_input) FROM=0 TO=0.9
+BOBS_d_low_output OBS_d_low_output 0 V=v(xdut.pcb_node_11)
+.meas tran d_low_output MIN v(OBS_d_low_output) FROM=0 TO=0.9
+BOBS_d_high_output OBS_d_high_output 0 V=v(xdut.pcb_node_11)
+.meas tran d_high_output MAX v(OBS_d_high_output) FROM=0 TO=0.9
+BSTRESS_R1 STRESS_R1 0 V=abs((v(xdut.pcb_node_5)-v(xdut.pcb_node_6)))
+.meas tran r1_voltage MAX v(STRESS_R1) FROM=0 TO=0.9
+BPOWER_R1 POWER_R1 0 V=((v(xdut.pcb_node_5)-v(xdut.pcb_node_6)))^2/1000.0
+.meas tran r1_power MAX v(POWER_R1) FROM=0 TO=0.9
+BSTRESS_R2 STRESS_R2 0 V=abs((v(xdut.pcb_node_1)-v(xdut.pcb_node_11)))
+.meas tran r2_voltage MAX v(STRESS_R2) FROM=0 TO=0.9
+BPOWER_R2 POWER_R2 0 V=((v(xdut.pcb_node_1)-v(xdut.pcb_node_11)))^2/220000.0
+.meas tran r2_power MAX v(POWER_R2) FROM=0 TO=0.9
+BSTRESS_R3 STRESS_R3 0 V=abs((v(OUT)-v(xdut.pcb_node_3)))
+.meas tran r3_voltage MAX v(STRESS_R3) FROM=0 TO=0.9
+BPOWER_R3 POWER_R3 0 V=((v(OUT)-v(xdut.pcb_node_3)))^2/1000000.0
+.meas tran r3_power MAX v(POWER_R3) FROM=0 TO=0.9
+BSTRESS_R5 STRESS_R5 0 V=abs((v(xdut.pcb_node_4)-v(xdut.pcb_node_1)))
+.meas tran r5_voltage MAX v(STRESS_R5) FROM=0 TO=0.9
+BPOWER_R5 POWER_R5 0 V=((v(xdut.pcb_node_4)-v(xdut.pcb_node_1)))^2/22000.0
+.meas tran r5_power MAX v(POWER_R5) FROM=0 TO=0.9
+BSTRESS_R6 STRESS_R6 0 V=abs((v(xdut.pcb_node_2)-v(xdut.pcb_node_1)))
+.meas tran r6_voltage MAX v(STRESS_R6) FROM=0 TO=0.9
+BPOWER_R6 POWER_R6 0 V=((v(xdut.pcb_node_2)-v(xdut.pcb_node_1)))^2/220000.0
+.meas tran r6_power MAX v(POWER_R6) FROM=0 TO=0.9
+BSTRESS_R7 STRESS_R7 0 V=abs((v(xdut.pcb_node_2)-v(xdut.pcb_node_4)))
+.meas tran r7_voltage MAX v(STRESS_R7) FROM=0 TO=0.9
+BPOWER_R7 POWER_R7 0 V=((v(xdut.pcb_node_2)-v(xdut.pcb_node_4)))^2/22000.0
+.meas tran r7_power MAX v(POWER_R7) FROM=0 TO=0.9
+BSTRESS_R8 STRESS_R8 0 V=abs((v(xdut.pcb_node_9)-v(VCC)))
+.meas tran r8_voltage MAX v(STRESS_R8) FROM=0 TO=0.9
+BPOWER_R8 POWER_R8 0 V=((v(xdut.pcb_node_9)-v(VCC)))^2/1000000.0
+.meas tran r8_power MAX v(POWER_R8) FROM=0 TO=0.9
+BSTRESS_R9 STRESS_R9 0 V=abs(v(xdut.pcb_node_9))
+.meas tran r9_voltage MAX v(STRESS_R9) FROM=0 TO=0.9
+BPOWER_R9 POWER_R9 0 V=(v(xdut.pcb_node_9))^2/1000000.0
+.meas tran r9_power MAX v(POWER_R9) FROM=0 TO=0.9
+BSTRESS_R10 STRESS_R10 0 V=abs((v(xdut.pcb_node_6)-v(xdut.pcb_node_2)))
+.meas tran r10_voltage MAX v(STRESS_R10) FROM=0 TO=0.9
+BPOWER_R10 POWER_R10 0 V=((v(xdut.pcb_node_6)-v(xdut.pcb_node_2)))^2/220000.0
+.meas tran r10_power MAX v(POWER_R10) FROM=0 TO=0.9
+BSTRESS_R11 STRESS_R11 0 V=abs((v(RETURN)-v(xdut.pcb_node_11)))
+.meas tran r11_voltage MAX v(STRESS_R11) FROM=0 TO=0.9
+BPOWER_R11 POWER_R11 0 V=((v(RETURN)-v(xdut.pcb_node_11)))^2/1.0
+.meas tran r11_power MAX v(POWER_R11) FROM=0 TO=0.9
+BSTRESS_R13 STRESS_R13 0 V=abs((v(RETURN)-v(INM)))
+.meas tran r13_voltage MAX v(STRESS_R13) FROM=0 TO=0.9
+BPOWER_R13 POWER_R13 0 V=((v(RETURN)-v(INM)))^2/1000000.0
+.meas tran r13_power MAX v(POWER_R13) FROM=0 TO=0.9
+BSTRESS_R14 STRESS_R14 0 V=abs((v(INP)-v(RETURN)))
+.meas tran r14_voltage MAX v(STRESS_R14) FROM=0 TO=0.9
+BPOWER_R14 POWER_R14 0 V=((v(INP)-v(RETURN)))^2/1000000.0
+.meas tran r14_power MAX v(POWER_R14) FROM=0 TO=0.9
+BSTRESS_C1 STRESS_C1 0 V=abs((v(xdut.pcb_node_3)-v(xdut.pcb_node_5)))
+.meas tran c1_voltage MAX v(STRESS_C1) FROM=0 TO=0.9
+BSTRESS_C2 STRESS_C2 0 V=abs((v(OUT)-v(xdut.pcb_node_3)))
+.meas tran c2_voltage MAX v(STRESS_C2) FROM=0 TO=0.9
+BSTRESS_C3 STRESS_C3 0 V=abs(v(xdut.pcb_node_9))
+.meas tran c3_voltage MAX v(STRESS_C3) FROM=0 TO=0.9
+BSTRESS_C4 STRESS_C4 0 V=abs((v(INP)-v(INM)))
+.meas tran c4_voltage MAX v(STRESS_C4) FROM=0 TO=0.9
+BSTRESS_C6 STRESS_C6 0 V=abs(v(VCC))
+.meas tran c6_voltage MAX v(STRESS_C6) FROM=0 TO=0.9
+BSTRESS_C7 STRESS_C7 0 V=abs(v(VCC))
+.meas tran c7_voltage MAX v(STRESS_C7) FROM=0 TO=0.9
+.meas tran finished FIND time AT=0.9
+.end

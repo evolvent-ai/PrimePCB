@@ -1,0 +1,53 @@
+# Li-ion charger and protection board: placement and routing
+
+Complete the placement and routing of a single-cell Li-ion charger-with-protection board in `/app/design.kicad_pcb`. The circuit is frozen: TP4056H-4.2V (ESOP-8 with exposed pad) linear CC/CV charger U1, DW01-G protector U2 (SOT-23-6), FS8205A dual N-MOSFET U3 (TSSOP-8, pins 1/8 are the internal common drain and stay unconnected), 5.1 kΩ USB-C CC pull-downs R1/R2, power and charge LEDs D1/D2 with 2.2 kΩ resistors R3/R6, programming options R4 4.7 kΩ + JP1 10 MΩ and R5 2.49 kΩ + JP2 20 mΩ, JP3 20 mΩ, R7 1 kΩ current-sense resistor, R8 100 Ω + C3 100 nF protector supply filter, C1 2.2 µF input and C2 10 µF battery capacitors. Do not change components, values, footprints, pad nets, outline or stackup.
+
+**Board and connectors.** Two-layer FR-4, 1.6 mm, rectangular outline with corners (100,100) and (150,132) mm in board coordinates (X right, Y down), no mounting holes. Fixed top-side vertical 2.54 mm headers, rotation 0: J1 host 1x05 (pin 1 at (103.00, 110.92), pins 1–5 = VCC, return `/0`, TEMP, CC1, CC2 running toward +Y), J2 cell 1x02 (pin 1 at (147.00, 104.00), pins = BAT, cell negative `/BMINUS`), J3 pack 1x02 (pin 1 at (147.00, 125.46), pins = BAT, `/0`). All other parts may be moved, rotated, and placed on either side. In the starting board U1, U2 and U3 already sit inside pockets P1/P2 and D1/D2 sit under bores P3/P4 at mechanically compliant positions; you may keep or move them. The remaining parts are initially located on a neutral grid (several initial positions are not housing-compliant), and no copper is routed yet.
+
+**Housing.** Mechanical frame: board X, negative board Y, Z up with the top copper surface at Z = 0 and the board bottom at Z = −1.6. The housing is a slim sealed shell whose cavity spans X 99–151 and board-Y 99–133. Below the board, floor ribs leave free space only down to Z −2.4 (0.8 mm under the board bottom). Above the board, the underside of the lid web is at Z +0.8 everywhere except in four vertical-walled recesses that give free space up to Z +2.2: charger pocket P1 X 108.9–123.4 / Y 107.9–115.5, protector pocket P2 X 132.2–139.9 / Y 112.4–123.7, and two 3.00 × 2.25 mm light-pipe bores intended for the indicator LEDs, P3 X 113.84–116.84 / Y 100.875–103.125 (power LED D1) and P4 X 120.89–123.89 / Y 100.875–103.125 (charge LED D2). A lid stiffening rib spanning X 125.0–127.6 over the full board-Y range descends further, its underside at Z +0.35. Three vertical connector columns pass through lid and floor for the mating plugs, wires and header pin tails: X 99.5–106.5 / Y 107.25–124.75 (J1), X 143.5–150.5 / Y 100.33–110.21 (J2) and X 143.5–150.5 / Y 121.79–131.67 (J3), each free from Z −5 to Z +22.5. Everything (board, component bodies including leads, connector access boxes) must remain inside this free space (slab Z −2.4 to +0.8 minus the rib, plus the pockets, bores and connector columns) with at least 0.3 mm clearance to the housing; all pocket, bore, rib and column dimensions are exact. In board coordinates the connector access boxes are X 100–106 / Y 107.75–124.25 (J1), X 144–150 / Y 100.83–109.71 (J2), X 144–150 / Y 122.29–131.17 (J3), each from Z 1 to Z 22. Each box holds a mating 2.54 mm crimp housing (Harwin M20-1060500 for J1, M20-1060200 for J2/J3, max length 2.54·N + 0.50 mm, width 2.70 mm, height 14.20 mm) seated on the header plastic at Z 2.54, a straight vertical wire exit (24 AWG, insulation OD ≤ 1.6 mm, bend radius ≥ 8 mm, bend above the box outside the housing) and 1.65 mm finger/tweezer space on each X side. Body heights above the mounting surface: 0805 resistor 0.45 mm, 0805 capacitor 1.25 mm, 0805 LED 1.10 mm, ESOP-8 1.55 mm, SOT-23-6 1.55 mm, TSSOP-8 1.10 mm, headers 8.54 mm (plastic top at 2.54 mm) with pin tails 3.00 mm below the top surface. Body XY extents including leads/terminals (solid model bounding boxes), in footprint-local KiCad coordinates (x right, y down) relative to the footprint anchor (pad 1 centre for headers, footprint centre otherwise): 0805 resistor x ±1.00 / y ±0.60, 0805 capacitor ±1.00 / ±0.625, 0805 LED ±1.00 / ±0.625, ESOP-8 ±3.00 / ±2.45, SOT-23-6 ±1.40 / ±1.45, TSSOP-8 ±3.20 / ±1.50, 1x02 header x ±1.27 / y −1.27 to +3.81, 1x05 header x ±1.27 / y −1.27 to +11.43. These solid-model figures are bounding extents only, not exact outlines; interference with the housing, the connector access boxes and other parts is evaluated on the 3D solid models. A footprint at anchor (X0, Y0) with KiCad orientation θ maps a local point to X = X0 + x·cosθ + y′·sinθ, Y = Y0 − x·sinθ + y′·cosθ, with y′ = y on the top side and y′ = −y for a footprint flipped to the back (mirrored about its local X axis); back-side bodies hang below Z = −1.6 by the same heights. The 0.3 mm clearance allows for ±0.1 mm board routing, ±0.1 mm housing and 0.1 mm placement tolerance.
+
+**Returns and connectivity.** `/0` (charger and pack return) and `/BMINUS` (raw cell negative) are different nets joined only through U3; copper zones are allowed on these two nets only and must not touch each other. Connect U1's exposed pad to `/0` with copper. You may run KiCad DRC on your own board (`kicad-cli pcb drc`).
+
+**Electrical behaviour that the completed board must preserve** (27 °C, nominal models; the cell is modelled as a voltage source with 20 mΩ series resistance, host supply on J1, cell on J2, pack load on J3):
+- With a 4.75–5.25 V host supply and a 3.7 V cell: cell charge current 0.3617846106461959–0.4817846106461959 A (0.2830649063908767–0.4030649063908767 A into the cell while a 47 Ω pack load is connected), PROG voltage 0.9–1.1 V, charge-indicator LED D2 current 0.5–2 mA, voltage of `/BMINUS` relative to `/0` between 0 and +40 mV, each CC line 0.39–0.45 V when pulled up through 56 kΩ to 5 V.
+- With a 2.7 V cell: precharge current 0.06–0.11 A.
+- CV regulation 4.185–4.205 V with cell current 0.03–0.4 A at a 4.19 V cell; at a 4.2 V cell the charge terminates (cell current −20 µA to +2 µA, D2 current −0.01 to +0.1 µA, inclusive); after the cell falls to 3.9 V charging restarts at 0.37–0.51 A.
+- A 7 V input or TEMP held at 1 V inhibits charging: cell current −20 µA to +5 µA, PROG ≤ 10 mV, D2 current −0.01 to +0.1 µA, inclusive. TEMP tied to the return enables charging.
+- Without input, a 3.7 V cell into a 10 Ω pack load: pack 3.6–3.75 V, cell discharge 0.34–0.40 A, `/BMINUS` 12–35 mV below `/0`; D2 current −0.01 to +0.1 µA, inclusive.
+- Over-discharge: when the cell drops to 2.2 V the pack voltage falls to ≤ 50 mV while the charge FET gate stays at 2.0–2.3 V above `/BMINUS`; after the cell returns to 3.3 V the pack recovers to 3.2–3.4 V.
+- Over-current: a pack load of about 0.65 Ω is cut off (pack ≤ 60 mV); once the load is removed the protector releases and the pack again supplies a 10 Ω load at 3.6–3.75 V.
+- Over-charge: with a 4.5 V / 100 Ω external source on the pack terminals and the cell stepping from 4.15 V to 4.35 V, the current from that source is 3.3–3.7 mA initially, 1.3–1.7 mA during the protector delay, ≤ 5 µA after cut-off, and 4.8–5.2 mA after the cell returns to 4.0 V.
+
+## Submission
+
+Finish `/app/design.kicad_pcb` in place. Submit this PCB file. The schematic, mechanical models, physical conditions and electrical requirements are under `/app/inputs/`.
+
+## Acceptance
+
+All published acceptance requirements are mandatory. When evaluation completes, the reward is 1 if every requirement passes and 0 if any requirement fails. There is no partial credit.
+
+Preserve the components, references, values, packages, pad-to-net mapping, board outline, copper layers, stackup, keepouts and fixed component poses. Fixed components: J1, J2, J3.
+
+Minimum fabrication dimensions (mm): track width 0.2; copper clearance 0.2; via diameter 0.6; drill diameter 0.3; annular ring 0.15; copper-to-edge clearance 0.25; hole clearance 0.25; silkscreen clearance 0.15; text height 0.8; text stroke 0.12. Connect every required net with actual copper and keep different nets isolated. Silkscreen clearance and text dimensions apply to the finished board.
+
+Keep the PCB, component bodies and connector/control access volumes inside the permitted assembly space. Housing/access clearance is 0.3 mm. Components must not interpenetrate each other or the PCB. The enclosure and permitted space are supplied as `/app/inputs/board/enclosure.step` and `/app/inputs/board/permitted-assembly-space.step`.
+
+Preserve the supplied schematic connectivity, including every physical pad that shares a logical pin or net. Every required connection must be made by actual copper.
+
+The `rules` list in `/app/inputs/engineering-requirements.json` specifies the required component/pin endpoints, networks, measurement definitions, numerical limits and exceptions. Requirements cover functional paths, local feed/return connections, sensitive signals, reference returns, supply branches and board-wide routing.
+
+Route on the existing copper layers using tracks, arcs, vias and permitted copper zones. Copper-zone and routing constraints are specified in `layout_conditions` in `/app/inputs/engineering-requirements.json`.
+
+## Electrical requirements
+
+The `electrical_conditions` object in `/app/inputs/engineering-requirements.json` supplies 12 operating cases, source and load conditions, analyses, measurement windows, device models and inclusive numerical limits. `{{DUT}}` denotes the circuit assembled from the submitted PCB.
+
+Electrical acceptance uses the PCB R/L/C interconnect model and physical conditions in `/app/inputs/physical-contract.json`.
+
+## Routing quality
+
+Straight tracks must follow 45-degree increments within 0.5 degrees; arcs are permitted. Movable components must use 90-degree orientation increments; fixed poses remain unchanged. Component references must be visible on the component-side silkscreen, horizontal or vertical within 0.5 degrees of a 90-degree increment, and within 4.5 mm of the footprint pad envelope. Avoid removable staircases and unnecessary bends: a DRC-valid replacement must retain all published electrical-layout limits, endpoints and copper connectivity, while removing at least two bends without increasing length. Reference-plane tracks must be removed when their deletion preserves all refilled physical copper, vias and manufacturing constraints. Silkscreen must satisfy the published clearance and text dimensions.
+
+## Routing limits
+
+For paths governed by an endpoint budget, the allowed planar copper length is three times the endpoint distance plus 5 mm per nominated leg. Width, layer-transition, clearance, overlap, reference-return and whole-board routing limits are specified in the corresponding rules in `/app/inputs/engineering-requirements.json`.

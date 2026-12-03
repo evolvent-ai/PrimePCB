@@ -1,0 +1,15 @@
+LTC3206 PMOD nominal: all MAIN/SUB/AUX and RGB sinks on, 3.3V PMOD supply
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VIN 0 SDA SCL ENRGB CPO MAIN1K DUT
+VSUP VS 0 DC 3.3
+VAM VS VIN DC 0
+VEN ENRGB 0 DC 3.3
+RSDA SDA 0 100meg
+RSCL SCL 0 100meg
+.tran 1u 300u
+.meas tran vcpo AVG v(CPO) FROM=200u TO=300u
+.meas tran isupply AVG i(VAM) FROM=200u TO=300u
+.meas tran vmain1k AVG v(MAIN1K) FROM=200u TO=300u
+.options rshunt=1e12
+.end

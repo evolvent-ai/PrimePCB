@@ -1,0 +1,29 @@
+servo-instrumentation-bessel-chain common_mode
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 INP INM SHIELD OUT REF3 CAL_IN CAL_P CAL_M DUT
+.options rshunt=1e12 method=gear
+VPOWER VCC 0 5
+.param TRIM=0.025
+RLOAD OUT 0 100k
+RREFLOAD REF3 0 1meg
+RSHIELD SHIELD 0 100meg
+.options reltol=1e-4 gmin=100p
+BMID OBS_MID 0 V=v(xdut.pnode_C10_2)
+BIA OBS_IA 0 V=v(xdut.pnode_C7_1)
+BSERVO OBS_SERVO 0 V=v(xdut.pnode_C6_2)
+BGAIN OBS_GAIN 0 V=v(xdut.pnode_C8_2)
+BFILTER OBS_FILTER 0 V=v(xdut.pnode_C13_2)
+BVA OBS_VA 0 V=v(xdut.pnode_C10_1)
+VP INP 0 DC 1.5 AC 1
+VN INM 0 DC 1.5 AC 1 0
+VCAL CAL_IN 0 0
+RCAL CAL_P CAL_M 100meg
+.save all
+.ac dec 100 .01 10000
+.meas ac cm_gain_1 FIND vm(OUT) AT=1
+.meas ac cm_gain_10 FIND vm(OUT) AT=10
+.meas ac cm_gain_60 FIND vm(OUT) AT=60
+.meas ac finished FIND frequency AT=1000
+.options abstol=1e-10 itl4=500
+.end

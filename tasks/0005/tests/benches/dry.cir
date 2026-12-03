@@ -1,0 +1,23 @@
+soil-sensor-head bench: dry
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 OUT PROBE DUT
+.options rshunt=1e12 method=gear reltol=1e-3
+VPOWER VCC 0 PWL(0 0 1u 3.3)
+CPROBE PROBE 0 47p
+RLEAK PROBE 0 100meg
+RLOAD OUT 0 100k
+.tran 100n 20m 0 100n uic
+.meas tran readout AVG v(OUT) FROM=18m TO=20m
+BHOLD HOLD_LOCAL 0 V=v(xdut.pnode_C1_1)-v(xdut.pnode_C1_2)
+.meas tran hold_level AVG v(HOLD_LOCAL) FROM=18m TO=20m
+.meas tran hold_ripple PP v(HOLD_LOCAL) FROM=18m TO=20m
+.meas tran output_ripple PP v(OUT) FROM=18m TO=20m
+.meas tran period TRIG v(xdut.pnode_R2_2) VAL=1.65 TD=19m RISE=1 TARG v(xdut.pnode_R2_2) VAL=1.65 TD=19m RISE=2
+.meas tran osc_low MIN v(xdut.pnode_R2_2) FROM=18m TO=20m
+.meas tran osc_high MAX v(xdut.pnode_R2_2) FROM=18m TO=20m
+.meas tran bias AVG v(xdut.pnode_C7_1) FROM=18m TO=20m
+BBIAS BIAS_ERROR 0 V=v(xdut.pnode_C7_1)-((v(VCC)/7230+v(xdut.pnode_R10_1)/10000)/(1/7230+1/3000+1/10000))
+.meas tran loaded_bias_kcl AVG v(BIAS_ERROR) FROM=18m TO=20m
+.meas tran finished FIND time AT=20m
+.end

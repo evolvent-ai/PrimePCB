@@ -1,0 +1,22 @@
+buck-supply-inductive-load-driver high_input
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 VOUT LOAD CTRL DUT
+.options rshunt=1e12 method=gear
+VPOWER VCC 0 PWL(0 0 1u 15)
+VCONTROL CTRL 0 PWL(0 3.3 2m 3.3 2.001m 0 4m 0 4.001m 3.3)
+RLOGIC VOUT 0 33
+VLOADSENSE VCC LTOP 0
+RCOIL LTOP LEND 47
+LCOIL LEND LOAD 100m
+.tran 20n 6.001m 0 20n uic
+.meas tran regulated_output AVG v(VOUT) FROM=5m TO=6m
+.meas tran regulator_ripple PP v(VOUT) FROM=5m TO=6m
+.meas tran loaded_gate_on AVG v(xdut.pnode_Q1_3) FROM=3.5m TO=3.9m
+.meas tran switch_on_drop AVG v(LOAD) FROM=3.5m TO=3.9m
+.meas tran coil_charge_current AVG i(VLOADSENSE) FROM=3.5m TO=3.9m
+.meas tran flyback_clamp MAX v(LOAD) FROM=4m TO=4.5m
+.meas tran gate_off MAX v(xdut.pnode_Q1_3) FROM=5.5m TO=6m
+.meas tran recovered_output MIN v(VOUT) FROM=4.2m TO=6m
+.meas tran finished FIND time AT=6m
+.end

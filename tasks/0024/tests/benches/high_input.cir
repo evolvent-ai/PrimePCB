@@ -1,0 +1,46 @@
+reference-tracking-logic-interface high_input
+{{MODELS}}
+.include "{{DUT}}"
+XDUT V5 0 V33 VREF TX RTS RX CTS TXH RTSH RXH CTSH DUT
+.temp 27
+.options method=gear reltol=.001 itl1=1000 itl2=500
+VMAIN V5 0 5.25
+VHOST V33 0 3.3
+VREFSRC EXREF 0 1.8
+RREFSRC EXREF VREF 5
+VCLOCK BIT 0 PULSE(0 1 1m 2n 2n 200u 500u)
+BTXH TXH 0 V=3.3*v(BIT)
+BRTSH RTSH 0 V=3.3*(1-v(BIT))
+BRX RX 0 V=v(VREF)*v(BIT)
+BCTS CTS 0 V=v(VREF)*(1-v(BIT))
+BTRACK TR 0 V=v(xdut.pcb_node_11)
+BERR ERR 0 V=abs(v(TR)-v(VREF))
+BINPUT IM 0 V=-i(VMAIN)
+BPOWER POWER 0 V=(v(V5)-v(TR))*(-i(VMAIN))
+RLOAD_TX TX 0 47000
+CLOAD_TX TX 0 15p
+RLOAD_RTS RTS 0 47000
+CLOAD_RTS RTS 0 15p
+RLOAD_RXH RXH 0 47000
+CLOAD_RXH RXH 0 15p
+RLOAD_CTSH CTSH 0 47000
+CLOAD_CTSH CTSH 0 15p
+.tran 1u 0.02501 0 1u
+.meas tran finished FIND time AT=0.025
+.meas tran tracking AVG v(TR) FROM=20m TO=21m
+.meas tran tracking_error MAX v(ERR) FROM=20m TO=21m
+.meas tran rail_ripple PP v(TR) FROM=20m TO=21m
+.meas tran pass_device_power MAX v(POWER) FROM=20m TO=21m
+.meas tran tx_high AVG v(TX) FROM=20.05m TO=20.15m
+.meas tran tx_low AVG v(TX) FROM=20.30m TO=20.40m
+.meas tran rts_high AVG v(RTS) FROM=20.30m TO=20.40m
+.meas tran rts_low AVG v(RTS) FROM=20.05m TO=20.15m
+.meas tran rxh_high AVG v(RXH) FROM=20.05m TO=20.15m
+.meas tran rxh_low AVG v(RXH) FROM=20.30m TO=20.40m
+.meas tran ctsh_high AVG v(CTSH) FROM=20.30m TO=20.40m
+.meas tran ctsh_low AVG v(CTSH) FROM=20.05m TO=20.15m
+.meas tran supply_load_balance AVG v(IM) FROM=20m TO=21m
+* Newton initial guesses only; normal operating-point solve remains enabled.
+.nodeset v(xdut.x_u2.xcore.70)=1e-06 v(xdut.x_u2.xcore.61)=5.514286e-07 v(xdut.x_u2.xcore.98)=-4.66416e-06 v(xdut.x_u2.xcore.99)=-2.54197e-05 v(xdut.x_u2.xcore.52)=-0.0254194 v(xdut.x_u2.xcore.51)=-2.54203e-09 v(xdut.x_u2.xcore.56)=0.001998068 v(xdut.x_u2.xcore.55)=5.2493 v(xdut.x_u2.xcore.96)=4.582128 v(xdut.x_u2.xcore.57)=4.582115 v(xdut.x_u2.xcore.50)=-0.0254203 v(xdut.x_u2.xcore.35)=-3.5744 v(xdut.x_u2.xcore.39)=-3.5744 v(xdut.x_u2.xcore.38)=-3.5744 v(xdut.x_u2.xcore.37)=-3.5744 v(xdut.x_u2.xcore.341)=-3.5744 v(xdut.x_u2.xcore.34)=-3.5744 v(xdut.x_u2.xcore.33)=-0.0035744 v(xdut.x_u2.xcore.32)=-535.0 v(xdut.x_u2.xcore.31)=338.0 v(xdut.x_u2.xcore.30)=-0.00119247 v(xdut.x_u2.xcore.13)=5.55 v(xdut.x_u2.xcore.16)=-0.3 v(xdut.x_u2.xcore.15)=1.702751 v(xdut.x_u2.xcore.62)=2.1e-10 v(xdut.x_u2.xcore.14)=1.800341 v(xdut.x_u2.xcore.71)=1.802037 v(xdut.x_u2.xcore.27)=9.366186e-05 v(xdut.x_u2.xcore.26)=-0.000397 v(xdut.x_u2.xcore.23)=1e-06 v(xdut.x_u2.xcore.22)=-1e-06 v(xdut.x_u2.xcore.21)=-0.513752 v(xdut.x_u2.xcore.20)=0.5137518 v(xdut.x_u2.xcore.12)=5.612 v(xdut.x_u2.xcore.11)=5.612 v(xdut.x_u2.xcore.10)=5.75
+.options rshunt=1e12
+.end

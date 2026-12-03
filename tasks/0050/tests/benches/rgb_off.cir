@@ -1,0 +1,13 @@
+LTC3206 PMOD boundary: ENRGB low disables RGB sinks, white LEDs remain on
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VIN 0 SDA SCL ENRGB CPO MAIN1K DUT
+VSUP VS 0 DC 3.3
+VAM VS VIN DC 0
+VEN ENRGB 0 DC 0
+RSDA SDA 0 100meg
+RSCL SCL 0 100meg
+.tran 1u 300u
+.meas tran isupply AVG i(VAM) FROM=200u TO=300u
+.options rshunt=1e12
+.end

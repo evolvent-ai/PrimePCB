@@ -1,0 +1,67 @@
+loaded fullactualPCBdiodeladder
+{{MODELS}}
+.param POT_RV5=0 POT_RV6=0.5 POT_RV90=0.17
+.include "{{DUT}}"
+XDUT VP 0 VN IN CV OUT DUT
+VP VP 0 12
+VN VN 0 -12
+VCV CV 0 0
+VIN IN 0 SIN(0 5 100)
+RL OUT 0 10000
+.temp 25
+.options method=gear numdgt=10
+Bh1c MONh1c 0 V=v(OUT)*cos(628.3185307179587*time)
+Bh1s MONh1s 0 V=v(OUT)*sin(628.3185307179587*time)
+Bh2c MONh2c 0 V=v(OUT)*cos(1256.6370614359173*time)
+Bh2s MONh2s 0 V=v(OUT)*sin(1256.6370614359173*time)
+Bh3c MONh3c 0 V=v(OUT)*cos(1884.9555921538758*time)
+Bh3s MONh3s 0 V=v(OUT)*sin(1884.9555921538758*time)
+Bh5c MONh5c 0 V=v(OUT)*cos(3141.592653589793*time)
+Bh5s MONh5s 0 V=v(OUT)*sin(3141.592653589793*time)
+Bh7c MONh7c 0 V=v(OUT)*cos(4398.22971502571*time)
+Bh7s MONh7s 0 V=v(OUT)*sin(4398.22971502571*time)
+Bh9c MONh9c 0 V=v(OUT)*cos(5654.8667764616275*time)
+Bh9s MONh9s 0 V=v(OUT)*sin(5654.8667764616275*time)
+.tran 2e-7 0.050001000000000004 0 2e-7
+.meas tran finished FIND time AT=0.05
+.meas tran out_dc AVG v(OUT) FROM=0.030000000000000002 TO=0.05
+.meas tran out_pp PP v(OUT) FROM=0.030000000000000002 TO=0.05
+.meas tran out_min MIN v(OUT) FROM=0.030000000000000002 TO=0.05
+.meas tran out_max MAX v(OUT) FROM=0.030000000000000002 TO=0.05
+.meas tran corev_dc AVG v(xdut.pcb_node_4) FROM=0.030000000000000002 TO=0.05
+.meas tran corev_pp PP v(xdut.pcb_node_4) FROM=0.030000000000000002 TO=0.05
+.meas tran corev_min MIN v(xdut.pcb_node_4) FROM=0.030000000000000002 TO=0.05
+.meas tran corev_max MAX v(xdut.pcb_node_4) FROM=0.030000000000000002 TO=0.05
+.meas tran coreout_dc AVG v(xdut.pcb_node_3) FROM=0.030000000000000002 TO=0.05
+.meas tran coreout_pp PP v(xdut.pcb_node_3) FROM=0.030000000000000002 TO=0.05
+.meas tran coreout_min MIN v(xdut.pcb_node_3) FROM=0.030000000000000002 TO=0.05
+.meas tran coreout_max MAX v(xdut.pcb_node_3) FROM=0.030000000000000002 TO=0.05
+.meas tran first_dc AVG v(xdut.pcb_node_6) FROM=0.030000000000000002 TO=0.05
+.meas tran first_pp PP v(xdut.pcb_node_6) FROM=0.030000000000000002 TO=0.05
+.meas tran first_min MIN v(xdut.pcb_node_6) FROM=0.030000000000000002 TO=0.05
+.meas tran first_max MAX v(xdut.pcb_node_6) FROM=0.030000000000000002 TO=0.05
+.meas tran amp_out_dc AVG v(xdut.pcb_node_1) FROM=0.030000000000000002 TO=0.05
+.meas tran amp_out_pp PP v(xdut.pcb_node_1) FROM=0.030000000000000002 TO=0.05
+.meas tran amp_out_min MIN v(xdut.pcb_node_1) FROM=0.030000000000000002 TO=0.05
+.meas tran amp_out_max MAX v(xdut.pcb_node_1) FROM=0.030000000000000002 TO=0.05
+.meas tran sum_dc AVG v(xdut.pcb_node_22) FROM=0.030000000000000002 TO=0.05
+.meas tran corei_dc AVG v(xdut.pcb_node_2) FROM=0.030000000000000002 TO=0.05
+.meas tran foldsum_dc AVG v(xdut.pcb_node_7) FROM=0.030000000000000002 TO=0.05
+.meas tran supply_p AVG i(VP) FROM=0.030000000000000002 TO=0.05
+.meas tran supply_n AVG i(VN) FROM=0.030000000000000002 TO=0.05
+.meas tran h1c AVG v(MONh1c) FROM=0.030000000000000002 TO=0.05
+.meas tran h1s AVG v(MONh1s) FROM=0.030000000000000002 TO=0.05
+.meas tran h2c AVG v(MONh2c) FROM=0.030000000000000002 TO=0.05
+.meas tran h2s AVG v(MONh2s) FROM=0.030000000000000002 TO=0.05
+.meas tran h3c AVG v(MONh3c) FROM=0.030000000000000002 TO=0.05
+.meas tran h3s AVG v(MONh3s) FROM=0.030000000000000002 TO=0.05
+.meas tran h5c AVG v(MONh5c) FROM=0.030000000000000002 TO=0.05
+.meas tran h5s AVG v(MONh5s) FROM=0.030000000000000002 TO=0.05
+.meas tran h7c AVG v(MONh7c) FROM=0.030000000000000002 TO=0.05
+.meas tran h7s AVG v(MONh7s) FROM=0.030000000000000002 TO=0.05
+.meas tran h9c AVG v(MONh9c) FROM=0.030000000000000002 TO=0.05
+.meas tran h9s AVG v(MONh9s) FROM=0.030000000000000002 TO=0.05
+.meas tran fundamental_gain PARAM='2*sqrt(h1c*h1c+h1s*h1s)/5'
+.meas tran fold_harmonics PARAM='sqrt(h2c*h2c+h2s*h2s+h3c*h3c+h3s*h3s+h5c*h5c+h5s*h5s+h7c*h7c+h7s*h7s+h9c*h9c+h9s*h9s)/sqrt(h1c*h1c+h1s*h1s)'
+.options rshunt=1e12
+.end

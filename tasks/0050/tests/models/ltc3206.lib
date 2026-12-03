@@ -1,0 +1,42 @@
+* Behavioural LTC3206 model from datasheet 3206f (pins in physical pad order 1..25)
+* Assumes I2C already programmed full scale (MAIN/SUB/AUX 100%, RGB 15/15, ENRGB selects RGB).
+* IMS/IRGB servo 0.6V, ILED = 400*Iset; CPO = min(1.5*VIN,4.75V) behind 1.9 ohm; Vin draw 1.5*Icpo + 3.9mA.
+.subckt LTC3206 p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 p21 p22 p23 p24 p25
+Rgnd p25 p13 1m
+R3 p3 p13 1meg
+R4 p4 p13 1meg
+R5 p5 p13 1meg
+R6 p6 p13 1meg
+R7 p7 p13 1meg
+R8 p8 p13 1meg
+R9 p9 p13 1meg
+R10 p10 p13 1meg
+Vmsref msx p13 DC 0.6
+Vms p11 msx DC 0
+Vrgbref rgx p13 DC 0.6
+Vrgb p12 rgx DC 0
+Bcp cpi p13 V=min(1.5*v(p15,p13),4.75)
+Rcp cpi cps 1.9
+Vcps cps p14 DC 0
+Bin p15 p13 I=1.5*max(i(Vcps),0)+3.9m
+B1 p1 p13 I=400*max(-i(Vms),0)*(1-exp(-max(v(p1,p13),0)/0.05))
+B2 p2 p13 I=400*max(-i(Vms),0)*(1-exp(-max(v(p2,p13),0)/0.05))
+B19 p19 p13 I=400*max(-i(Vms),0)*(1-exp(-max(v(p19,p13),0)/0.05))
+B20 p20 p13 I=400*max(-i(Vms),0)*(1-exp(-max(v(p20,p13),0)/0.05))
+B21 p21 p13 I=400*max(-i(Vms),0)*(1-exp(-max(v(p21,p13),0)/0.05))
+B22 p22 p13 I=400*max(-i(Vms),0)*(1-exp(-max(v(p22,p13),0)/0.05))
+B23 p23 p13 I=400*max(-i(Vms),0)*(1-exp(-max(v(p23,p13),0)/0.05))
+B24 p24 p13 I=400*max(-i(Vms),0)*(1-exp(-max(v(p24,p13),0)/0.05))
+B16 p16 p13 I=400*max(-i(Vrgb),0)*(1-exp(-max(v(p16,p13),0)/0.05))/(1+exp(-(v(p10,p13)-0.5*v(p7,p13))/0.05))
+B17 p17 p13 I=400*max(-i(Vrgb),0)*(1-exp(-max(v(p17,p13),0)/0.05))/(1+exp(-(v(p10,p13)-0.5*v(p7,p13))/0.05))
+B18 p18 p13 I=400*max(-i(Vrgb),0)*(1-exp(-max(v(p18,p13),0)/0.05))/(1+exp(-(v(p10,p13)-0.5*v(p7,p13))/0.05))
+.ends LTC3206
+* Generic white 3mm LED, Vf about 3.1V at 20mA (datasheet example typ VF 3.2V at 15mA)
+.model LEDW D(IS=1e-27 N=2 RS=5)
+* RGB common-anode LED, pad order 1=R cathode, 2=common anode, 3=G cathode, 4=B cathode
+.model LEDR D(IS=1e-18 N=2 RS=5)
+.subckt RGBLED k1 a k3 k4
+DR a k1 LEDR
+DG a k3 LEDW
+DB a k4 LEDW
+.ends RGBLED

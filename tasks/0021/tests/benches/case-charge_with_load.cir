@@ -1,0 +1,29 @@
+charge_with_load
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 TEMP CC1 CC2 BAT BMINUS DUT
+.options method=gear rshunt=1e12
+.temp 27
+VS VCC 0 5
+VB CELL BMINUS 3.7
+RBC CELL BS .02
+VBC BS BAT 0
+VT TEMP 0 0
+VCCONE CCA 0 5
+VCCSECOND CCB 0 5
+RP1 CCA CC1 56k
+RP2 CCB CC2 56k
+RLOAD BAT 0 47
+BIM IM 0 V=-i(VBC)
+BPATH PATH 0 V=-v(BMINUS)
+BOCG OCG 0 V=v(xdut.pcb_node_9,BMINUS)
+BLRED LRED 0 V=(v(xdut.pcb_node_8)-v(xdut.pcb_node_5))/2200
+.tran 2e-06 0.012 0 2e-06
+.meas tran cell_current AVG v(IM) FROM=.008 TO=.012
+.meas tran program_voltage AVG v(xdut.pcb_node_14) FROM=.008 TO=.012
+.meas tran red_indicator_current AVG v(LRED) FROM=.008 TO=.012
+.meas tran charge_path_drop AVG v(PATH) FROM=.008 TO=.012
+.meas tran cc_termination1 AVG v(CC1) FROM=.008 TO=.012
+.meas tran cc_termination2 AVG v(CC2) FROM=.008 TO=.012
+.meas tran finished FIND time AT=0.012
+.end

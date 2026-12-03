@@ -1,0 +1,17 @@
+biopotential-bandpass-rld nominal
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 OUT REFOUT LA RA RL DUT
+.options rshunt=1e12 method=gear
+VPOWER VCC 0 3.3
+VLA LA 0 DC 1.65 AC 0.5
+VRA RA 0 DC 1.65 AC 0.5 180
+RLOAD OUT 0 100k
+RRLD RL 0 10meg
+.save all
+.ac dec 100 .01 100k
+.meas ac passband_gain FIND vm(OUT) AT=15
+.meas ac low_frequency_rejection FIND vm(OUT) AT=.1
+.meas ac high_frequency_rejection FIND vm(OUT) AT=1000
+.meas ac finished FIND frequency AT=10000
+.end

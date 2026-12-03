@@ -1,0 +1,45 @@
+AMO system GPIO LED indicator channels, pulsed host GPIO drive, all switches released
+{{MODELS}}
+.include "{{DUT}}"
+XDUT 0 0 0 G18 G38 G40 G12 G16 G37 G29 G35 G31 G23 G21 G19 G13 G11 G15 G7 DUT
+VG18 G18 0 PULSE(0 3.3 1m 10u 10u 2m 4m)
+VG38 G38 0 PULSE(0 3.3 1m 10u 10u 2m 4m)
+VG40 G40 0 PULSE(0 3.3 1m 10u 10u 2m 4m)
+VG12 G12 0 PULSE(0 3.3 1m 10u 10u 2m 4m)
+VG16 G16 0 PULSE(0 3.3 1m 10u 10u 2m 4m)
+VCC vcc 0 3.3
+RP37 vcc G37 47k
+VC_SW1 ctl_sw1 0 0
+RP29 vcc G29 47k
+VC_SW2 ctl_sw2 0 0
+RP35 vcc G35 47k
+VC_SW3 ctl_sw3 0 0
+RP31 vcc G31 47k
+VC_SW4 ctl_sw4 0 0
+RP23 vcc G23 47k
+VC_SW5 ctl_sw5 0 0
+RP21 vcc G21 47k
+VC_SW6 ctl_sw6 0 0
+RP19 vcc G19 47k
+VC_SW7 ctl_sw7 0 0
+RP13 vcc G13 47k
+VC_SW8 ctl_sw8 0 0
+RP11 vcc G11 47k
+VC_SW9 ctl_sw9 0 0
+RP15 vcc G15 47k
+VC_SW10 ctl_sw10 0 0
+RP7 vcc G7 47k
+VC_SW11 ctl_sw11 0 0
+.tran 10u 4m 0 10u
+.meas tran i18_on AVG i(VG18) FROM=2m TO=2.9m
+.meas tran i18_off AVG i(VG18) FROM=0.1m TO=0.9m
+.meas tran i38_on AVG i(VG38) FROM=2m TO=2.9m
+.meas tran i38_off AVG i(VG38) FROM=0.1m TO=0.9m
+.meas tran i40_on AVG i(VG40) FROM=2m TO=2.9m
+.meas tran i40_off AVG i(VG40) FROM=0.1m TO=0.9m
+.meas tran i12_on AVG i(VG12) FROM=2m TO=2.9m
+.meas tran i12_off AVG i(VG12) FROM=0.1m TO=0.9m
+.meas tran i16_on AVG i(VG16) FROM=2m TO=2.9m
+.meas tran i16_off AVG i(VG16) FROM=0.1m TO=0.9m
+.options rshunt=1e12
+.end

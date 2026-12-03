@@ -1,0 +1,27 @@
+underdischarge_recovery
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 TEMP CC1 CC2 BAT BMINUS DUT
+.options method=gear rshunt=1e12
+.temp 27
+VS VCC 0 0
+VB CELL BMINUS PWL(0 3.7 .01 3.7 .01001 2.2 .08 2.2 .08001 3.3)
+RBC CELL BS .02
+VBC BS BAT 0
+VT TEMP 0 0
+VCCONE CCA 0 5
+VCCSECOND CCB 0 5
+RP1 CCA CC1 56k
+RP2 CCB CC2 56k
+RLOAD BAT 0 10
+BIM IM 0 V=-i(VBC)
+BPATH PATH 0 V=-v(BMINUS)
+BOCG OCG 0 V=v(xdut.pcb_node_9,BMINUS)
+BLRED LRED 0 V=(v(xdut.pcb_node_8)-v(xdut.pcb_node_5))/2200
+.tran 2e-06 0.12 0 2e-06
+.meas tran before FIND v(BAT) AT=.008
+.meas tran cutoff FIND v(BAT) AT=.07
+.meas tran released FIND v(BAT) AT=.11
+.meas tran charge_gate_enabled FIND v(OCG) AT=.07
+.meas tran finished FIND time AT=0.12
+.end

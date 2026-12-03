@@ -1,0 +1,25 @@
+timed-latching-power-controller high_supply
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 OUT OFF PUSH BTN DUT
+.options rshunt=1e12 method=gear
+VPOWER VCC 0 PWL(0 0 100u 5.25)
+VOFF OFF 0 PWL(0 0 260m 0 260.001m 5.25 265m 5.25 265.001m 0)
+RLOAD OUT 0 100
+RPUSH VCC PUSH 10k
+.tran 10u 340.01m 0 10u uic
+.meas tran initial_off FIND v(OUT) AT=5m
+.meas tran short_press_on FIND v(OUT) AT=15m
+.meas tran hold_after_short_press MIN v(OUT) FROM=30m TO=45m
+.meas tran long_press_shuts_down MAX v(OUT) FROM=175m TO=195m
+.meas tran release_stays_off FIND v(OUT) AT=210m
+.meas tran reactivation FIND v(OUT) AT=240m
+.meas tran remote_shutdown FIND v(OUT) AT=270m
+.meas tran second_reactivation FIND v(OUT) AT=330m
+.meas tran pressed_status FIND v(PUSH) AT=15m
+.meas tran released_status FIND v(PUSH) AT=40m
+.meas tran timer_recharged FIND v(xdut.pnode_C2_1) AT=240m
+.meas tran reset_discharge FIND v(xdut.pnode_C2_1) AT=263m
+.meas tran supply_current AVG i(VPOWER) FROM=30m TO=45m
+.meas tran finished FIND time AT=340m
+.end

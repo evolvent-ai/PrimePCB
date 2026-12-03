@@ -1,0 +1,59 @@
+* Behavioral models for a gyrator equalizer, using published datasheet
+* parameters only; no vendor model text or
+* vendor numerical model parameters are copied. License: MIT (task authors).
+*
+* LM358_AUTH: one LM358 amplifier. Parameter sources (TI SLOS068AB, LM358/LM358A
+* columns of the family table and typical electrical characteristics):
+*   GBW 0.7 MHz typ (AOL 1e5, pole 7 Hz), AOL 100 V/mV typ, input bias 20 nA typ (PNP input, current
+*   flows out of the pins), output swing high ~ V+ - 1.5 V, low ~ V- + 5 mV
+*   (light load), supply current 0.35 mA per amplifier.
+* Supported effects: finite DC gain, single dominant pole (GBW), input bias
+* current, static output clamp to the swing limits, 50 ohm output resistance,
+* quiescent supply current. NOT modelled: slew rate, offset, noise, CMRR/PSRR,
+* input common-mode limits, short-circuit limit, temperature, PVT.
+.subckt LM358_AUTH INP INM VCC VEE OUT
+BMID MID 0 V=0.5*(V(VCC)+V(VEE))
+RIN INP INM 2meg
+IBP VCC INP DC 20n
+IBM VCC INM DC 20n
+GIN MID N1 INP INM 1m
+R1 N1 MID 100meg
+C1 N1 MID 227.36p
+BCLP N2 0 V=min(max(V(N1),V(VEE)+0.005),V(VCC)-1.5)
+ROUT N2 OUT 50
+IQ VCC VEE DC 0.35m
+.ends LM358_AUTH
+*
+* Dual package wrapper, DIP-8 pin order 1..8 (1OUT 1IN- 1IN+ V- 2IN+ 2IN- 2OUT V+)
+.subckt LM358_PACKAGE 1 2 3 4 5 6 7 8
+XA 3 2 8 4 1 LM358_AUTH
+XB 5 6 8 4 7 LM358_AUTH
+.ends LM358_PACKAGE
+*
+* 2N7002_AUTH: N-channel enhancement MOSFET, SOT-23 (pin1 G, pin2 S, pin3 D).
+* Ports in SPICE order D G S. Level-1 square law fitted to two published
+* datasheet points only:
+*   VGS(th) = 2.0 V typ at ID = 0.25 mA, VDS = VGS (Nexperia 2N7002 Rev.7 Table 7)
+*   gfs >= 80 mS at ID = 0.2 A, VDS = 10 V (Diodes DS11303 Rev.33, minimum)
+*   -> KP = gfs^2/(2*ID) = 0.016 A/V^2, VTO = 2.0 - sqrt(2*0.25m/KP) = 1.8232 V
+*   Ciss 31 pF typ split as CGS 27.5 pF + CGD 3.5 pF (Crss typ), body diode.
+* Supported: DC bias of a source follower, small-signal gm, input capacitance.
+* NOT modelled: threshold spread (1.0-2.5 V), temperature, subthreshold, noise.
+.subckt 2N7002_AUTH D G S
+M1 D G S S NAUTH
+CGS G S 27.5p
+CGD G D 3.5p
+DB S D DBODY
+.model NAUTH NMOS(LEVEL=1 VTO=1.8232 KP=0.016 LAMBDA=0.001)
+.model DBODY D(IS=1e-12 N=1.0)
+.ends 2N7002_AUTH
+*
+* Trimmer package wrappers.
+.SUBCKT RV1_POT A W B
+RA A W R={max(.1,10000*(1-TREBLE))}
+RB W B R={max(.1,10000*TREBLE)}
+.ENDS
+.SUBCKT RV2_POT A W B
+RA A W R={max(.1,10000*(1-BASS))}
+RB W B R={max(.1,10000*BASS)}
+.ENDS

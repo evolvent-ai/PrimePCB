@@ -1,0 +1,25 @@
+ac_presence_low completeactualPCBpreamp
+{{MODELS}}
+.param POT_RV1=0.9669736295260155 POT_RV3=0.9669736294895734 POT_RV4=0.938957781814399 POT_RV5=0.964973629395583 POT_RV2=0.5 POT_RV6=0.5 POT_RV7=0.1 POT_RV8=0.5 POT_RV9=0.5 POT_RV10=0.5
+.include "{{DUT}}"
+XDUT VP 0 IN OUT DUT
+.temp 25
+.options method=gear numdgt=10
+VP VP 0 9
+VIN IN 0 DC 0 AC 1 SIN(0 0.0002 1000)
+RL OUT 0 100000
+.ac dec 100 20 20100
+.control
+run
+let outmag=mag(v(OUT))
+meas ac finished FIND frequency AT=20000
+meas ac gain_50 FIND outmag AT=50
+meas ac gain_100 FIND outmag AT=100
+meas ac gain_400 FIND outmag AT=400
+meas ac gain_1000 FIND outmag AT=1000
+meas ac gain_4000 FIND outmag AT=4000
+meas ac gain_10000 FIND outmag AT=10000
+quit
+.endc
+.options rshunt=1e12
+.end

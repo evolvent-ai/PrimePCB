@@ -1,0 +1,22 @@
+dual-gyrator-parametric-equalizer treble_signal
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 IN OUT DUT
+.options rshunt=1e12 method=gear
+VPOWER VCC 0 9
+.param BASS=0.5 TREBLE=0.05
+RGEN GENERATOR IN 1k
+RLOAD OUT 0 10k
+BREFERENCE OBS_REF 0 V=v(xdut.pnode_IC1_6)
+BSOURCE OBS_SOURCE 0 V=v(xdut.pnode_C1_1)
+BBUFFER OBS_BUFFER 0 V=v(xdut.pnode_IC1_1)
+VINPUT GENERATOR 0 SIN(0 .05 3300)
+.tran 2u .10001 0 2u
+.meas tran output_amplitude PP v(OUT) FROM=.07 TO=.1
+.meas tran buffer_bias AVG v(OBS_BUFFER) FROM=.07 TO=.1
+.meas tran reference AVG v(OBS_REF) FROM=.07 TO=.1
+.meas tran source_bias AVG v(OBS_SOURCE) FROM=.07 TO=.1
+.meas tran buffer_min MIN v(OBS_BUFFER) FROM=.07 TO=.1
+.meas tran buffer_max MAX v(OBS_BUFFER) FROM=.07 TO=.1
+.meas tran finished FIND time AT=.1
+.end

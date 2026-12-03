@@ -1,0 +1,167 @@
+* Full-pin device models and package wrappers. Manufacturer versus independently authored functional-model provenance and scope are stated in each model and profile.
+* This information is protected under the United States copyright 
+* laws. THAT Corporation ("THAT") hereby grants users of this 
+* macromodel (the "User"), a nonexclusive, nontransferable 
+* license to use this macromodel as long as the licensee abides
+* by the terms of this agreement.  Before using the macromodel,
+* the User should read this license.  If the User does not accept
+* these terms, the macromodel contained herein should be erased, 
+* destroyed or returned to THAT within 30 days.
+*
+* The User may copy and distribute, at no charge, verbatim copies
+* of the Macromodel as contained herein, in any medium, provided 
+* that the User conspicuously publishes on each copy this copyright 
+* notice and disclaimer of warranty.  The User may modify this
+* macromodel to suit his or her specific applications, and the User
+* may make copies of the modified macromodel for use within his or  
+* her company only, and provided the modified files carry prominent 
+* notices stating that the files have been changed, and the date of 
+* any changes.
+* 
+* This macromodel is provided "AS IS, WHERE IS, AND WITH NO WARRANTY
+* OF ANY KIND EITHER EXPRESSED OR IMPLIED, INCLUDING BUT NOT LIMITED
+* TO ANY IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A 
+* PARTICULAR PURPOSE."  In no event will THAT be liable for special,
+* collateral, incidental, or consequential damages in connection
+* with or arising out of the use of this macromodel.  THAT reserves
+* the right to make changes to the products and macromodel without
+* prior notice.
+* ======================================================================== 
+* THAT1646 Floating Balanced Line Driver MACROMODEL
+* Rev. 00 Beta 7-23-2012
+* Model by GKH
+* Rev 01, JBL 7-28-14
+* Modified pin nodes to match data sheet labels
+* Rev 02, JBL 5-9-17
+* Changed name to THAT1646
+* 
+.SUBCKT THAT1646    OUT-      SNS-      GND      IN      Vee      Vcc      SNS+      OUT+
+*
+Q_Q1         14 9 11 QP 1
+D_D2         9 10 DC 1
+D_D1         9 10 DC 1
+D_D9         23 25 DC 1
+D_D10         26 23 DC 1
+D_D5         19 16 DC 1
+D_D6         16 20 DC 1
+Q_Q3         42 37 39 QN 1
+R_R1         IN 9  5k  
+R_R5         32 OUT-  25  
+R_R6         31 OUT+  25  
+R_R8         31 37  10k  
+R_R9         GND OUT-  10k  
+R_R10         OUT+ GND  10k  
+R_R11         38 SNS-  10k  
+R_R12         SNS+ 38  10k  
+R_R13         GND SNS-  20k  
+R_R14         SNS+ GND  20k  
+C_C1         GND 38  9pF  
+C_C2         15 14  4.25pF  
+R_R19         0 16  1.82e9  
+C_C3         0 16  5.5pF  
+G_G3         23 0 16 0 -1e-6
+C_C5         0 23  2e-15  
+R_R21         0 23  1Meg  
+V_V6         29 26 .45V
+V_V8         30 28 .45V
+L_L1         29 31  160nH  
+L_L2         30 32  160nH  
+R_R27         41 39  1.8k  
+R_R31         0 44  750k  
+G_G15         16 0 44 0 438.6e-6
+G_G1         16 0 14 15 657.9e-6
+R_R15         11 13  1k  
+R_R16         12 13  1k  
+R_R7         37 32  10.0009k  
+D_D16         Vee 35 DC 1
+D_D15         Vee 36 DC 1
+R_R26         Vee 30  38  
+I_I2         41 Vee DC 110uA  
+V_V4         21 Vee 2.71V
+R_R17         Vee 14  1.52k  
+R_R18         Vee 15  1.52k  
+G_G5         29 Vee 23 Vee -0.026316
+G_G11         34 Vee 29 23 0.026316
+G_G9         33 Vee 23 29 0.026316
+D_D18         Vee 33 DC 1
+D_D17         Vee 34 DC 1
+R_R24         Vee 29  38  
+V_V2         19 Vee 2.71V
+R_R2         GND 18  5k  
+Q_Q2         15 10 12 QP 1
+C_C44         13 Vcc  0.2pF  
+D_D13         Vcc 33 DC 1
+D_D14         Vcc 34 DC 1
+G_G7         Vcc 29 Vcc 23 -0.026316
+R_R23         29 Vcc  38  
+V_V1         Vcc 20 2.65V
+I_I7         Vcc 13 DC 100uA  
+R_R155         13 Vcc  1.5e9  
+D_D11         Vcc 35 DC 1
+D_D12         Vcc 36 DC 1
+R_R25         30 Vcc  38  
+V_V3         Vcc 22 2.65V
+I_Isy         Vcc Vee DC 4.7mA  
+D_D4         17 22 DC 1
+D_D3         21 17 DC 1
+G_G14         17 0 44 0 438.6e-6
+C_C4         0 17  5.5pF  
+G_G2         17 0 15 14 657.9e-6
+R_R20         0 17  1.82e9  
+G_G10         35 Vee 24 30 0.026316
+D_D8         28 24 DC 1
+G_G8         Vcc 30 Vcc 24 -0.026316
+D_D7         24 27 DC 1
+G_G6         30 Vee 24 Vee -0.026316
+R_R22         0 24  1Meg  
+G_G4         24 0 17 0 -1e-6
+C_C6         0 24  2e-15  
+G_G12         36 Vee 30 24 0.026316
+R_R3         9 32  10.005k  
+R_R4         18 31  9.995k  
+V_Vos         10 18 1.33mV
+V_V7         27 30 .45V
+V_V5         25 29 .45V
+C_C46         16 46  5.5pF  
+R_R32         46 44  2.28k  
+C_C43         17 47  5.5pF  
+R_R33         47 44  2.28k  
+Q_Q4         43 45 40 QN 1
+R_R28         41 40  1.8k  
+V_Voscm         45 38 -.187mV
+R_R30         43 Vcc  2.28k  
+R_R160         48 43  4.6k  
+G_G13         44 0 42 43 438.6e-6
+C_C40         48 42  9.25pF  
+R_R29         42 Vcc  2.28k  
+D_D19         Vee Vcc DC
+*
+*  Devices for 1646 Macromodel 
+****************************************************************************
+* NPN TRANSISTOR                                                          
+.MODEL QN NPN (IS=2E-16 BF=1375 RB = 3k)
+*
+* PNP TRANSISTOR                                                                      
+.MODEL QP PNP (IS=1.3e-16 BF=75	RB=700 KF=100e-18 AF=1)
+*
+* DIODE
+.MODEL DC D (IS=1.0E-15 BV=50)
+*
+.ENDS
+* ======================================================================== 
+* Source manufacturer collection: on_diode.lib; numerical model unchanged.
+.SUBCKT bav99lt1 1 2 3
+d1 1 3 dhalfbav99lt1
+d2 3 2 dhalfbav99lt1
+.MODEL Dhalfbav99lt1 d
++IS=4.42863e-09 RS=1.16785 N=1.85692 EG=1.17071
++XTI=5e-06 BV=70 IBV=4e-09 CJO=6.20086e-13
++VJ=0.225416 M=0.0448642 FC=0.5 TT=5.1937e-09
++KF=0 AF=1
+.ENDS bav99lt1
+
+* Source27uH inductance retained; finite5ohm winding resistance is the stated maximumDCR.
+.SUBCKT L27_LOSSY A B
+LCORE A W 27u
+RWIND W B 5
+.ENDS

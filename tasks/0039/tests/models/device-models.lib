@@ -1,0 +1,253 @@
+* Full-pin device models and package wrappers. Manufacturer versus independently authored functional-model provenance and scope are stated in each model and profile.
+* Independent nominal LM3900 Norton transistor macro.
+* Topology: TI SNOA653 AN72 fig4, with shared package bias approximation.
+* NOT a Texas Instruments model; no silicon/noise/PVT signoff.
+* Nominal25C powered operation only until independent qualification.
+* Physical quad pin order matches SLOS059: all channels remain present.
+.SUBCKT LM39_PRIMARY_CELL P M VP VN O BP BN BC
+* Noninverting input diode and current mirror compare actual input currents.
+DPLUS P VN LM39_NJUNCTION
+QMIR M P VN LM39_NCORE
+QGAIN POLE M VN LM39_NCORE
+* 200uA PNP mirror, bootstrapped PNP gain stage and NPN source follower.
+QBIAS DRIVE BP VP LM39_PCORE
+QBOOT O POLE DRIVE LM39_PCORE
+QSOURCE VP DRIVE O LM39_NCORE 10
+* Primary vertical-PNP classB absorption in addition to biased pulldown.
+QABSORB VN POLE O LM39_PCORE
+QSINK O BN VN LM39_NCORE 10
+* Published compensation capacitor and finite transistor junction dynamics.
+CCOMP POLE VN 3p
+* Negative-current input clamp, referenced to about VBE/2 as AN72 describes.
+QCLP VP BC P LM39_NCORE
+QCLM VP BC M LM39_NCORE
+.ENDS LM39_PRIMARY_CELL
+.SUBCKT LM3900_PRIMARY 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+* Complete quad shares powered mirrors; source currents depend on the rail.
+BPREF BP 7 I=200u*min(max(V(14,7)/4.5,0),1)
+QPR BP BP 14 LM39_PCORE
+BNREF 14 BN I=130u*min(max(V(14,7)/4.5,0),1)
+QNR BN BN 7 LM39_NCORE
+* AN72 common input clamp is biased at VBE/2.
+ECLAMP BC 7 BN 7 .5
+XA 1 6 14 7 5 BP BN BC LM39_PRIMARY_CELL
+XB 2 3 14 7 4 BP BN BC LM39_PRIMARY_CELL
+XC 13 8 14 7 9 BP BN BC LM39_PRIMARY_CELL
+XD 12 11 14 7 10 BP BN BC LM39_PRIMARY_CELL
+.ENDS LM3900_PRIMARY
+.MODEL LM39_NCORE NPN(IS=1e-14 BF=200 VAF=100 IKF=.002 RB=100 RE=5 TF=1n CJE=1p CJC=1p)
+.MODEL LM39_PCORE PNP(IS=1e-14 BF=150 VAF=100 RB=100 RE=5 TF=100n CJE=1p CJC=1p)
+.MODEL LM39_NJUNCTION D(IS=1e-14 N=1 RS=5 CJO=1p TT=1n)
+
+* OPA134 operational amplifier "macromodel" subcircuit
+* This model can also be used for OPA2134 (dual op amp)
+* created using Parts release 6.2i on 02/23/96 at 08:48
+* Parts is a MicroSim product.
+* REV. A  SB 7/20/96
+*   adapted from OPA132 model 9/24/96  BCT
+*  ------------------------------------------------------------------------ 
+* |  NOTICE: THE INFORMATION PROVIDED HEREIN IS BELIEVED TO BE RELIABLE;   |
+* |  HOWEVER; BURR-BROWN ASSUMES NO RESPONSIBILITY FOR INACCURACIES OR     |
+* |  OMISSIONS.  BURR-BROWN ASSUMES NO RESPONSIBILITY FOR THE USE OF THIS  |
+* |  INFORMATION, AND ALL USE OF SUCH INFORMATION SHALL BE ENTIRELY AT     |
+* |  THE USER'S OWN RISK.  NO PATENT RIGHTS OR LICENSES TO ANY OF THE      |
+* |  CIRCUITS DESCRIBED HEREIN ARE IMPLIED OR GRANTED TO ANY THIRD PARTY.  |
+* |  BURR-BROWN DOES NOT AUTHORIZE OR WARRANT ANY BURR-BROWN PRODUCT FOR   |
+* |  USE IN LIFE-SUPPORT DEVICES AND/OR SYSTEMS.                           |
+*  ------------------------------------------------------------------------ 
+*
+* connections:   non-inverting input
+*                | inverting input
+*                | | positive power supply
+*                | | | negative power supply
+*                | | | | output
+*                | | | | |
+.SUBCKT OPA134_BB   1 2 3 4 5
+*
+C1   11 12 3.240E-12
+C2    6  7 8.000E-12
+CSS  10 99 1.000E-30
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 248.0E6 -250E6 250E6 250E6 -250E6
+GA    6  0 11 12 402.0E-6
+GCM   0  6 10 99 4.020E-9
+ISS   3 10 DC 160.0E-6
+HLIM 90  0 VLIM 1E3
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   4 11 2.490E3
+RD2   4 12 2.490E3
+RO1   8  5 20
+RO2   7 99 20
+RP    3  4 7.500E3
+RSS  10 99 1.250E6
+VB    9  0 DC 0
+VC    3 53 DC 1.200
+VE   54  4 DC .9
+VLIM  7  8 DC 0
+VLP  91  0 DC 40
+VLN   0 92 DC 40
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=2.500E-15 BETA=1.010E-3 VTO=-1)
+.ENDS
+
+.MODEL MMBT3904 NPN(  
++     IS=4.639E-15 
++     NF=0.9995 
++     ISE=2.091E-14 
++     NE=1.6 
++     BF=160.1   
++     IKF=0.12 
++     VAF=98.69 
++     NR=1.001 
++     ISC=3.257E-12 
++     NC=1.394   
++     BR=5.944 
++     IKR=0.06 
++     VAR=19.29 
++     RB=1 
++     IRB=1E-06 
++     RBM=1   
++     RE=0.3614 
++     RC=1.755 
++     XTB=0 
++     EG=1.11 
++     XTI=3 
++     CJE=5.631E-12   
++     VJE=0.7002 
++     MJE=0.3385 
++     TF=3.001E-10 
++     XTF=27 
++     VTF=1.461   
++     ITF=0.2723 
++     PTF=0 
++     CJC=4.949E-12 
++     VJC=0.5969 
++     MJC=0.1928   
++     XCJC=0.864 
++     TR=9.4E-8 
++     CJS=0 
++     VJS=0.75 
++     MJS=0.333 
++     FC=0.5582 ) 
+.MODEL MMBT3906 PNP(  
++     IS=9.273E-15 
++     NF=1.012 
++     ISE=1.01E-13 
++     NE=1.6 
++     BF=153.6   
++     IKF=0.09 
++     VAF=30.8 
++     NR=0.9988 
++     ISC=1.117E-12 
++     NC=1.43   
++     BR=6.25 
++     IKR=0.09 
++     VAR=10.97 
++     RB=1 
++     IRB=1E-06 
++     RBM=1   
++     RE=0.1244 
++     RC=1.375 
++     XTB=0 
++     EG=1.11 
++     XTI=3 
++     CJE=7.897E-12   
++     VJE=0.69 
++     MJE=0.3628 
++     TF=5.9E-10 
++     XTF=2.5 
++     VTF=3.8   
++     ITF=0.07 
++     PTF=0 
++     CJC=6.755E-12 
++     VJC=0.37 
++     MJC=0.2096  
++     XCJC=0.864 
++     TR=4.7E-8 
++     CJS=0 
++     VJS=0.75 
++     MJS=0.333 
++     FC=0.5 ) 
+
+* Extracted without parameter changes from ph_diode.lib; manufacturer collection distributed by ngspice.
+.MODEL BAS16H D(
++ IS=6.0289E-9
++ N=2.1283
++ RS=1.0000E-3
++ IKF=37.638E-3
++ CJO=593.63E-15
++ M=.1
++ VJ=.68774
++ ISR=2.0646e-9
++ NR=4.9950
++ BV=113.60
++ IBV=10
++ TT=4.5000E-9)
+* Extracted without parameter changes from ph_diode.lib; manufacturer collection distributed by ngspice.
+.MODEL BZX384-B5V6 D
++ IS = 1.033E-15
++ N = 1.001
++ BV = 5.6
++ IBV = 0.005
++ RS = 0.387
++ CJO = 1.961E-10
++ VJ = 0.9187
++ M = 0.423
++ FC = 0.5
+
+* Independent nominal redLED electrical junction; no optical model.
+.MODEL SLOPE_RED_LED D(IS=2.31346830417941e-18 N=2 RS=5 CJO=10p BV=5 IBV=10u TNOM=25)
+.SUBCKT OPA2134_PACKAGE 1 2 3 4 5 6 7 8
+XA 3 2 8 4 1 OPA134_BB
+XB 5 6 8 4 7 OPA134_BB
+.ENDS
+.SUBCKT MMBT3904_PACKAGE 1 2 3
+QCORE 3 1 2 MMBT3904
+.ENDS
+.SUBCKT MMBT3906_PACKAGE 1 2 3
+QCORE 3 1 2 MMBT3906
+.ENDS
+.SUBCKT SIGNAL_DIODE A K
+DCORE A K BAS16H
+.ENDS
+.SUBCKT ZENER_DIODE A K
+DCORE A K BZX384-B5V6
+.ENDS
+.SUBCKT LED_DIODE A K
+DCORE A K SLOPE_RED_LED
+.ENDS
+.SUBCKT RV1_POT A W B
+RA A W {100000*POT_RV1+1e-3}
+RB W B {100000*(1-POT_RV1)+1e-3}
+.ENDS
+.SUBCKT RV2_POT A W B
+RA A W {100000*POT_RV2+1e-3}
+RB W B {100000*(1-POT_RV2)+1e-3}
+.ENDS
+.SUBCKT RV3_POT A W B
+RA A W {100000*POT_RV3+1e-3}
+RB W B {100000*(1-POT_RV3)+1e-3}
+.ENDS
+.SUBCKT RV4_POT A W B
+RA A W {100000*POT_RV4+1e-3}
+RB W B {100000*(1-POT_RV4)+1e-3}
+.ENDS
+.SUBCKT SW1_CONTACT A COMMON B
+RA A COMMON {ternary_fcn(SW1_POS<.5,.05,1e12)}
+RB B COMMON {ternary_fcn(SW1_POS>.5,.05,1e12)}
+.ENDS
+.SUBCKT SW2_CONTACT A COMMON B
+RA A COMMON {ternary_fcn(SW2_POS<.5,.05,1e12)}
+RB B COMMON {ternary_fcn(SW2_POS>.5,.05,1e12)}
+.ENDS
+.SUBCKT SW3_CONTACT RISE FALL GND_F GND_R
+RA RISE GND_R {ternary_fcn(SW3_POS<0,.05,1e12)}
+RB FALL GND_F {ternary_fcn(SW3_POS>0,.05,1e12)}
+.ENDS

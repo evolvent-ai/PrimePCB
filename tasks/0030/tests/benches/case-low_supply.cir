@@ -1,0 +1,42 @@
+low_supply complete actual PCB feedback compressor
+{{MODELS}}
+.param POT_RV1=0.5 POT_RV2=0.5 POT_RV3=0.5 POT_RV4=0.5
+.include "{{DUT}}"
+XDUT VP 0 IN OUT DUT
+.temp 25
+.options method=gear numdgt=10
+VPLUS VP 0 PWL(0 8 0.9 8 0.92 8 1 8 1.01 8 1.02 8 1.37 8 1.39 8 1.4 8 1.41 8 1.43 8 1.8 8 1.82 8 2.47 8 2.48 8 2.49 8 2.5 8 2.500002 8)
+VIN IN 0 SIN(0 0.4 1000)
+RL OUT 0 100000
+.tran 2e-06 2.500002 0 2e-06
+.meas tran out_pp PP v(OUT) FROM=2.48 TO=2.5
+.meas tran amp_pp PP v(xdut.pcb_node_2) FROM=2.48 TO=2.5
+.meas tran buffer_pp PP v(xdut.pcb_node_4) FROM=2.48 TO=2.5
+.meas tran compression_gain PARAM='out_pp/0.8'
+.meas tran rect_dc AVG v(xdut.pcb_node_21) FROM=2.48 TO=2.5
+.meas tran output_divider PARAM='out_pp/amp_pp'
+.meas tran buffer_dc AVG v(xdut.pcb_node_4) FROM=2.48 TO=2.5
+.meas tran reference_dc AVG v(xdut.pcb_node_3) FROM=2.48 TO=2.5
+.meas tran level_dc AVG v(xdut.pcb_node_6) FROM=2.48 TO=2.5
+.meas tran amp_dc AVG v(xdut.pcb_node_2) FROM=2.48 TO=2.5
+.meas tran out_dc AVG v(OUT) FROM=2.48 TO=2.5
+.meas tran supply AVG i(VPLUS) FROM=2.48 TO=2.5
+.meas tran finished FIND time AT=2.5
+.meas tran amp_in_lo MIN v(xdut.pcb_node_1) FROM=2.48 TO=2.5
+.meas tran amp_in_hi MAX v(xdut.pcb_node_1) FROM=2.48 TO=2.5
+.meas tran amp_out_lo MIN v(xdut.pcb_node_2) FROM=2.48 TO=2.5
+.meas tran amp_out_hi MAX v(xdut.pcb_node_2) FROM=2.48 TO=2.5
+.meas tran n15_lo MIN v(xdut.pcb_node_12) FROM=2.48 TO=2.5
+.meas tran n15_hi MAX v(xdut.pcb_node_12) FROM=2.48 TO=2.5
+.meas tran n14_lo MIN v(xdut.pcb_node_11) FROM=2.48 TO=2.5
+.meas tran n14_hi MAX v(xdut.pcb_node_11) FROM=2.48 TO=2.5
+.meas tran n16_lo MIN v(xdut.pcb_node_13) FROM=2.48 TO=2.5
+.meas tran n16_hi MAX v(xdut.pcb_node_13) FROM=2.48 TO=2.5
+.meas tran n17_lo MIN v(xdut.pcb_node_14) FROM=2.48 TO=2.5
+.meas tran n17_hi MAX v(xdut.pcb_node_14) FROM=2.48 TO=2.5
+.meas tran n18_lo MIN v(xdut.pcb_node_15) FROM=2.48 TO=2.5
+.meas tran n18_hi MAX v(xdut.pcb_node_15) FROM=2.48 TO=2.5
+.meas tran rect_lo MIN v(xdut.pcb_node_21) FROM=2.48 TO=2.5
+.meas tran rect_hi MAX v(xdut.pcb_node_21) FROM=2.48 TO=2.5
+.options rshunt=1e12
+.end

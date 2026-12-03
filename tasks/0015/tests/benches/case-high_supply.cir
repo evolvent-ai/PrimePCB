@@ -1,0 +1,30 @@
+clock-conditioned-pulse-retimer high_supply
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 VBIAS RFIN PULSE_IN SYNC_OUT DUT
+.options rshunt=1e12 method=gear itl4=500 gmin=1e-10
+VPOWER VCC 0 3.6
+VBIAS VBIAS 0 1.5
+VRF RFGEN 0 SIN(0 0.35 10meg)
+RGEN RFGEN RFIN 50
+VPULSE PULSE_IN 0 PWL(0 0 780n 0 785n 1.8 1300n 1.8 1305n 0)
+RLOAD SYNC_OUT 0 1k
+CLOAD SYNC_OUT 0 10p
+BCLOCK OBS_CLOCK 0 V=v(xdut.pnode_R71_2,xdut.pnode_U15_2)
+BDATA OBS_DATA 0 V=v(xdut.pnode_R79_2,xdut.pnode_U15_2)
+BTH OBS_THRESHOLD 0 V=v(xdut.pnode_C55_1,xdut.pnode_U20_2)
+BRFIN OBS_RFIN 0 V=v(xdut.pnode_C67_2,xdut.pnode_U23_2)
+.tran .2n 2.001u 0 .2n
+.meas tran retimed_high AVG v(SYNC_OUT) FROM=1u TO=1.2u
+.meas tran initialized_low MAX v(SYNC_OUT) FROM=300n TO=650n
+.meas tran retimed_low MAX v(SYNC_OUT) FROM=1.6u TO=2u
+.meas tran data_high MIN v(OBS_DATA) FROM=1u TO=1.2u
+.meas tran pulse_threshold AVG v(OBS_THRESHOLD) FROM=300n TO=2u
+.meas tran clock_period TRIG v(OBS_CLOCK) VAL=1.8 TD=300n RISE=1 TARG v(OBS_CLOCK) VAL=1.8 TD=300n RISE=2
+.meas tran clock_high MAX v(OBS_CLOCK) FROM=300n TO=2u
+.meas tran clock_low MIN v(OBS_CLOCK) FROM=300n TO=2u
+.meas tran clock_input_bias AVG v(OBS_RFIN) FROM=300n TO=2u
+.meas tran retiming_delay TRIG v(OBS_DATA) VAL=1.8 RISE=1 TARG v(SYNC_OUT) VAL=1.8 RISE=1
+.meas tran output_duration TRIG v(SYNC_OUT) VAL=1.8 RISE=1 TARG v(SYNC_OUT) VAL=1.8 FALL=1
+.meas tran finished FIND time AT=2u
+.end

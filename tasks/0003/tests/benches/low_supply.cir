@@ -1,0 +1,20 @@
+sound-envelope-schmitt low_supply
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 MIC AUDIO ENVELOPE GATE DUT
+.options rshunt=1e12 method=gear
+VPOWER VCC 0 4.75
+BMIC MIC 0 I=1m+ternary_fcn(time>.25 && time<.35,8e-06*sin(2*3.14159265359*1000*time),0)
+RAUDIO AUDIO 0 100k
+RENV ENVELOPE 0 100k
+RGATE GATE 0 100k
+.tran 10u .9 0 10u
+.meas tran audio_peak_to_peak PP v(AUDIO) FROM=.29 TO=.34
+.meas tran audio_bias AVG v(AUDIO) FROM=.8 TO=.9
+.meas tran envelope_active AVG v(ENVELOPE) FROM=.30 TO=.34
+.meas tran gate_active MIN v(GATE) FROM=.30 TO=.34
+.meas tran gate_released MAX v(GATE) FROM=.8 TO=.9
+.meas tran envelope_released MAX v(ENVELOPE) FROM=.85 TO=.9
+.meas tran supply_current AVG i(VPOWER) FROM=.30 TO=.34
+.meas tran finished FIND time AT=.9
+.end

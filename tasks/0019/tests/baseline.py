@@ -1,0 +1,61 @@
+"""Run fixed source ERC and ideal SPICE as publication baseline, never layout score."""
+import argparse
+import json
+from pathlib import Path
+import traceback
+from evidence import RunEvidence
+from ideal_circuit import circuit_from_board
+from pcb_sexpr import sexpr
+import pcb_contract
+from spice import evaluate,load_spec,trusted_path
+
+
+def components(path):
+    result={}
+    for fp in sexpr(Path(path).read_text(encoding='utf-8-sig')):
+        if not isinstance(fp,list) or not fp or fp[0]!='footprint': continue
+        properties={x[1]:x[2] for x in fp if isinstance(x,list) and x and x[0]=='property'}
+        for x in fp:
+            if isinstance(x,list) and x and x[0]=='fp_text' and x[1] in ('reference','value'):
+                properties.setdefault(x[1].title(),x[2])
+        pads={}
+        for pad in (x for x in fp if isinstance(x,list) and x and x[0]=='pad'):
+            net=next((x[-1] for x in pad if isinstance(x,list) and x and x[0]=='net'),'')
+            pads.setdefault(pad[1],[]).append(net)
+        ref=properties['Reference']
+        if ref in result: raise ValueError('Duplicate template reference')
+        result[ref]=dict(value=properties.get('Value',''),footprint=fp[1],pads=pads)
+    return result
+
+
+def run(spec_path,logs):
+    spec_path=Path(spec_path).resolve(); spec=load_spec(spec_path); root=spec_path.parent
+    template=trusted_path(root,spec['pcb']['template'])
+    evidence=RunEvidence(logs,spec_path,template,run_kind='source-baseline')
+    report=dict(status='EVALUATOR_ERROR',score=None)
+    try:
+        trusted={spec_path.name,spec['pcb']['template'],*pcb_contract.private_resources(spec['pcb']),
+                 *(m['file'] for m in spec.get('models',{}).values()),*(c['deck'] for c in spec['cases'])}
+        evidence.bind_trusted_inputs(root,trusted,Path(__file__).parent)
+        inventory=components(template)
+        with evidence.stage('source-circuit') as work:
+            erc,parity=pcb_contract.check_schematic(spec['pcb'],root,work,inventory,run_erc=True)
+            evidence.write('source-circuit/parity.json',parity)
+        with evidence.stage('ideal-spice') as work:
+            source=circuit_from_board(inventory,spec)
+            checks,measurements,failures=evaluate(source,spec,root,work)
+            evidence.write('ideal-spice/results.json',dict(checks=checks,measurements=measurements,failures=failures))
+        passed=erc['status']=='PASS' and parity['status']=='PASS' and all(checks.values())
+        report=dict(status='PASS' if passed else 'FAIL',score=None,source_erc=erc,schematic_parity=parity,
+                    ideal_checks=checks,failures=failures,scope='Source baseline only; no candidate layout acceptance')
+    except Exception as exc:
+        evidence.write('error.json',dict(error=str(exc),traceback=traceback.format_exc()))
+        report.update(error=str(exc))
+    evidence.finish(report)
+    return 0 if report['status']=='PASS' else 2
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--spec',required=True,type=Path); parser.add_argument('--logs',required=True,type=Path)
+    args=parser.parse_args(); raise SystemExit(run(args.spec,args.logs))

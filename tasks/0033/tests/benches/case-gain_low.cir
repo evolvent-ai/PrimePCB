@@ -1,0 +1,78 @@
+gain_low completeactualPCBpreamp
+{{MODELS}}
+.param POT_RV1=0.9669736295260155 POT_RV3=0.9669736294895734 POT_RV4=0.938957781814399 POT_RV5=0.964973629395583 POT_RV2=0.1 POT_RV6=0.5 POT_RV7=0.5 POT_RV8=0.5 POT_RV9=0.5 POT_RV10=0.5
+.include "{{DUT}}"
+XDUT VP 0 IN OUT DUT
+.temp 25
+.options method=gear numdgt=10
+VP VP 0 9
+VIN IN 0 DC 0 AC 1 SIN(0 0.0002 1000)
+RL OUT 0 100000
+Bh1c MONh1c 0 V=v(OUT)*cos(6283.185307179586*time)
+Bh1s MONh1s 0 V=v(OUT)*sin(6283.185307179586*time)
+Bh2c MONh2c 0 V=v(OUT)*cos(12566.370614359172*time)
+Bh2s MONh2s 0 V=v(OUT)*sin(12566.370614359172*time)
+Bh3c MONh3c 0 V=v(OUT)*cos(18849.55592153876*time)
+Bh3s MONh3s 0 V=v(OUT)*sin(18849.55592153876*time)
+Bh5c MONh5c 0 V=v(OUT)*cos(31415.926535897932*time)
+Bh5s MONh5s 0 V=v(OUT)*sin(31415.926535897932*time)
+.tran 1e-6 0.120001 0 1e-6
+.meas tran finished FIND time AT=0.12
+.meas tran va_dc AVG v(xdut.pcb_node_30) FROM=0.11 TO=0.12
+.meas tran va_min MIN v(xdut.pcb_node_30) FROM=0.11 TO=0.12
+.meas tran va_max MAX v(xdut.pcb_node_30) FROM=0.11 TO=0.12
+.meas tran vb_dc AVG v(xdut.pcb_node_31) FROM=0.11 TO=0.12
+.meas tran vb_min MIN v(xdut.pcb_node_31) FROM=0.11 TO=0.12
+.meas tran vb_max MAX v(xdut.pcb_node_31) FROM=0.11 TO=0.12
+.meas tran q1d_dc AVG v(xdut.pcb_node_17) FROM=0.11 TO=0.12
+.meas tran q1d_min MIN v(xdut.pcb_node_17) FROM=0.11 TO=0.12
+.meas tran q1d_max MAX v(xdut.pcb_node_17) FROM=0.11 TO=0.12
+.meas tran q1d_pp PP v(xdut.pcb_node_17) FROM=0.11 TO=0.12
+.meas tran q1s_dc AVG v(xdut.pcb_node_19) FROM=0.11 TO=0.12
+.meas tran q1s_min MIN v(xdut.pcb_node_19) FROM=0.11 TO=0.12
+.meas tran q1s_max MAX v(xdut.pcb_node_19) FROM=0.11 TO=0.12
+.meas tran q1s_pp PP v(xdut.pcb_node_19) FROM=0.11 TO=0.12
+.meas tran q2d_dc AVG v(xdut.pcb_node_20) FROM=0.11 TO=0.12
+.meas tran q2d_min MIN v(xdut.pcb_node_20) FROM=0.11 TO=0.12
+.meas tran q2d_max MAX v(xdut.pcb_node_20) FROM=0.11 TO=0.12
+.meas tran q2d_pp PP v(xdut.pcb_node_20) FROM=0.11 TO=0.12
+.meas tran q2s_dc AVG v(xdut.pcb_node_22) FROM=0.11 TO=0.12
+.meas tran q2s_min MIN v(xdut.pcb_node_22) FROM=0.11 TO=0.12
+.meas tran q2s_max MAX v(xdut.pcb_node_22) FROM=0.11 TO=0.12
+.meas tran q2s_pp PP v(xdut.pcb_node_22) FROM=0.11 TO=0.12
+.meas tran q3d_dc AVG v(xdut.pcb_node_23) FROM=0.11 TO=0.12
+.meas tran q3d_min MIN v(xdut.pcb_node_23) FROM=0.11 TO=0.12
+.meas tran q3d_max MAX v(xdut.pcb_node_23) FROM=0.11 TO=0.12
+.meas tran q3d_pp PP v(xdut.pcb_node_23) FROM=0.11 TO=0.12
+.meas tran q3s_dc AVG v(xdut.pcb_node_25) FROM=0.11 TO=0.12
+.meas tran q3s_min MIN v(xdut.pcb_node_25) FROM=0.11 TO=0.12
+.meas tran q3s_max MAX v(xdut.pcb_node_25) FROM=0.11 TO=0.12
+.meas tran q3s_pp PP v(xdut.pcb_node_25) FROM=0.11 TO=0.12
+.meas tran q4d_dc AVG v(xdut.pcb_node_26) FROM=0.11 TO=0.12
+.meas tran q4d_min MIN v(xdut.pcb_node_26) FROM=0.11 TO=0.12
+.meas tran q4d_max MAX v(xdut.pcb_node_26) FROM=0.11 TO=0.12
+.meas tran q4d_pp PP v(xdut.pcb_node_26) FROM=0.11 TO=0.12
+.meas tran q4s_dc AVG v(xdut.pcb_node_28) FROM=0.11 TO=0.12
+.meas tran q4s_min MIN v(xdut.pcb_node_28) FROM=0.11 TO=0.12
+.meas tran q4s_max MAX v(xdut.pcb_node_28) FROM=0.11 TO=0.12
+.meas tran q4s_pp PP v(xdut.pcb_node_28) FROM=0.11 TO=0.12
+.meas tran q5s_dc AVG v(xdut.pcb_node_29) FROM=0.11 TO=0.12
+.meas tran q5s_min MIN v(xdut.pcb_node_29) FROM=0.11 TO=0.12
+.meas tran q5s_max MAX v(xdut.pcb_node_29) FROM=0.11 TO=0.12
+.meas tran q5s_pp PP v(xdut.pcb_node_29) FROM=0.11 TO=0.12
+.meas tran out_dc AVG v(OUT) FROM=0.11 TO=0.12
+.meas tran out_pp PP v(OUT) FROM=0.11 TO=0.12
+.meas tran physical_supply_current PARAM='-supply'
+.meas tran supply AVG i(VP) FROM=0.11 TO=0.12
+.meas tran h1c AVG v(MONh1c) FROM=0.11 TO=0.12
+.meas tran h1s AVG v(MONh1s) FROM=0.11 TO=0.12
+.meas tran h2c AVG v(MONh2c) FROM=0.11 TO=0.12
+.meas tran h2s AVG v(MONh2s) FROM=0.11 TO=0.12
+.meas tran h3c AVG v(MONh3c) FROM=0.11 TO=0.12
+.meas tran h3s AVG v(MONh3s) FROM=0.11 TO=0.12
+.meas tran h5c AVG v(MONh5c) FROM=0.11 TO=0.12
+.meas tran h5s AVG v(MONh5s) FROM=0.11 TO=0.12
+.meas tran fundamental_gain PARAM='2*sqrt(h1c*h1c+h1s*h1s)/0.0002'
+.meas tran harmonic_distortion PARAM='sqrt(h2c*h2c+h2s*h2s+h3c*h3c+h3s*h3s+h5c*h5c+h5s*h5s)/sqrt(h1c*h1c+h1s*h1s)'
+.options rshunt=1e12
+.end

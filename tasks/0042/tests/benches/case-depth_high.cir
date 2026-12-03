@@ -1,0 +1,234 @@
+depth_high complete actual PCB shaped-control fourcell VCA
+{{MODELS}}
+.include "{{DUT}}"
+XDUT IN1 OUT1 CV1A CV1B 0 IN2 OUT2 CV2A CV2B VN VP DUT
+.param POT_TIME_MOTION=1 POT_RV1=0.5 POT_RV2=0.8 POT_RV3=0.5 POT_RV4=0.8 POT_RV5=0.8 POT_RV6=0.8
+.temp 25
+.options method=gear numdgt=12
+VP VP 0 12
+VN VN 0 -12
+VI1 IN1 0 SIN(0 1 1000)
+VI2 IN2 0 SIN(0 1 1000)
+VA CV1A 0 PWL(0 0 1m 0 2m 1 0.0200005 1)
+VB CV1B 0 PWL(0 0 1m 0 2m 0 0.0200005 0)
+VC CV2A 0 PWL(0 0 1m 0 2m 1 0.0200005 1)
+VD CV2B 0 PWL(0 0 1m 0 2m 0 0.0200005 0)
+RL1 OUT1 0 100000
+RL2 OUT2 0 100000
+B_sum1 S_sum1 0 V=abs(v(xdut.pcb_node_39))
+B_buf1_peak S_buf1_peak 0 V=abs(v(xdut.pcb_node_5))
+B_out1_peak S_out1_peak 0 V=abs(v(OUT1))
+B_level1 S_level1 0 V=abs(v(OUT1)-0.7797270955165692*v(xdut.pcb_node_5))
+B_AUDIO_IN1_current S_AUDIO_IN1_current 0 V=abs(v(xdut.pcb_node_1))/10
+B_LIN_IN1_current S_LIN_IN1_current 0 V=abs(v(xdut.pcb_node_17))/10
+B_comp12 S_comp12 0 V=abs(v(xdut.pcb_node_3))
+B_comp13 S_comp13 0 V=abs(v(xdut.pcb_node_39))
+B_sum2 S_sum2 0 V=abs(v(xdut.pcb_node_40))
+B_buf2_peak S_buf2_peak 0 V=abs(v(xdut.pcb_node_6))
+B_out2_peak S_out2_peak 0 V=abs(v(OUT2))
+B_level2 S_level2 0 V=abs(v(OUT2)-0.7797270955165692*v(xdut.pcb_node_6))
+B_AUDIO_IN2_current S_AUDIO_IN2_current 0 V=abs(v(xdut.pcb_node_2))/10
+B_LIN_IN2_current S_LIN_IN2_current 0 V=abs(v(xdut.pcb_node_18))/10
+B_comp5 S_comp5 0 V=abs(v(xdut.pcb_node_4))
+B_comp4 S_comp4 0 V=abs(v(xdut.pcb_node_40))
+B_U51 S_U51 0 V=abs(v(xdut.pcb_node_37))
+B_U57 S_U57 0 V=abs(v(xdut.pcb_node_34))
+B_U41 S_U41 0 V=abs(v(xdut.pcb_node_6))
+B_U47 S_U47 0 V=abs(v(xdut.pcb_node_5))
+B_U31 S_U31 0 V=abs(v(xdut.pcb_node_24))
+B_U37 S_U37 0 V=abs(v(xdut.pcb_node_28))
+B_U21 S_U21 0 V=abs(v(xdut.pcb_node_20))
+B_U27 S_U27 0 V=abs(v(xdut.pcb_node_19))
+B_C25_rating S_C25_rating 0 V=abs(0-v(VN))
+B_C24_rating S_C24_rating 0 V=abs(v(VP)-0)
+B_C21_rating S_C21_rating 0 V=abs(0-v(VN))
+B_C20_rating S_C20_rating 0 V=abs(v(VP)-0)
+B_C19_rating S_C19_rating 0 V=abs(0-v(VN))
+B_C18_rating S_C18_rating 0 V=abs(v(VP)-0)
+B_C17_rating S_C17_rating 0 V=abs(0-v(VN))
+B_C16_rating S_C16_rating 0 V=abs(v(VP)-0)
+B_C14_rating S_C14_rating 0 V=abs(0-v(VN))
+B_C13_rating S_C13_rating 0 V=abs(v(VP)-0)
+B_R29_power S_R29_power 0 V=(v(xdut.pcb_node_40)-v(xdut.pcb_node_12))*(v(xdut.pcb_node_40)-v(xdut.pcb_node_12))/100000.0
+B_R28_power S_R28_power 0 V=(v(xdut.pcb_node_39)-v(xdut.pcb_node_11))*(v(xdut.pcb_node_39)-v(xdut.pcb_node_11))/100000.0
+B_R27_power S_R27_power 0 V=(v(xdut.pcb_node_33)-v(xdut.pcb_node_20))*(v(xdut.pcb_node_33)-v(xdut.pcb_node_20))/4700.0
+B_R26_power S_R26_power 0 V=(v(xdut.pcb_node_40)-v(xdut.pcb_node_37))*(v(xdut.pcb_node_40)-v(xdut.pcb_node_37))/10000000.0
+B_R25_power S_R25_power 0 V=(v(xdut.pcb_node_32)-v(xdut.pcb_node_19))*(v(xdut.pcb_node_32)-v(xdut.pcb_node_19))/4700.0
+B_R24_power S_R24_power 0 V=(v(xdut.pcb_node_39)-v(xdut.pcb_node_37))*(v(xdut.pcb_node_39)-v(xdut.pcb_node_37))/10000000.0
+B_R22_power S_R22_power 0 V=(v(xdut.pcb_node_37)-v(xdut.pcb_node_23))*(v(xdut.pcb_node_37)-v(xdut.pcb_node_23))/10000.0
+B_R21_power S_R21_power 0 V=(v(xdut.pcb_node_23)-v(xdut.pcb_node_38))*(v(xdut.pcb_node_23)-v(xdut.pcb_node_38))/10000.0
+B_R20_power S_R20_power 0 V=(v(xdut.pcb_node_5)-v(xdut.pcb_node_3))*(v(xdut.pcb_node_5)-v(xdut.pcb_node_3))/30000.0
+B_R19_power S_R19_power 0 V=(v(xdut.pcb_node_1)-v(xdut.pcb_node_31))*(v(xdut.pcb_node_1)-v(xdut.pcb_node_31))/510.0
+B_R18_power S_R18_power 0 V=(v(xdut.pcb_node_17)-v(xdut.pcb_node_37))*(v(xdut.pcb_node_17)-v(xdut.pcb_node_37))/100000.0
+B_R17_power S_R17_power 0 V=(v(xdut.pcb_node_1)-v(xdut.pcb_node_28))*(v(xdut.pcb_node_1)-v(xdut.pcb_node_28))/30000.0
+B_R16_power S_R16_power 0 V=(v(xdut.pcb_node_17)-v(xdut.pcb_node_30))*(v(xdut.pcb_node_17)-v(xdut.pcb_node_30))/510.0
+B_R15_power S_R15_power 0 V=(v(xdut.pcb_node_28)-v(xdut.pcb_node_29))*(v(xdut.pcb_node_28)-v(xdut.pcb_node_29))/100000.0
+B_R14_power S_R14_power 0 V=(v(xdut.pcb_node_29)-v(IN1))*(v(xdut.pcb_node_29)-v(IN1))/100000.0
+B_R13_power S_R13_power 0 V=(v(xdut.pcb_node_6)-v(xdut.pcb_node_4))*(v(xdut.pcb_node_6)-v(xdut.pcb_node_4))/30000.0
+B_R12_power S_R12_power 0 V=(v(xdut.pcb_node_2)-v(xdut.pcb_node_27))*(v(xdut.pcb_node_2)-v(xdut.pcb_node_27))/510.0
+B_R11_power S_R11_power 0 V=(v(xdut.pcb_node_18)-v(xdut.pcb_node_37))*(v(xdut.pcb_node_18)-v(xdut.pcb_node_37))/100000.0
+B_R10_power S_R10_power 0 V=(v(xdut.pcb_node_2)-v(xdut.pcb_node_24))*(v(xdut.pcb_node_2)-v(xdut.pcb_node_24))/30000.0
+B_R9_power S_R9_power 0 V=(v(xdut.pcb_node_18)-v(xdut.pcb_node_26))*(v(xdut.pcb_node_18)-v(xdut.pcb_node_26))/510.0
+B_R8_power S_R8_power 0 V=(v(xdut.pcb_node_24)-v(xdut.pcb_node_25))*(v(xdut.pcb_node_24)-v(xdut.pcb_node_25))/100000.0
+B_R7_power S_R7_power 0 V=(v(xdut.pcb_node_25)-v(IN2))*(v(xdut.pcb_node_25)-v(IN2))/100000.0
+B_R6_power S_R6_power 0 V=(v(OUT1)-v(xdut.pcb_node_15))*(v(OUT1)-v(xdut.pcb_node_15))/1000.0
+B_R5_power S_R5_power 0 V=(v(OUT2)-v(xdut.pcb_node_16))*(v(OUT2)-v(xdut.pcb_node_16))/1000.0
+B_R4_power S_R4_power 0 V=(v(xdut.pcb_node_39)-v(CV1B))*(v(xdut.pcb_node_39)-v(CV1B))/100000.0
+B_R3_power S_R3_power 0 V=(v(xdut.pcb_node_39)-v(xdut.pcb_node_21))*(v(xdut.pcb_node_39)-v(xdut.pcb_node_21))/100000.0
+B_R2_power S_R2_power 0 V=(v(xdut.pcb_node_40)-v(CV2B))*(v(xdut.pcb_node_40)-v(CV2B))/100000.0
+B_R1_power S_R1_power 0 V=(v(xdut.pcb_node_40)-v(xdut.pcb_node_22))*(v(xdut.pcb_node_40)-v(xdut.pcb_node_22))/100000.0
+B_C23_rating S_C23_rating 0 V=(0-v(VN))
+B_C22_rating S_C22_rating 0 V=(v(VP)-0)
+B_C15_rating S_C15_rating 0 V=abs(v(xdut.pcb_node_37)-v(xdut.pcb_node_23))
+B_C12_rating S_C12_rating 0 V=abs(v(xdut.pcb_node_38)-0)
+B_C11_rating S_C11_rating 0 V=abs(v(VP)-0)
+B_C10_rating S_C10_rating 0 V=abs(v(xdut.pcb_node_5)-v(xdut.pcb_node_3))
+B_C9_rating S_C9_rating 0 V=abs(v(xdut.pcb_node_31)-0)
+B_C8_rating S_C8_rating 0 V=abs(v(xdut.pcb_node_30)-0)
+B_C7_rating S_C7_rating 0 V=abs(v(xdut.pcb_node_28)-v(xdut.pcb_node_29))
+B_C6_rating S_C6_rating 0 V=abs(v(xdut.pcb_node_19)-v(xdut.pcb_node_39))
+B_C5_rating S_C5_rating 0 V=abs(v(xdut.pcb_node_6)-v(xdut.pcb_node_4))
+B_C4_rating S_C4_rating 0 V=abs(v(xdut.pcb_node_27)-0)
+B_C3_rating S_C3_rating 0 V=abs(v(xdut.pcb_node_26)-0)
+B_C2_rating S_C2_rating 0 V=abs(v(xdut.pcb_node_24)-v(xdut.pcb_node_25))
+B_C1_rating S_C1_rating 0 V=abs(v(xdut.pcb_node_20)-v(xdut.pcb_node_40))
+B_rv1_power S_rv1_power 0 V=(0-v(xdut.pcb_node_21))^2/50000.000001+(v(xdut.pcb_node_21)-v(xdut.pcb_node_38))^2/50000.000001
+B_rv2_power S_rv2_power 0 V=(0-v(xdut.pcb_node_11))^2/80000.000001+(v(xdut.pcb_node_11)-v(CV1A))^2/20000.000000999997
+B_rv3_power S_rv3_power 0 V=(0-v(xdut.pcb_node_22))^2/50000.000001+(v(xdut.pcb_node_22)-v(xdut.pcb_node_38))^2/50000.000001
+B_rv4_power S_rv4_power 0 V=(0-v(xdut.pcb_node_12))^2/80000.000001+(v(xdut.pcb_node_12)-v(CV2A))^2/20000.000000999997
+B_rv5_power S_rv5_power 0 V=(0-v(xdut.pcb_node_15))^2/8000.000001+(v(xdut.pcb_node_15)-v(xdut.pcb_node_5))^2/2000.0000009999997
+B_rv6_power S_rv6_power 0 V=(0-v(xdut.pcb_node_16))^2/8000.000001+(v(xdut.pcb_node_16)-v(xdut.pcb_node_6))^2/2000.0000009999997
+.tran 5e-07 0.0200005 0 5e-07
+.meas tran finished FIND time AT=0.02
+.meas tran refp AVG v(xdut.pcb_node_38) FROM=0.016 TO=0.02
+.meas tran refn AVG v(xdut.pcb_node_37) FROM=0.016 TO=0.02
+.meas tran manw1 AVG v(xdut.pcb_node_21) FROM=0.016 TO=0.02
+.meas tran depthw1 AVG v(xdut.pcb_node_11) FROM=0.016 TO=0.02
+.meas tran log1 AVG v(xdut.pcb_node_19) FROM=0.016 TO=0.02
+.meas tran sum1 MAX v(S_sum1) FROM=3m TO=0.02
+.meas tran buf1_rms RMS v(xdut.pcb_node_5) FROM=0.016 TO=0.02
+.meas tran out1_rms RMS v(OUT1) FROM=0.016 TO=0.02
+.meas tran out1_gain PARAM='out1_rms*1.4142135623730951'
+.meas tran buf1_dc AVG v(xdut.pcb_node_5) FROM=0.016 TO=0.02
+.meas tran buf1_headroom MAX v(S_buf1_peak) FROM=3m TO=0.02
+.meas tran out1_dc AVG v(OUT1) FROM=0.016 TO=0.02
+.meas tran out1_headroom MAX v(S_out1_peak) FROM=3m TO=0.02
+.meas tran level1_error MAX v(S_level1) FROM=3m TO=0.02
+.meas tran audio_in1_current MAX v(S_AUDIO_IN1_current) FROM=3m TO=0.02
+.meas tran lin_in1_current MAX v(S_LIN_IN1_current) FROM=3m TO=0.02
+.meas tran u1_12_compliance MAX v(S_comp12) FROM=3m TO=0.02
+.meas tran u1_13_compliance MAX v(S_comp13) FROM=3m TO=0.02
+.meas tran u1_11_cv_min MIN v(xdut.pcb_node_32) FROM=3m TO=0.02
+.meas tran u1_11_cv_max MAX v(xdut.pcb_node_32) FROM=3m TO=0.02
+.meas tran u1_14_cv_min MIN v(xdut.pcb_node_19) FROM=3m TO=0.02
+.meas tran u1_14_cv_max MAX v(xdut.pcb_node_19) FROM=3m TO=0.02
+.meas tran manw2 AVG v(xdut.pcb_node_22) FROM=0.016 TO=0.02
+.meas tran depthw2 AVG v(xdut.pcb_node_12) FROM=0.016 TO=0.02
+.meas tran log2 AVG v(xdut.pcb_node_20) FROM=0.016 TO=0.02
+.meas tran sum2 MAX v(S_sum2) FROM=3m TO=0.02
+.meas tran buf2_rms RMS v(xdut.pcb_node_6) FROM=0.016 TO=0.02
+.meas tran out2_rms RMS v(OUT2) FROM=0.016 TO=0.02
+.meas tran out2_gain PARAM='out2_rms*1.4142135623730951'
+.meas tran buf2_dc AVG v(xdut.pcb_node_6) FROM=0.016 TO=0.02
+.meas tran buf2_headroom MAX v(S_buf2_peak) FROM=3m TO=0.02
+.meas tran out2_dc AVG v(OUT2) FROM=0.016 TO=0.02
+.meas tran out2_headroom MAX v(S_out2_peak) FROM=3m TO=0.02
+.meas tran level2_error MAX v(S_level2) FROM=3m TO=0.02
+.meas tran audio_in2_current MAX v(S_AUDIO_IN2_current) FROM=3m TO=0.02
+.meas tran lin_in2_current MAX v(S_LIN_IN2_current) FROM=3m TO=0.02
+.meas tran u1_5_compliance MAX v(S_comp5) FROM=3m TO=0.02
+.meas tran u1_4_compliance MAX v(S_comp4) FROM=3m TO=0.02
+.meas tran u1_6_cv_min MIN v(xdut.pcb_node_33) FROM=3m TO=0.02
+.meas tran u1_6_cv_max MAX v(xdut.pcb_node_33) FROM=3m TO=0.02
+.meas tran u1_3_cv_min MIN v(xdut.pcb_node_20) FROM=3m TO=0.02
+.meas tran u1_3_cv_max MAX v(xdut.pcb_node_20) FROM=3m TO=0.02
+.meas tran u5_2_common_min MIN v(xdut.pcb_node_23) FROM=3m TO=0.02
+.meas tran u5_2_common_max MAX v(xdut.pcb_node_23) FROM=3m TO=0.02
+.meas tran u5_6_common_min MIN v(xdut.pcb_node_34) FROM=3m TO=0.02
+.meas tran u5_6_common_max MAX v(xdut.pcb_node_34) FROM=3m TO=0.02
+.meas tran u5_1_out_peak MAX v(S_U51) FROM=3m TO=0.02
+.meas tran u5_7_out_peak MAX v(S_U57) FROM=3m TO=0.02
+.meas tran u4_2_common_min MIN v(xdut.pcb_node_4) FROM=3m TO=0.02
+.meas tran u4_2_common_max MAX v(xdut.pcb_node_4) FROM=3m TO=0.02
+.meas tran u4_6_common_min MIN v(xdut.pcb_node_3) FROM=3m TO=0.02
+.meas tran u4_6_common_max MAX v(xdut.pcb_node_3) FROM=3m TO=0.02
+.meas tran u4_1_out_peak MAX v(S_U41) FROM=3m TO=0.02
+.meas tran u4_7_out_peak MAX v(S_U47) FROM=3m TO=0.02
+.meas tran u3_2_common_min MIN v(xdut.pcb_node_25) FROM=3m TO=0.02
+.meas tran u3_2_common_max MAX v(xdut.pcb_node_25) FROM=3m TO=0.02
+.meas tran u3_6_common_min MIN v(xdut.pcb_node_29) FROM=3m TO=0.02
+.meas tran u3_6_common_max MAX v(xdut.pcb_node_29) FROM=3m TO=0.02
+.meas tran u3_1_out_peak MAX v(S_U31) FROM=3m TO=0.02
+.meas tran u3_7_out_peak MAX v(S_U37) FROM=3m TO=0.02
+.meas tran u2_2_common_min MIN v(xdut.pcb_node_40) FROM=3m TO=0.02
+.meas tran u2_2_common_max MAX v(xdut.pcb_node_40) FROM=3m TO=0.02
+.meas tran u2_6_common_min MIN v(xdut.pcb_node_39) FROM=3m TO=0.02
+.meas tran u2_6_common_max MAX v(xdut.pcb_node_39) FROM=3m TO=0.02
+.meas tran u2_1_out_peak MAX v(S_U21) FROM=3m TO=0.02
+.meas tran u2_7_out_peak MAX v(S_U27) FROM=3m TO=0.02
+.meas tran macro_supply_p AVG i(VP) FROM=0.016 TO=0.02
+.meas tran macro_supply_n AVG i(VN) FROM=0.016 TO=0.02
+.meas tran physical_budget_p PARAM='macro_supply_p+0.08959402706486234-.020'
+.meas tran physical_budget_n PARAM='macro_supply_n-0.08959402706486234+.020'
+.meas tran c25_voltage MAX v(S_C25_rating) FROM=3m TO=0.02
+.meas tran c24_voltage MAX v(S_C24_rating) FROM=3m TO=0.02
+.meas tran c21_voltage MAX v(S_C21_rating) FROM=3m TO=0.02
+.meas tran c20_voltage MAX v(S_C20_rating) FROM=3m TO=0.02
+.meas tran c19_voltage MAX v(S_C19_rating) FROM=3m TO=0.02
+.meas tran c18_voltage MAX v(S_C18_rating) FROM=3m TO=0.02
+.meas tran c17_voltage MAX v(S_C17_rating) FROM=3m TO=0.02
+.meas tran c16_voltage MAX v(S_C16_rating) FROM=3m TO=0.02
+.meas tran c14_voltage MAX v(S_C14_rating) FROM=3m TO=0.02
+.meas tran c13_voltage MAX v(S_C13_rating) FROM=3m TO=0.02
+.meas tran r29_power MAX v(S_R29_power) FROM=3m TO=0.02
+.meas tran r28_power MAX v(S_R28_power) FROM=3m TO=0.02
+.meas tran r27_power MAX v(S_R27_power) FROM=3m TO=0.02
+.meas tran r26_power MAX v(S_R26_power) FROM=3m TO=0.02
+.meas tran r25_power MAX v(S_R25_power) FROM=3m TO=0.02
+.meas tran r24_power MAX v(S_R24_power) FROM=3m TO=0.02
+.meas tran r22_power MAX v(S_R22_power) FROM=3m TO=0.02
+.meas tran r21_power MAX v(S_R21_power) FROM=3m TO=0.02
+.meas tran r20_power MAX v(S_R20_power) FROM=3m TO=0.02
+.meas tran r19_power MAX v(S_R19_power) FROM=3m TO=0.02
+.meas tran r18_power MAX v(S_R18_power) FROM=3m TO=0.02
+.meas tran r17_power MAX v(S_R17_power) FROM=3m TO=0.02
+.meas tran r16_power MAX v(S_R16_power) FROM=3m TO=0.02
+.meas tran r15_power MAX v(S_R15_power) FROM=3m TO=0.02
+.meas tran r14_power MAX v(S_R14_power) FROM=3m TO=0.02
+.meas tran r13_power MAX v(S_R13_power) FROM=3m TO=0.02
+.meas tran r12_power MAX v(S_R12_power) FROM=3m TO=0.02
+.meas tran r11_power MAX v(S_R11_power) FROM=3m TO=0.02
+.meas tran r10_power MAX v(S_R10_power) FROM=3m TO=0.02
+.meas tran r9_power MAX v(S_R9_power) FROM=3m TO=0.02
+.meas tran r8_power MAX v(S_R8_power) FROM=3m TO=0.02
+.meas tran r7_power MAX v(S_R7_power) FROM=3m TO=0.02
+.meas tran r6_power MAX v(S_R6_power) FROM=3m TO=0.02
+.meas tran r5_power MAX v(S_R5_power) FROM=3m TO=0.02
+.meas tran r4_power MAX v(S_R4_power) FROM=3m TO=0.02
+.meas tran r3_power MAX v(S_R3_power) FROM=3m TO=0.02
+.meas tran r2_power MAX v(S_R2_power) FROM=3m TO=0.02
+.meas tran r1_power MAX v(S_R1_power) FROM=3m TO=0.02
+.meas tran c23_voltage MAX v(S_C23_rating) FROM=3m TO=0.02
+.meas tran c23_polarity MIN v(S_C23_rating) FROM=3m TO=0.02
+.meas tran c22_voltage MAX v(S_C22_rating) FROM=3m TO=0.02
+.meas tran c22_polarity MIN v(S_C22_rating) FROM=3m TO=0.02
+.meas tran c15_voltage MAX v(S_C15_rating) FROM=3m TO=0.02
+.meas tran c12_voltage MAX v(S_C12_rating) FROM=3m TO=0.02
+.meas tran c11_voltage MAX v(S_C11_rating) FROM=3m TO=0.02
+.meas tran c10_voltage MAX v(S_C10_rating) FROM=3m TO=0.02
+.meas tran c9_voltage MAX v(S_C9_rating) FROM=3m TO=0.02
+.meas tran c8_voltage MAX v(S_C8_rating) FROM=3m TO=0.02
+.meas tran c7_voltage MAX v(S_C7_rating) FROM=3m TO=0.02
+.meas tran c6_voltage MAX v(S_C6_rating) FROM=3m TO=0.02
+.meas tran c5_voltage MAX v(S_C5_rating) FROM=3m TO=0.02
+.meas tran c4_voltage MAX v(S_C4_rating) FROM=3m TO=0.02
+.meas tran c3_voltage MAX v(S_C3_rating) FROM=3m TO=0.02
+.meas tran c2_voltage MAX v(S_C2_rating) FROM=3m TO=0.02
+.meas tran c1_voltage MAX v(S_C1_rating) FROM=3m TO=0.02
+.meas tran rv1_track_power MAX v(S_rv1_power) FROM=3m TO=0.02
+.meas tran rv2_track_power MAX v(S_rv2_power) FROM=3m TO=0.02
+.meas tran rv3_track_power MAX v(S_rv3_power) FROM=3m TO=0.02
+.meas tran rv4_track_power MAX v(S_rv4_power) FROM=3m TO=0.02
+.meas tran rv5_track_power MAX v(S_rv5_power) FROM=3m TO=0.02
+.meas tran rv6_track_power MAX v(S_rv6_power) FROM=3m TO=0.02
+.end

@@ -1,0 +1,27 @@
+{
+  "schema": "pcb-device-model-parameters-v1",
+  "model": "TLC555_FUNCTIONAL",
+  "parameters": {
+    "latch": "Regenerative SR state with SET priority and reset enable",
+    "state_time_constant_ns": 15,
+    "discharge_on_resistance_ohm": 15,
+    "discharge_off_resistance_ohm": 500000000000,
+    "output_driver_time_constant_ns": 8.2,
+    "nominal_drive_transition_ns": 18
+  },
+  "measurements": {
+    "hold_level": "AVG V(C1.1,C1.2), 18-20 ms",
+    "hold_ripple": "PP V(C1.1,C1.2), 18-20 ms, <=12 mV; local stored capacitor voltage",
+    "output_ripple": "PP V(OUT,external COM), 18-20 ms, <=180 mV; includes PCB return bounce"
+  },
+  "timing_source": {
+    "url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+    "document": "SLFS043K, revised January 2026",
+    "section": "5.8 Timing Characteristics",
+    "pdf_page": 10,
+    "typical_rise_ns": 20,
+    "typical_fall_ns": 15,
+    "conditions": "VDD=5 V, TA=25 C, RL=10 Mohm, CL=10 pF",
+    "limit": "The benchmark 3.0-3.6 V use is a nominal extrapolation, not characterized timing"
+  }
+}

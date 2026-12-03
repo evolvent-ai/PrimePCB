@@ -1,0 +1,144 @@
+* Full-pin device models and package wrappers. Manufacturer versus independently authored functional-model provenance and scope are stated in each model and profile.
+* Independent bounded functional model, Allegro A3967 datasheet Rev9.
+* Not manufacturer SPICE. No torque,mechanical motion,thermal/EMC,PVT guarantee.
+.SUBCKT A3967_NOMINAL REF RC2 SLEEP O2B VB2 G1 G2 S2 O2A STEP DIR MS1 MS2 VCC EN O1A S1 G3 G4 VB1 O1B RESET RC1 PFD
+.model AI adc_bridge(in_low=.49 in_high=.51)
+.model AO dac_bridge(out_low=0 out_high=1 out_undef=0 t_rise=20n t_fall=20n)
+.model FF d_dff(clk_delay=5n rise_delay=2n fall_delay=2n set_delay=5n reset_delay=5n ic=0)
+.model FFONE d_dff(clk_delay=5n rise_delay=2n fall_delay=2n set_delay=5n reset_delay=5n ic=1)
+RG2 G2 G1 1m
+RG3 G3 G1 1m
+RG4 G4 G1 1m
+RREF REF G1 160k
+RPFD PFD G1 1g
+BLOSS LOSS 0 V=1-(.5+.5*tanh((v(VCC,G1)-2.7)/.05))*(.5+.5*tanh((v(SLEEP,G1)-.3*v(VCC,G1))/.05))*(.5+.5*tanh((v(RESET,G1)-.3*v(VCC,G1))/.05))
+ALOSS [LOSS] [DLOSS] AI
+BEN ACTIVE_RAW 0 V=(1-v(LOSS))*(.5+.5*tanh((.3*v(VCC,G1)-v(EN,G1))/.05))
+* Nominal 20 ns enable propagation; functional-model assumption.
+RACTIVE ACTIVE_RAW ACTIVE 1k
+CACTIVE ACTIVE 0 20p
+BIQ VCC G1 I=20u+(.5+.5*tanh((v(SLEEP,G1)-.3*v(VCC,G1))/.05))*(.00898+.041*v(ACTIVE))
+
+RSTEP STEP G1 1g
+CSTEP STEP G1 3p
+BSTEP ASTEP 0 V=v(STEP,G1)/max(.1,v(VCC,G1))
+ASTEP [ASTEP] [DSTEP] AI
+RDIR DIR G1 1g
+CDIR DIR G1 3p
+BDIR ADIR 0 V=v(DIR,G1)/max(.1,v(VCC,G1))
+ADIR [ADIR] [DDIR] AI
+RMS1 MS1 G1 1g
+CMS1 MS1 G1 3p
+BMS1 AMS1 0 V=v(MS1,G1)/max(.1,v(VCC,G1))
+AMS1 [AMS1] [DMS1] AI
+RMS2 MS2 G1 1g
+CMS2 MS2 G1 3p
+BMS2 AMS2 0 V=v(MS2,G1)/max(.1,v(VCC,G1))
+AMS2 [AMS2] [DMS2] AI
+RRESET RESET G1 1g
+RSLEEP SLEEP G1 1g
+REN EN G1 1g
+BINC INC 0 V=ternary_fcn(v(AMS2)>.7,ternary_fcn(v(AMS1)>.7,1,2),ternary_fcn(v(AMS1)>.7,4,8))
+BINDEX INDEX 0 V=4+1*v(Q0)+2*v(Q1)+4*v(Q2)+8*v(Q3)+16*v(Q4)
+BNEXT NEXT 0 V=v(INDEX)-4+ternary_fcn(v(ADIR)>.7,v(INC),-v(INC))+32
+BN0 N0 0 V=floor((v(NEXT)+.01)/1)-2*floor((v(NEXT)+.01)/2)
+AN0 [N0] [DN0] AI
+AQ0 DN0 DSTEP NULL DLOSS DQ0 NULL FF
+AQA0 [DQ0] [Q0] AO
+BN1 N1 0 V=floor((v(NEXT)+.01)/2)-2*floor((v(NEXT)+.01)/4)
+AN1 [N1] [DN1] AI
+AQ1 DN1 DSTEP NULL DLOSS DQ1 NULL FF
+AQA1 [DQ1] [Q1] AO
+BN2 N2 0 V=floor((v(NEXT)+.01)/4)-2*floor((v(NEXT)+.01)/8)
+AN2 [N2] [DN2] AI
+AQ2 DN2 DSTEP NULL DLOSS DQ2 NULL FF
+AQA2 [DQ2] [Q2] AO
+BN3 N3 0 V=floor((v(NEXT)+.01)/8)-2*floor((v(NEXT)+.01)/16)
+AN3 [N3] [DN3] AI
+AQ3 DN3 DSTEP NULL DLOSS DQ3 NULL FF
+AQA3 [DQ3] [Q3] AO
+BN4 N4 0 V=floor((v(NEXT)+.01)/16)-2*floor((v(NEXT)+.01)/32)
+AN4 [N4] [DN4] AI
+AQ4 DN4 DSTEP NULL DLOSS DQ4 NULL FF
+AQA4 [DQ4] [Q4] AO
+BT1 T1 0 V=cos(v(INDEX)*.19634954084936207)
+BTNEXT1 TNEXT1 0 V=cos((v(NEXT)+4)*.19634954084936207)
+BDEC1 DEC1 0 V=ternary_fcn(abs(v(TNEXT1))<abs(v(T1))-.0001,1,0)
+ADEC1 [DEC1] [DDEC1] AI
+ADOWN1 DDEC1 DSTEP DLOSS NULL DDOWN1 NULL FFONE
+ADOWNA1 [DDOWN1] [DOWN1] AO
+XBR1 O1A O1B VB1 S1 RC1 VCC G1 REF PFD T1 DOWN1 ACTIVE A3967_BRIDGE
+BT2 T2 0 V=sin(v(INDEX)*.19634954084936207)
+BTNEXT2 TNEXT2 0 V=sin((v(NEXT)+4)*.19634954084936207)
+BDEC2 DEC2 0 V=ternary_fcn(abs(v(TNEXT2))<abs(v(T2))-.0001,1,0)
+ADEC2 [DEC2] [DDEC2] AI
+ADOWN2 DDEC2 DSTEP DLOSS NULL DDOWN2 NULL FFONE
+ADOWNA2 [DDOWN2] [DOWN2] AO
+XBR2 O2A O2B VB2 S2 RC2 VCC G1 REF PFD T2 DOWN2 ACTIVE A3967_BRIDGE
+.ENDS
+
+.SUBCKT A3967_BRIDGE OA OB VB SNS RC VCC RET REF PFD TARGET DOWN ACTIVE
+.model AI adc_bridge(in_low=.49 in_high=.51)
+.model AO dac_bridge(out_low=0 out_high=1 out_undef=0 t_rise=20n t_fall=20n)
+.model FF d_dff(clk_delay=5n rise_delay=2n fall_delay=2n reset_delay=5n ic=0)
+.model DELAY d_buffer(rise_delay=100n fall_delay=100n)
+.model RECIRC D(IS=1p N=1.6 RS=.2)
+* Current comparator is fed only by the real physical SENSE pin.
+BTRIP TRIP 0 V=v(ACTIVE)*max(0,min(1,1000*(.05*v(VCC,RET)-v(RC,RET))))*max(0,min(1,.5+200*(v(SNS,RET)-max(.00005,abs(v(TARGET))*v(REF,RET)/8))))
+ATRIP [TRIP] [DTRIP] AI
+BONE ONE 0 V=1
+AONE [ONE] [DONE] AI
+AREG DONE DTRIP NULL DRST DOFF NULL FF
+AOFF [DOFF] [OFF] AO
+ADEL DOFF DDEL DELAY
+ADELA [DDEL] [DELAYED] AO
+BRST RST 0 V=max(1-v(ACTIVE),v(DELAYED)*max(0,min(1,.5+1000*(.6/exp(1)*v(VCC,RET)-v(RC,RET)))))
+ARST [RST] [DRST] AI
+* Charge real CT briefly; external RT then discharges it through one e-fold.
+* 100ns charge interval is numerical, not a datasheet propagation guarantee.
+BCHARGE VCC RC I=max(0,v(OFF)-v(DELAYED))*max(0,(.6*v(VCC,RET)-v(RC,RET))/5)
+* During ON, CT discharge blanks the comparator for approximately1400*CT.
+* RT in parallel slightly shortens this nominal approximation.
+BDIS RC RET I=(1-v(OFF))*v(RC,RET)/943
+BFAST FRAW 0 V=v(OFF)*v(DOWN)*ternary_fcn(v(PFD,RET)>.6*v(VCC,RET),0,ternary_fcn(v(PFD,RET)<.21*v(VCC,RET),1,max(0,min(1,.5+1000*v(RC,PFD)))))
+RFILTER FRAW FAST 1k
+CFILTER FAST 0 20p
+* Bipolar bridge: slow decay retains the current-polarity sink; fast decay
+* turns every transistor off and energy flows through the four clamp diodes.
+BAH AH_RAW 0 V=max(0,min(1,v(ACTIVE)*(1-v(OFF))))*ternary_fcn(v(TARGET)>.0001,1,0)
+BBH BH_RAW 0 V=max(0,min(1,v(ACTIVE)*(1-v(OFF))))*ternary_fcn(v(TARGET)<-.0001,1,0)
+BAL AL_RAW 0 V=max(0,min(1,v(ACTIVE)*(1-v(FAST))))*ternary_fcn(v(TARGET)<-.0001,1,0)
+BBL BL_RAW 0 V=max(0,min(1,v(ACTIVE)*(1-v(FAST))))*ternary_fcn(v(TARGET)>.0001,1,0)
+* Nominal 20 ns bridge gate transition; functional-model assumption.
+RAH AH_RAW AH 1k
+CAH AH 0 20p
+RBH BH_RAW BH 1k
+CBH BH 0 20p
+RAL AL_RAW AL 1k
+CAL AL 0 20p
+RBL BL_RAW BL 1k
+CBL BL 0 20p
+BAHI VB OA I=v(AH)*max(0,(v(VB,OA)-1.47)/.575)
+BBHI VB OB I=v(BH)*max(0,(v(VB,OB)-1.47)/.575)
+BALO OA SNS I=v(AL)*max(0,v(OA,SNS)/.53)
+BBLO OB SNS I=v(BL)*max(0,v(OB,SNS)/.53)
+DAH OA VB RECIRC
+DBH OB VB RECIRC
+DAL SNS OA RECIRC
+DBL SNS OB RECIRC
+RA OA RET 100meg
+RB OB RET 100meg
+CA OA RET 30p
+CB OB RET 30p
+.ENDS
+
+
+.SUBCKT CURRENT_ADJUST H W L
+RH H W R={max(1,10000*CURRENT_SETTING)}
+RL W L R={max(1,10000*(1-CURRENT_SETTING))}
+.ENDS
+.SUBCKT EEEFK1E470P_NOMINAL P N
+RESR P MID .36
+CSTORE MID N 47u
+RLEAK P N 1meg
+.ENDS

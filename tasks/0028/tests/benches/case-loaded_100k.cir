@@ -1,0 +1,48 @@
+loaded_100k programmable-opamp-capacitorless-filter
+{{MODELS}}
+.param POT_R1=.5 POT_R2=.5
+.include "{{DUT}}"
+XDUT 0 VN VP N35 N38 N42 N21 N2 SW2 SW0 N47 BP LP DUT
+.temp 25
+.options method=gear itl1=500 itl4=500
+VPLUS VP 0 5
+VMINUS VN 0 -5
+VIN N35 0 SIN(0 0.05 1000)
+VAUX N38 0 0
+VCUTOFF N42 0 2
+VGAIN N21 0 3
+VRESO N2 0 0
+VMODE SW2 0 5
+VFM SW0 0 5
+RLOAD N47 0 100000
+BISET1 MONI1 0 V=(v(xdut.pcb_node_20)-v(xdut.pcb_node_5))/100000
+BISET2 MONI2 0 V=(v(xdut.pcb_node_21)-v(xdut.pcb_node_5))/100000
+.tran 1e-06 0.050001000000000004 0 1e-06
+.meas tran finished FIND time AT=0.05
+.meas tran mixer_amplitude PP v(xdut.pcb_node_9) FROM=0.04000000000000001 TO=0.05
+.meas tran bp_amplitude PP v(BP) FROM=0.04000000000000001 TO=0.05
+.meas tran lp_amplitude PP v(LP) FROM=0.04000000000000001 TO=0.05
+.meas tran output_amplitude PP v(N47) FROM=0.04000000000000001 TO=0.05
+.meas tran output_dc AVG v(N47) FROM=0.04000000000000001 TO=0.05
+.meas tran cutoff_voltage_scaling AVG v(xdut.pcb_node_3) FROM=0.04000000000000001 TO=0.05
+.meas tran gain_voltage_scaling AVG v(xdut.pcb_node_10) FROM=0.04000000000000001 TO=0.05
+.meas tran resonance_voltage_scaling AVG v(xdut.pcb_node_24) FROM=0.04000000000000001 TO=0.05
+.meas tran fixed_overdrive_select_low AVG v(xdut.pcb_node_40) FROM=0.04000000000000001 TO=0.05
+.meas tran frequency_summing_ground AVG v(xdut.pcb_node_29) FROM=0.04000000000000001 TO=0.05
+.meas tran gain_summing_ground AVG v(xdut.pcb_node_35) FROM=0.04000000000000001 TO=0.05
+.meas tran resonance_summing_ground AVG v(xdut.pcb_node_38) FROM=0.04000000000000001 TO=0.05
+.meas tran positive_supply_draw AVG i(VPLUS) FROM=0.04000000000000001 TO=0.05
+.meas tran negative_supply_draw AVG i(VMINUS) FROM=0.04000000000000001 TO=0.05
+.meas tran bp_min_safe MIN v(BP) FROM=0.04000000000000001 TO=0.05
+.meas tran bp_max_safe MAX v(BP) FROM=0.04000000000000001 TO=0.05
+.meas tran lp_min_safe MIN v(LP) FROM=0.04000000000000001 TO=0.05
+.meas tran lp_max_safe MAX v(LP) FROM=0.04000000000000001 TO=0.05
+.meas tran n63_min_safe MIN v(xdut.pcb_node_33) FROM=0.04000000000000001 TO=0.05
+.meas tran n63_max_safe MAX v(xdut.pcb_node_33) FROM=0.04000000000000001 TO=0.05
+.meas tran vca_in_min_safe MIN v(xdut.pcb_node_42) FROM=0.04000000000000001 TO=0.05
+.meas tran vca_in_max_safe MAX v(xdut.pcb_node_42) FROM=0.04000000000000001 TO=0.05
+.meas tran fm_current_path PP v(xdut.pcb_node_3) FROM=0.04000000000000001 TO=0.05
+.meas tran iset1 AVG v(MONI1) FROM=0.04000000000000001 TO=0.05
+.meas tran iset2 AVG v(MONI2) FROM=0.04000000000000001 TO=0.05
+.options rshunt=1e12
+.end

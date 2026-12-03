@@ -1,0 +1,60 @@
+ac_volume_high actual complete PCB four-BJT limiter
+{{MODELS}}
+.param POT_RV1=0.5 POT_RV2=0.5 POT_RV3=0.9
+.include "{{DUT}}"
+XDUT VP 0 IN OUT DUT
+.temp 25
+.options method=gear numdgt=12
+VP VP 0 9
+VIN IN 0 DC 0 AC 1 SIN(0 1e-05 1000)
+RL OUT 0 100000
+.ac dec 120 20 20100
+.control
+run
+let mag_out=mag(v(OUT))
+let mag_q1c=mag(v(xdut.pcb_node_12))
+let mag_q2c=mag(v(xdut.pcb_node_15))
+let mag_q3c=mag(v(xdut.pcb_node_18))
+let mag_tone_hp=mag(v(xdut.pcb_node_23))
+let mag_tone_lp=mag(v(xdut.pcb_node_24))
+meas ac finished FIND frequency AT=20000
+meas ac out_gain_50 FIND mag_out AT=50
+meas ac q1c_gain_50 FIND mag_q1c AT=50
+meas ac q2c_gain_50 FIND mag_q2c AT=50
+meas ac q3c_gain_50 FIND mag_q3c AT=50
+meas ac tone_hp_gain_50 FIND mag_tone_hp AT=50
+meas ac tone_lp_gain_50 FIND mag_tone_lp AT=50
+meas ac out_gain_100 FIND mag_out AT=100
+meas ac q1c_gain_100 FIND mag_q1c AT=100
+meas ac q2c_gain_100 FIND mag_q2c AT=100
+meas ac q3c_gain_100 FIND mag_q3c AT=100
+meas ac tone_hp_gain_100 FIND mag_tone_hp AT=100
+meas ac tone_lp_gain_100 FIND mag_tone_lp AT=100
+meas ac out_gain_400 FIND mag_out AT=400
+meas ac q1c_gain_400 FIND mag_q1c AT=400
+meas ac q2c_gain_400 FIND mag_q2c AT=400
+meas ac q3c_gain_400 FIND mag_q3c AT=400
+meas ac tone_hp_gain_400 FIND mag_tone_hp AT=400
+meas ac tone_lp_gain_400 FIND mag_tone_lp AT=400
+meas ac out_gain_1000 FIND mag_out AT=1000
+meas ac q1c_gain_1000 FIND mag_q1c AT=1000
+meas ac q2c_gain_1000 FIND mag_q2c AT=1000
+meas ac q3c_gain_1000 FIND mag_q3c AT=1000
+meas ac tone_hp_gain_1000 FIND mag_tone_hp AT=1000
+meas ac tone_lp_gain_1000 FIND mag_tone_lp AT=1000
+meas ac out_gain_4000 FIND mag_out AT=4000
+meas ac q1c_gain_4000 FIND mag_q1c AT=4000
+meas ac q2c_gain_4000 FIND mag_q2c AT=4000
+meas ac q3c_gain_4000 FIND mag_q3c AT=4000
+meas ac tone_hp_gain_4000 FIND mag_tone_hp AT=4000
+meas ac tone_lp_gain_4000 FIND mag_tone_lp AT=4000
+meas ac out_gain_10000 FIND mag_out AT=10000
+meas ac q1c_gain_10000 FIND mag_q1c AT=10000
+meas ac q2c_gain_10000 FIND mag_q2c AT=10000
+meas ac q3c_gain_10000 FIND mag_q3c AT=10000
+meas ac tone_hp_gain_10000 FIND mag_tone_hp AT=10000
+meas ac tone_lp_gain_10000 FIND mag_tone_lp AT=10000
+quit
+.endc
+.options rshunt=1e12
+.end

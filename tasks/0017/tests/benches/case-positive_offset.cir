@@ -1,0 +1,33 @@
+servo-instrumentation-bessel-chain positive_offset
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 INP INM SHIELD OUT REF3 CAL_IN CAL_P CAL_M DUT
+.options rshunt=1e12 method=gear
+VPOWER VCC 0 5
+.param TRIM=0.025
+RLOAD OUT 0 100k
+RREFLOAD REF3 0 1meg
+RSHIELD SHIELD 0 100meg
+.options reltol=1e-4 gmin=100p
+BMID OBS_MID 0 V=v(xdut.pnode_C10_2)
+BIA OBS_IA 0 V=v(xdut.pnode_C7_1)
+BSERVO OBS_SERVO 0 V=v(xdut.pnode_C6_2)
+BGAIN OBS_GAIN 0 V=v(xdut.pnode_C8_2)
+BFILTER OBS_FILTER 0 V=v(xdut.pnode_C13_2)
+BVA OBS_VA 0 V=v(xdut.pnode_C10_1)
+VP INP 0 PWL(0 1.5 100m 1.5 100.01m 1.52)
+VN INM 0 1.5
+VCAL CAL_IN 0 0
+RCAL CAL_P CAL_M 100meg
+.meas tran servo_correction AVG v(OBS_SERVO) FROM=11 TO=12
+.meas tran ia_dc_restored AVG v(OBS_IA) FROM=11 TO=12
+.meas tran output_dc_restored AVG v(OUT) FROM=11 TO=12
+.tran 100u 12.0001 0 100u
+.meas tran midpoint_reference AVG v(OBS_MID) FROM=2.8 TO=3
+.meas tran adc_reference AVG v(REF3) FROM=2.8 TO=3
+.meas tran analog_supply AVG v(OBS_VA) FROM=2.8 TO=3
+.meas tran output_low MIN v(OUT) FROM=2 TO=3
+.meas tran output_high MAX v(OUT) FROM=2 TO=3
+.meas tran finished FIND time AT=12
+.options abstol=1e-10 itl4=500
+.end

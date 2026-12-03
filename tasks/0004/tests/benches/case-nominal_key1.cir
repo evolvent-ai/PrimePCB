@@ -1,0 +1,20 @@
+constant-current-keypad nominal_key1
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 VOUT DUT
+.options rshunt=1e12 method=gear
+VPOWER VCC 0 5
+.param KEY=1
+RLOAD VOUT 0 10000
+.tran 10u 2m 0 10u
+.meas tran code_voltage AVG v(VOUT) FROM=1m TO=2m
+.meas tran code_ripple PP v(VOUT) FROM=1m TO=2m
+BCURRENT DROP 0 V=v(VCC)-v(xdut.pnode_Q1_2)
+BFEEDBACK FBERROR 0 V=v(xdut.pnode_D1_1)-v(xdut.pnode_Q1_2)
+.meas tran current_drop AVG v(DROP) FROM=1m TO=2m
+.meas tran reference AVG v(xdut.pnode_D1_1) FROM=1m TO=2m
+.meas tran feedback_error AVG v(FBERROR) FROM=1m TO=2m
+BOBS RATIO 0 V=v(VOUT)/((v(VCC)-v(xdut.pnode_D1_1))*3.96)
+.meas tran encoding_ratio AVG v(RATIO) FROM=1m TO=2m
+.meas tran finished FIND time AT=2m
+.end

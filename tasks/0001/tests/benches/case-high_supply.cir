@@ -1,0 +1,38 @@
+Circuit simulation: high_supply
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 DRIVE DIGITAL COIL1 COIL2 DUT
+.options rshunt=1e12 cshunt=1e-15 method=gear
+VPOWER VCC 0 5.25
+VDRIVE DRIVE 0 PULSE(0 5.25 100u 50n 50n 3.95u 8u)
+LANT COIL1 ANT 0.00052
+RWIND ANT COIL2 10
+RBASE COIL2 0 100k
+RTAG COIL2 TAG 1k
+STAG TAG 0 CTRL 0 TAGSW
+VMOD CTRL 0 PULSE(0 1 4m 1u 1u 250u 500u)
+.model TAGSW SW(Ron=1 Roff=1e12 Vt=.5 Vh=.1)
+.ic V(xdut.pnode_C6_2)=3.885 V(xdut.pnode_C7_2)=0 V(xdut.pnode_C9_2)=2.625 V(xdut.pnode_C12_1)=2.625 V(xdut.pnode_C12_2)=2.625 V(xdut.pnode_C15_1)=2.625
+.tran 200n 12m 0 200n uic
+.meas tran logic_low_8 FIND v(DIGITAL) AT=8.2m
+.meas tran logic_high_8 FIND v(DIGITAL) AT=8.45m
+.meas tran logic_low_9 FIND v(DIGITAL) AT=9.2m
+.meas tran logic_high_9 FIND v(DIGITAL) AT=9.45m
+.meas tran logic_low_10 FIND v(DIGITAL) AT=10.2m
+.meas tran logic_high_10 FIND v(DIGITAL) AT=10.45m
+.meas tran logic_low_11 FIND v(DIGITAL) AT=11.2m
+.meas tran logic_high_11 FIND v(DIGITAL) AT=11.45m
+.meas tran amp_min MIN v(xdut.pnode_C12_1) FROM=7m TO=12m
+.meas tran amp_max MAX v(xdut.pnode_C12_1) FROM=7m TO=12m
+.meas tran clamp_min MIN v(xdut.pnode_C7_2) FROM=7m TO=12m
+.meas tran clamp_max MAX v(xdut.pnode_C7_2) FROM=7m TO=12m
+.meas tran reference AVG v(xdut.pnode_C15_1) FROM=7m TO=12m
+.meas tran n7_min MIN v(xdut.pnode_C9_2) FROM=7m TO=12m
+.meas tran n7_max MAX v(xdut.pnode_C9_2) FROM=7m TO=12m
+.meas tran n14_min MIN v(xdut.pnode_R14_2) FROM=7m TO=12m
+.meas tran n14_max MAX v(xdut.pnode_R14_2) FROM=7m TO=12m
+.meas tran env_on AVG v(xdut.pnode_C6_2) FROM=11.12m TO=11.23m
+.meas tran env_off AVG v(xdut.pnode_C6_2) FROM=11.37m TO=11.48m
+.meas tran modulation PARAM='env_off-env_on'
+.meas tran finished FIND time AT=12m
+.end

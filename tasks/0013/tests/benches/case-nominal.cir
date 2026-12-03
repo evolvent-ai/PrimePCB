@@ -1,0 +1,22 @@
+external-transistor-current-limited-boost nominal
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 OUT DUT
+.options rshunt=1e12 method=gear
+VPOWER VCC 0 PWL(0 0 10u 5)
+RLOAD OUT 0 120
+BSTEP OUT 0 I=.0125*(1+tanh((time-8m)/1u))*(1-tanh((time-14m)/1u))
+BMON IMON 0 V=(v(VCC)-v(xdut.pnode_L1_1))/.33
+.tran 1u 20.001m 0 1u
+.meas tran regulated_output AVG v(OUT) FROM=6m TO=7m
+.meas tran loaded_output AVG v(OUT) FROM=12m TO=13m
+.meas tran restored_output AVG v(OUT) FROM=18m TO=19m
+.meas tran ripple PP v(OUT) FROM=6m TO=7m
+.meas tran loaded_ripple PP v(OUT) FROM=12m TO=13m
+.meas tran peak_current MAX v(IMON) FROM=1m TO=20m
+.meas tran rms_current RMS v(IMON) FROM=12m TO=13m
+.meas tran feedback_bias AVG v(xdut.pnode_R2_2) FROM=18m TO=19m
+.meas tran timer_period TRIG v(xdut.pnode_C2_2) VAL=1 TD=6m RISE=1 TARG v(xdut.pnode_C2_2) VAL=1 TD=6m RISE=2
+.meas tran startup_peak MAX v(OUT) FROM=0 TO=8m
+.meas tran finished FIND time AT=20m
+.end

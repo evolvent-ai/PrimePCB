@@ -1,0 +1,63 @@
+* independent-device-models.lib
+* Independently authored behavioural models for the ultrasonic receiver task.
+* License: CC0-1.0 / public domain
+* dedication by the author.  NO text, topology or parameter set was copied from any vendor
+* SPICE model file.  Parameters are engineering estimates chosen from the public datasheet
+* specification tables only (numbers are facts, not copyrightable expression):
+*   OPA4344 (TI SBOS107A, OPA344 column): GBW 1 MHz, SR 0.8 V/us, AOL 120 dB typ,
+*     output swing to rail ~mV at light load, Iq 150 uA/amp, Isc 15 mA, rail-to-rail input,
+*     Cin diff 3 pF / CM 6 pF.  Offset, noise and bias current are intentionally NOT modelled.
+*   MMBT2222A (Diodes DS30041): hFE 100-300 @10 mA, Cobo <= 8 pF, Cibo <= 25 pF,
+*     fT >= 300 MHz, VCE(sat) <= 0.3 V @150 mA/15 mA.
+* Scope: nominal 27 C, no noise, tolerance, PVT or EMC.
+*
+* Pin-compatible wrappers keep the names used by the task benches:
+*   RECEIVER_PACKAGE 1..14 = SOIC-14 quad op-amp pinout (A: 1 out, 2 -in, 3 +in; 4 V+;
+*   B: 5 +in, 6 -in, 7 out; C: 8 out, 9 -in, 10 +in; 11 V-; D: 12 +in, 13 -in, 14 out)
+*   OUTPUT_NPN C B E
+
+.SUBCKT IND_RRIO_OPAMP inp inn vp vn out
+* input capacitances
+CDIFF inp inn 3p
+CCMP inp vn 6p
+CCMN inn vn 6p
+* quiescent supply current
+IQ vp vn 150u
+* mid-supply reference for the integrator leak
+BMID mid 0 V=0.5*(v(vp)+v(vn))
+* transconductance stage with slew limit: Imax = SR*C1 = 0.8e6*159.2p = 127 uA
+BGM mid n1 I=127u*tanh(1e-3*(v(inp)-v(inn))/127u)
+* dominant pole: AOL = gm*R1 = 1e-3*1e9 = 1e6 (120 dB), fp = 1/(2*pi*R1*C1) = 1 Hz -> GBW 1 MHz
+R1 n1 mid 1e9
+C1 n1 mid 159.2p
+* keep the integrator inside the rails (fast overload recovery, no wind-up)
+BHI hi 0 V=v(vp)-0.02
+BLO lo 0 V=v(vn)+0.02
+DHI n1 hi DCLMP
+DLO lo n1 DCLMP
+* second (non-dominant) pole near 8 MHz
+ESEC n2 0 n1 0 1
+RSEC n2 n3 1k
+CSEC n3 0 19.9p
+* rail-limited output with ~40 ohm output resistance and 15 mA current limit
+BOUT o1 0 V=min(max(v(n3), v(vn)+0.001), v(vp)-0.001)
+BRO o1 out I=15m*tanh((v(o1)-v(out))/40/15m)
+.MODEL DCLMP D(IS=1e-15 N=0.05)
+.ENDS IND_RRIO_OPAMP
+
+.SUBCKT RECEIVER_PACKAGE 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+XA 3 2 4 11 1 IND_RRIO_OPAMP
+XB 5 6 4 11 7 IND_RRIO_OPAMP
+XC 10 9 4 11 8 IND_RRIO_OPAMP
+XD 12 13 4 11 14 IND_RRIO_OPAMP
+.ENDS RECEIVER_PACKAGE
+
+* Generic small-signal NPN, Gummel-Poon parameters estimated from the MMBT2222A datasheet:
+* BF 200 (inside hFE 100-300), VAF 100 V, CJE 25 pF, CJC 8 pF, TF 0.5 ns (fT ~300 MHz),
+* TR 50 ns, small terminal resistances.
+.SUBCKT OUTPUT_NPN C B E
+QCORE C B E IND_NPN_SMALLSIG
+.MODEL IND_NPN_SMALLSIG NPN(IS=1e-14 BF=200 NF=1 VAF=100 IKF=0.4 ISE=1e-14 NE=1.5
++ BR=5 NR=1 VAR=50 IKR=0.2 RB=10 RE=0.2 RC=0.3 CJE=25p VJE=0.7 MJE=0.35
++ CJC=8p VJC=0.65 MJC=0.4 TF=0.5n TR=50n XTB=1.5 EG=1.11 XTI=3)
+.ENDS OUTPUT_NPN

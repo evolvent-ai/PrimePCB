@@ -1,0 +1,39 @@
+dual-bridge-inductive-motor-control low_input
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 VLOGIC DIRA PWMA DIRB PWMB OUT1 OUT2 OUT3 OUT4 DUT
+.options rshunt=1e12 method=gear
+VPOWER VRAW 0 9
+RCABLE VRAW VCC .1
+VLOGIC VLOGIC 0 4.75
+VDIRA DIRA 0 PWL(0 4.75 4.2m 4.75 4.201m 0 9.2m 0 9.201m 4.75)
+VDIRB DIRB 0 PWL(0 0 15.2m 0 15.201m 4.75)
+VPWMB PWMB 0 PWL(0 4.75 15m 4.75 15.001m 0 16m 0 16.001m 4.75)
+VPWMA PWMA 0 PWL(0 4.75 0.004 4.75 0.004001 0 0.005 0 0.005001 4.75 0.009 4.75 0.009001 0 0.01 0 0.010001 4.75 0.011 4.75 0.011001 0 0.012 0 0.012001 4.75 0.013 4.75 0.013001 0 0.014 0 0.014001 4.75 0.015 4.75 0.015001 0 0.016 0 0.016001 4.75 0.017 4.75 0.017001 0 0.018 0 0.018001 4.75 0.019 4.75 0.019001 0)
+VMA OUT1 ACOIL 0
+RMA ACOIL AL 18
+LMA AL OUT2 10m
+VMB OUT3 BCOIL 0
+RMB BCOIL BL 18
+LMB BL OUT4 10m
+RALEAK OUT1 0 100meg
+RBLEAK OUT3 0 100meg
+BCLAMP CLAMP 0 V=v(OUT2)-v(VCC)
+BSA SENSEA 0 V=v(xdut.pnode_R90_1,xdut.pnode_R90_2)
+BSB SENSEB 0 V=v(xdut.pnode_R91_1,xdut.pnode_R91_2)
+.tran 1u 20.001m 0 1u
+.meas tran forward_current_a AVG i(VMA) FROM=3m TO=3.9m
+.meas tran reverse_current_b AVG i(VMB) FROM=3m TO=3.9m
+.meas tran reverse_current_a AVG i(VMA) FROM=8m TO=8.9m
+.meas tran coast_current_a FIND i(VMA) AT=4.9m
+.meas tran recirculation_high_clamp MAX v(CLAMP) FROM=4m TO=4.1m
+.meas tran recirculation_low_clamp MIN v(OUT1) FROM=4m TO=4.1m
+.meas tran sense_return_a AVG v(SENSEA) FROM=3m TO=3.9m
+.meas tran sense_return_b AVG v(SENSEB) FROM=3m TO=3.9m
+.meas tran pwm_average_current_a AVG i(VMA) FROM=10m TO=14m
+.meas tran pwm_peak_current_a MAX i(VMA) FROM=10m TO=14m
+.meas tran channel_b_undisturbed AVG i(VMB) FROM=10m TO=14m
+.meas tran channel_b_reversed AVG i(VMB) FROM=19m TO=20m
+.meas tran coast_current_b FIND i(VMB) AT=15.9m
+.meas tran finished FIND time AT=20m
+.end

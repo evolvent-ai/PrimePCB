@@ -1,0 +1,26 @@
+ultrasonic-bandpass-threshold-receiver sensitivity_reduced
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 RX CONTROL DETECT DUT
+.options rshunt=1e12 method=gear
+VPOWER VCC 0 3.3
+.options reltol=1e-4
+VCONTROL CONTROL 0 0.0
+RLOAD DETECT 0 100000
+CLOAD DETECT 0 2e-11
+RSRC STIM RX 1k
+BPOST_OUT OBS_POST_OUT 0 V=v(xdut.pnode_R2_2)
+BPRE_OUT OBS_PRE_OUT 0 V=v(xdut.pnode_R15_1)
+BFILTER_OUT OBS_FILTER_OUT 0 V=v(xdut.pnode_C11_2)
+BTHRESHOLD OBS_THRESHOLD 0 V=v(xdut.pnode_C3_1)
+BVMID OBS_VMID 0 V=v(xdut.pnode_C15_2)
+BSIGNAL STIM 0 V=0.02*sin(2*pi*40000*time)*(time>500u)*(time<1m)
+.tran .1u 2.0001m 0 .1u
+.meas tran midpoint_bias AVG v(OBS_VMID) FROM=300u TO=400u
+.meas tran threshold_bias AVG v(OBS_THRESHOLD) FROM=300u TO=400u
+.meas tran idle_output AVG v(DETECT) FROM=300u TO=400u
+.meas tran recovered_output MAX v(DETECT) FROM=1.8m TO=2m
+.meas tran bias_stability PP v(OBS_VMID) FROM=300u TO=2m
+.meas tran no_false_trigger MAX v(DETECT) FROM=500u TO=1.5m
+.meas tran finished FIND time AT=2m
+.end

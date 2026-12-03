@@ -1,0 +1,75 @@
+overdrive actual complete PCB four-BJT limiter
+{{MODELS}}
+.param POT_RV1=0.5 POT_RV2=0.5 POT_RV3=0.5
+.include "{{DUT}}"
+XDUT VP 0 IN OUT DUT
+.temp 25
+.options method=gear numdgt=12
+VP VP 0 9
+VIN IN 0 DC 0 AC 1 SIN(0 0.01 1000)
+RL OUT 0 100000
+Bh1c MONh1c 0 V=v(OUT)*cos(6283.185307179586*time)
+Bh1s MONh1s 0 V=v(OUT)*sin(6283.185307179586*time)
+Bh2c MONh2c 0 V=v(OUT)*cos(12566.370614359172*time)
+Bh2s MONh2s 0 V=v(OUT)*sin(12566.370614359172*time)
+Bh3c MONh3c 0 V=v(OUT)*cos(18849.55592153876*time)
+Bh3s MONh3s 0 V=v(OUT)*sin(18849.55592153876*time)
+Bh5c MONh5c 0 V=v(OUT)*cos(31415.926535897932*time)
+Bh5s MONh5s 0 V=v(OUT)*sin(31415.926535897932*time)
+.tran 1e-06 0.060001 0 1e-06
+.meas tran finished FIND time AT=0.06
+.meas tran q1b_dc AVG v(xdut.pcb_node_11) FROM=0.049999999999999996 TO=0.06
+.meas tran q1b_min MIN v(xdut.pcb_node_11) FROM=0.049999999999999996 TO=0.06
+.meas tran q1b_max MAX v(xdut.pcb_node_11) FROM=0.049999999999999996 TO=0.06
+.meas tran q1c_dc AVG v(xdut.pcb_node_12) FROM=0.049999999999999996 TO=0.06
+.meas tran q1c_min MIN v(xdut.pcb_node_12) FROM=0.049999999999999996 TO=0.06
+.meas tran q1c_max MAX v(xdut.pcb_node_12) FROM=0.049999999999999996 TO=0.06
+.meas tran q1e_dc AVG v(xdut.pcb_node_13) FROM=0.049999999999999996 TO=0.06
+.meas tran q1e_min MIN v(xdut.pcb_node_13) FROM=0.049999999999999996 TO=0.06
+.meas tran q1e_max MAX v(xdut.pcb_node_13) FROM=0.049999999999999996 TO=0.06
+.meas tran q2b_dc AVG v(xdut.pcb_node_14) FROM=0.049999999999999996 TO=0.06
+.meas tran q2b_min MIN v(xdut.pcb_node_14) FROM=0.049999999999999996 TO=0.06
+.meas tran q2b_max MAX v(xdut.pcb_node_14) FROM=0.049999999999999996 TO=0.06
+.meas tran q2c_dc AVG v(xdut.pcb_node_15) FROM=0.049999999999999996 TO=0.06
+.meas tran q2c_min MIN v(xdut.pcb_node_15) FROM=0.049999999999999996 TO=0.06
+.meas tran q2c_max MAX v(xdut.pcb_node_15) FROM=0.049999999999999996 TO=0.06
+.meas tran q2c_pp PP v(xdut.pcb_node_15) FROM=0.049999999999999996 TO=0.06
+.meas tran q2e_dc AVG v(xdut.pcb_node_16) FROM=0.049999999999999996 TO=0.06
+.meas tran q2e_min MIN v(xdut.pcb_node_16) FROM=0.049999999999999996 TO=0.06
+.meas tran q2e_max MAX v(xdut.pcb_node_16) FROM=0.049999999999999996 TO=0.06
+.meas tran q3b_dc AVG v(xdut.pcb_node_17) FROM=0.049999999999999996 TO=0.06
+.meas tran q3b_min MIN v(xdut.pcb_node_17) FROM=0.049999999999999996 TO=0.06
+.meas tran q3b_max MAX v(xdut.pcb_node_17) FROM=0.049999999999999996 TO=0.06
+.meas tran q3c_dc AVG v(xdut.pcb_node_18) FROM=0.049999999999999996 TO=0.06
+.meas tran q3c_min MIN v(xdut.pcb_node_18) FROM=0.049999999999999996 TO=0.06
+.meas tran q3c_max MAX v(xdut.pcb_node_18) FROM=0.049999999999999996 TO=0.06
+.meas tran q3c_pp PP v(xdut.pcb_node_18) FROM=0.049999999999999996 TO=0.06
+.meas tran q3e_dc AVG v(xdut.pcb_node_19) FROM=0.049999999999999996 TO=0.06
+.meas tran q3e_min MIN v(xdut.pcb_node_19) FROM=0.049999999999999996 TO=0.06
+.meas tran q3e_max MAX v(xdut.pcb_node_19) FROM=0.049999999999999996 TO=0.06
+.meas tran q4b_dc AVG v(xdut.pcb_node_20) FROM=0.049999999999999996 TO=0.06
+.meas tran q4b_min MIN v(xdut.pcb_node_20) FROM=0.049999999999999996 TO=0.06
+.meas tran q4b_max MAX v(xdut.pcb_node_20) FROM=0.049999999999999996 TO=0.06
+.meas tran q4c_dc AVG v(xdut.pcb_node_21) FROM=0.049999999999999996 TO=0.06
+.meas tran q4c_min MIN v(xdut.pcb_node_21) FROM=0.049999999999999996 TO=0.06
+.meas tran q4c_max MAX v(xdut.pcb_node_21) FROM=0.049999999999999996 TO=0.06
+.meas tran q4e_dc AVG v(xdut.pcb_node_22) FROM=0.049999999999999996 TO=0.06
+.meas tran q4e_min MIN v(xdut.pcb_node_22) FROM=0.049999999999999996 TO=0.06
+.meas tran q4e_max MAX v(xdut.pcb_node_22) FROM=0.049999999999999996 TO=0.06
+.meas tran out_dc AVG v(OUT) FROM=0.049999999999999996 TO=0.06
+.meas tran out_pp PP v(OUT) FROM=0.049999999999999996 TO=0.06
+.meas tran supply AVG i(VP) FROM=0.049999999999999996 TO=0.06
+.meas tran supply_current PARAM='-supply'
+.meas tran h1c AVG v(MONh1c) FROM=0.049999999999999996 TO=0.06
+.meas tran h1s AVG v(MONh1s) FROM=0.049999999999999996 TO=0.06
+.meas tran h2c AVG v(MONh2c) FROM=0.049999999999999996 TO=0.06
+.meas tran h2s AVG v(MONh2s) FROM=0.049999999999999996 TO=0.06
+.meas tran h3c AVG v(MONh3c) FROM=0.049999999999999996 TO=0.06
+.meas tran h3s AVG v(MONh3s) FROM=0.049999999999999996 TO=0.06
+.meas tran h5c AVG v(MONh5c) FROM=0.049999999999999996 TO=0.06
+.meas tran h5s AVG v(MONh5s) FROM=0.049999999999999996 TO=0.06
+.meas tran fundamental_gain PARAM='2*sqrt(h1c*h1c+h1s*h1s)/0.01'
+.meas tran harmonic_distortion PARAM='sqrt(h2c*h2c+h2s*h2s+h3c*h3c+h3s*h3s+h5c*h5c+h5s*h5s)/sqrt(h1c*h1c+h1s*h1s)'
+.meas tran limiting_ratio PARAM='out_pp/2.322507447911253'
+.options rshunt=1e12
+.end

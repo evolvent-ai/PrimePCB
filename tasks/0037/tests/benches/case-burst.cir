@@ -1,0 +1,38 @@
+burst fullactualPCBgfcidetector
+{{MODELS}}
+.include "{{DUT}}"
+XDUT VCC 0 TEST_CMD CT_IN TEST_OUT FAULT DUT
+VS VCC 0 5
+RLOAD FAULT 0 100000
+VTEST TEST_CMD 0 PULSE(0 5 .2 .0001 .0001 .05 2)
+RTEST TEST_OUT 0 20
+.temp 25
+.options method=gear numdgt=10
+BINPUT 0 CT_IN I=ternary_fcn(time<.1,0,ternary_fcn(time<.6,8e-05,0))*sin(376.99111843077515*time)
+.tran 5e-06 1.800005 0 5e-06
+.meas tran finished FIND time AT=1.8
+.meas tran threshold AVG v(xdut.pcb_node_11) FROM=.6 TO=.7
+.meas tran supply_diagnostic AVG i(VS) FROM=.6 TO=.7
+.meas tran test_loaded_voltage AVG v(TEST_OUT) FROM=.21 TO=.24
+.meas tran test_load_current PARAM='test_loaded_voltage/20'
+.meas tran test_R23_power PARAM='test_load_current*test_load_current*330'
+.meas tran envelope_pre AVG v(xdut.pcb_node_5) FROM=.07 TO=.09
+.meas tran envelope_active AVG v(xdut.pcb_node_5) FROM=.55 TO=.59
+.meas tran envelope_late AVG v(xdut.pcb_node_5) FROM=1.6 TO=1.7
+.meas tran fault_active AVG v(FAULT) FROM=.55 TO=.59
+.meas tran fault_pre AVG v(FAULT) FROM=.07 TO=.09
+.meas tran memory_release_ratio PARAM='envelope_late/envelope_active'
+.meas tran minus_min MIN v(xdut.pcb_node_7) FROM=.05 TO=1.8
+.meas tran minus_max MAX v(xdut.pcb_node_7) FROM=.05 TO=1.8
+.meas tran rect_out_min MIN v(xdut.pcb_node_8) FROM=.05 TO=1.8
+.meas tran rect_out_max MAX v(xdut.pcb_node_8) FROM=.05 TO=1.8
+.meas tran envelope_min MIN v(xdut.pcb_node_5) FROM=.05 TO=1.8
+.meas tran envelope_max MAX v(xdut.pcb_node_5) FROM=.05 TO=1.8
+.meas tran comp_plus_min MIN v(xdut.pcb_node_3) FROM=.05 TO=1.8
+.meas tran comp_plus_max MAX v(xdut.pcb_node_3) FROM=.05 TO=1.8
+.meas tran threshold_min MIN v(xdut.pcb_node_11) FROM=.05 TO=1.8
+.meas tran threshold_max MAX v(xdut.pcb_node_11) FROM=.05 TO=1.8
+.meas tran comp_out_min MIN v(xdut.pcb_node_2) FROM=.05 TO=1.8
+.meas tran comp_out_max MAX v(xdut.pcb_node_2) FROM=.05 TO=1.8
+.options rshunt=1e12
+.end

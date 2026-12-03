@@ -1,0 +1,82 @@
+AMO system tactile switches: 47k pull-ups to 3.3 V, each switch pressed alone for 1 ms
+{{MODELS}}
+.include "{{DUT}}"
+XDUT gnd25 gnd39 gnd9 g18 g38 g40 g12 g16 g37 g29 g35 g31 g23 g21 g19 g13 g11 g15 g7 DUT
+VCC vcc 0 3.3
+VGND25 gnd25 0 0
+VGND39 gnd39 0 0
+VGND9 gnd9 0 0
+VL18 g18 0 0
+VL38 g38 0 0
+VL40 g40 0 0
+VL12 g12 0 0
+VL16 g16 0 0
+RP37 vcc g37 47k
+RP29 vcc g29 47k
+RP35 vcc g35 47k
+RP31 vcc g31 47k
+RP23 vcc g23 47k
+RP21 vcc g21 47k
+RP19 vcc g19 47k
+RP13 vcc g13 47k
+RP11 vcc g11 47k
+RP15 vcc g15 47k
+RP7 vcc g7 47k
+VC_SW1 ctl_sw1 0 PWL(0 0 0.00100 0 0.00101 1 0.00200 1 0.00201 0)
+VC_SW2 ctl_sw2 0 PWL(0 0 0.00300 0 0.00301 1 0.00400 1 0.00401 0)
+VC_SW3 ctl_sw3 0 PWL(0 0 0.00500 0 0.00501 1 0.00600 1 0.00601 0)
+VC_SW4 ctl_sw4 0 PWL(0 0 0.00700 0 0.00701 1 0.00800 1 0.00801 0)
+VC_SW5 ctl_sw5 0 PWL(0 0 0.00900 0 0.00901 1 0.01000 1 0.01001 0)
+VC_SW6 ctl_sw6 0 PWL(0 0 0.01100 0 0.01101 1 0.01200 1 0.01201 0)
+VC_SW7 ctl_sw7 0 PWL(0 0 0.01300 0 0.01301 1 0.01400 1 0.01401 0)
+VC_SW8 ctl_sw8 0 PWL(0 0 0.01500 0 0.01501 1 0.01600 1 0.01601 0)
+VC_SW9 ctl_sw9 0 PWL(0 0 0.01700 0 0.01701 1 0.01800 1 0.01801 0)
+VC_SW10 ctl_sw10 0 PWL(0 0 0.01900 0 0.01901 1 0.02000 1 0.02001 0)
+VC_SW11 ctl_sw11 0 PWL(0 0 0.02100 0 0.02101 1 0.02200 1 0.02201 0)
+.tran 10u 23m
+.meas tran sw1_pressed FIND v(g37) AT=0.00150
+.meas tran sw1_released FIND v(g37) AT=0.00250
+.meas tran sw1_ret FIND i(VGND39) AT=0.00150
+.meas tran sw1_supply FIND i(VCC) AT=0.00150
+.meas tran sw2_pressed FIND v(g29) AT=0.00350
+.meas tran sw2_released FIND v(g29) AT=0.00450
+.meas tran sw2_ret FIND i(VGND39) AT=0.00350
+.meas tran sw2_supply FIND i(VCC) AT=0.00350
+.meas tran sw3_pressed FIND v(g35) AT=0.00550
+.meas tran sw3_released FIND v(g35) AT=0.00650
+.meas tran sw3_ret FIND i(VGND39) AT=0.00550
+.meas tran sw3_supply FIND i(VCC) AT=0.00550
+.meas tran sw4_pressed FIND v(g31) AT=0.00750
+.meas tran sw4_released FIND v(g31) AT=0.00850
+.meas tran sw4_ret FIND i(VGND39) AT=0.00750
+.meas tran sw4_supply FIND i(VCC) AT=0.00750
+.meas tran sw5_pressed FIND v(g23) AT=0.00950
+.meas tran sw5_released FIND v(g23) AT=0.01050
+.meas tran sw5_ret FIND i(VGND25) AT=0.00950
+.meas tran sw5_supply FIND i(VCC) AT=0.00950
+.meas tran sw6_pressed FIND v(g21) AT=0.01150
+.meas tran sw6_released FIND v(g21) AT=0.01250
+.meas tran sw6_ret FIND i(VGND25) AT=0.01150
+.meas tran sw6_supply FIND i(VCC) AT=0.01150
+.meas tran sw7_pressed FIND v(g19) AT=0.01350
+.meas tran sw7_released FIND v(g19) AT=0.01450
+.meas tran sw7_ret FIND i(VGND25) AT=0.01350
+.meas tran sw7_supply FIND i(VCC) AT=0.01350
+.meas tran sw8_pressed FIND v(g13) AT=0.01550
+.meas tran sw8_released FIND v(g13) AT=0.01650
+.meas tran sw8_ret FIND i(VGND9) AT=0.01550
+.meas tran sw8_supply FIND i(VCC) AT=0.01550
+.meas tran sw9_pressed FIND v(g11) AT=0.01750
+.meas tran sw9_released FIND v(g11) AT=0.01850
+.meas tran sw9_ret FIND i(VGND9) AT=0.01750
+.meas tran sw9_supply FIND i(VCC) AT=0.01750
+.meas tran sw10_pressed FIND v(g15) AT=0.01950
+.meas tran sw10_released FIND v(g15) AT=0.02050
+.meas tran sw10_ret FIND i(VGND9) AT=0.01950
+.meas tran sw10_supply FIND i(VCC) AT=0.01950
+.meas tran sw11_pressed FIND v(g7) AT=0.02150
+.meas tran sw11_released FIND v(g7) AT=0.02250
+.meas tran sw11_ret FIND i(VGND9) AT=0.02150
+.meas tran sw11_supply FIND i(VCC) AT=0.02150
+.options rshunt=1e12
+.end

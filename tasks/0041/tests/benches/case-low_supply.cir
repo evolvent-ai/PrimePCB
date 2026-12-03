@@ -1,0 +1,105 @@
+low_supply complete actual PCB two-stage suboctave reconstruction
+{{MODELS}}
+.param INIT1=0 INIT2=0 POT_RV1=0.4338096210309398 POT_RV2=0.42318990309384874 SCH_HP=.59 SCH_LP=.39
+.include "{{DUT}}"
+XDUT TRI_IN SAW_IN PULSE_IN 0 MAN PWM VP VN BASE_OUT SUB2_OUT SUB4_OUT MIX_OUT SELECT0 SAW2 SELECT1 TRI2 SAW4 SELECT2 TRI4 DUT
+.temp 25
+.options method=gear numdgt=12 itl1=1000 itl4=1000 reltol=1e-4 gmin=1e-11
+VP VP 0 11
+VN VN 0 -11
+VSAW SAW_IN 0 PWL(0 5 0.009999000000000001 -5 0.01 5) R=0
+VTRI TRI_IN 0 PWL(0 -5 0.005 5 0.01 -5) R=0
+VPULSE PULSE_IN 0 PULSE(-5 5 0 1u 1u 0.004999 0.01)
+VMAN MAN 0 0
+VPWM PWM 0 0
+RSEL0A SAW_IN SELECT0 1e12
+RSEL0B TRI_IN SELECT0 1e12
+RSEL1A SAW2 SELECT1 1e12
+RSEL1B TRI2 SELECT1 1e12
+RSEL2A SAW4 SELECT2 1e12
+RSEL2B TRI4 SELECT2 1e12
+RLBASE_OUT BASE_OUT 0 100000
+RLSUB2_OUT SUB2_OUT 0 100000
+RLSUB4_OUT SUB4_OUT 0 100000
+RLMIX_OUT MIX_OUT 0 100000
+Btri2 ERR_tri2 0 V=ternary_fcn((time>0.12000000000000001 && time<0.2 && ((time-0)/0.01-floor((time-0)/0.01))>.02 && ((time-0)/0.01-floor((time-0)/0.01))<.98),abs(v(TRI2)-(v(SAW_IN)*(1-2*ternary_fcn(v(xdut.pcb_node_35)>-5.5,1,0)))),0)
+Bsaw2 ERR_saw2 0 V=ternary_fcn((time>0.12000000000000001 && time<0.2 && ((time-0)/0.01-floor((time-0)/0.01))>.02 && ((time-0)/0.01-floor((time-0)/0.01))<.98),abs(v(SAW2)-(.51*(v(TRI2)+5.000000000000001)*(2*ternary_fcn(v(xdut.pcb_node_37)>-5.5,1,0)-1))),0)
+Btri4 ERR_tri4 0 V=ternary_fcn((time>0.12000000000000001 && time<0.2 && ((time-0)/0.01-floor((time-0)/0.01))>.02 && ((time-0)/0.01-floor((time-0)/0.01))<.98),abs(v(TRI4)-(v(SAW2)*(1-2*ternary_fcn(v(xdut.pcb_node_39)>-5.5,1,0)))),0)
+Bsaw4 ERR_saw4 0 V=ternary_fcn((time>0.12000000000000001 && time<0.2 && ((time-0)/0.01-floor((time-0)/0.01))>.02 && ((time-0)/0.01-floor((time-0)/0.01))<.98),abs(v(SAW4)-(.51*(v(TRI4)+5.1)*(2*ternary_fcn(v(xdut.pcb_node_41)>-5.5,1,0)-1))),0)
+BQ1 ERR_q1 0 V=ternary_fcn((time>0.12000000000000001 && time<0.2 && ((time-0)/0.01-floor((time-0)/0.01))>.02 && ((time-0)/0.01-floor((time-0)/0.01))<.98),abs(v(xdut.pcb_node_35)+v(xdut.pcb_node_37)+11),0)
+BQ3 ERR_q3 0 V=ternary_fcn((time>0.12000000000000001 && time<0.2 && ((time-0)/0.01-floor((time-0)/0.01))>.02 && ((time-0)/0.01-floor((time-0)/0.01))<.98),abs(v(xdut.pcb_node_39)+v(xdut.pcb_node_41)+11),0)
+BMIX ERR_mix 0 V=ternary_fcn((time>0.12000000000000001 && time<0.2 && ((time-0)/0.01-floor((time-0)/0.01))>.02 && ((time-0)/0.01-floor((time-0)/0.01))<.98),abs(v(xdut.pcb_node_10)-(-.33*(v(xdut.pcb_node_1)+v(xdut.pcb_node_50)+v(xdut.pcb_node_52)))),0)
+BDUTY2 HI2 0 V=ternary_fcn(v(xdut.pcb_node_29)>0,1,0)
+BDUTY4 HI4 0 V=ternary_fcn(v(xdut.pcb_node_30)>0,1,0)
+BO_BASE_OUT ERR_BASE_OUT 0 V=abs(v(BASE_OUT)-v(xdut.pcb_node_1)*0.9900990099009901)
+BO_SUB2_OUT ERR_SUB2_OUT 0 V=abs(v(SUB2_OUT)-v(xdut.pcb_node_50)*0.9900990099009901)
+BO_SUB4_OUT ERR_SUB4_OUT 0 V=abs(v(SUB4_OUT)-v(xdut.pcb_node_52)*0.9900990099009901)
+BO_MIX_OUT ERR_MIX_OUT 0 V=abs(v(MIX_OUT)-v(xdut.pcb_node_10)*0.9900990099009901)
+.tran 1e-06 0.200001 0 1e-06
+.meas tran finished FIND time AT=0.2
+.meas tran tri2_error AVG v(ERR_tri2) FROM=0.12000000000000001 TO=0.2
+.meas tran saw2_error AVG v(ERR_saw2) FROM=0.12000000000000001 TO=0.2
+.meas tran tri4_error AVG v(ERR_tri4) FROM=0.12000000000000001 TO=0.2
+.meas tran saw4_error AVG v(ERR_saw4) FROM=0.12000000000000001 TO=0.2
+.meas tran q1_complement_error AVG v(ERR_q1) FROM=0.12000000000000001 TO=0.2
+.meas tran q1_period TRIG v(xdut.pcb_node_35) VAL=-5.5 RISE=3 TARG v(xdut.pcb_node_35) VAL=-5.5 RISE=4
+.meas tran q3_complement_error AVG v(ERR_q3) FROM=0.12000000000000001 TO=0.2
+.meas tran q3_period TRIG v(xdut.pcb_node_39) VAL=-5.5 RISE=3 TARG v(xdut.pcb_node_39) VAL=-5.5 RISE=4
+.meas tran mix_error AVG v(ERR_mix) FROM=0.12000000000000001 TO=0.2
+.meas tran pwm_sum AVG v(xdut.pcb_node_33) FROM=0.12000000000000001 TO=0.2
+.meas tran rv1_wiper AVG v(xdut.pcb_node_15) FROM=0.12000000000000001 TO=0.2
+.meas tran rv2_wiper AVG v(xdut.pcb_node_21) FROM=0.12000000000000001 TO=0.2
+.meas tran tri2_pp PP v(TRI2) FROM=0.12000000000000001 TO=0.2
+.meas tran tri2_dc AVG v(TRI2) FROM=0.12000000000000001 TO=0.2
+.meas tran saw2_pp PP v(SAW2) FROM=0.12000000000000001 TO=0.2
+.meas tran saw2_dc AVG v(SAW2) FROM=0.12000000000000001 TO=0.2
+.meas tran pulse2_pp PP v(xdut.pcb_node_29) FROM=0.12000000000000001 TO=0.2
+.meas tran pulse2_duty AVG v(HI2) FROM=0.12000000000000001 TO=0.2
+.meas tran tri4_pp PP v(TRI4) FROM=0.12000000000000001 TO=0.2
+.meas tran tri4_dc AVG v(TRI4) FROM=0.12000000000000001 TO=0.2
+.meas tran saw4_pp PP v(SAW4) FROM=0.12000000000000001 TO=0.2
+.meas tran saw4_dc AVG v(SAW4) FROM=0.12000000000000001 TO=0.2
+.meas tran pulse4_pp PP v(xdut.pcb_node_30) FROM=0.12000000000000001 TO=0.2
+.meas tran pulse4_duty AVG v(HI4) FROM=0.12000000000000001 TO=0.2
+.meas tran edge1_min MIN v(xdut.pcb_node_5) FROM=0.12000000000000001 TO=0.2
+.meas tran edge1_max MAX v(xdut.pcb_node_5) FROM=0.12000000000000001 TO=0.2
+.meas tran edge2_min MIN v(xdut.pcb_node_7) FROM=0.12000000000000001 TO=0.2
+.meas tran edge2_max MAX v(xdut.pcb_node_7) FROM=0.12000000000000001 TO=0.2
+.meas tran q1g_min MIN v(xdut.pcb_node_35) FROM=0.12000000000000001 TO=0.2
+.meas tran q1g_max MAX v(xdut.pcb_node_35) FROM=0.12000000000000001 TO=0.2
+.meas tran q2g_min MIN v(xdut.pcb_node_37) FROM=0.12000000000000001 TO=0.2
+.meas tran q2g_max MAX v(xdut.pcb_node_37) FROM=0.12000000000000001 TO=0.2
+.meas tran q3g_min MIN v(xdut.pcb_node_39) FROM=0.12000000000000001 TO=0.2
+.meas tran q3g_max MAX v(xdut.pcb_node_39) FROM=0.12000000000000001 TO=0.2
+.meas tran q4g_min MIN v(xdut.pcb_node_41) FROM=0.12000000000000001 TO=0.2
+.meas tran q4g_max MAX v(xdut.pcb_node_41) FROM=0.12000000000000001 TO=0.2
+.meas tran tri2_min MIN v(TRI2) FROM=0.12000000000000001 TO=0.2
+.meas tran tri2_max MAX v(TRI2) FROM=0.12000000000000001 TO=0.2
+.meas tran saw2_min MIN v(SAW2) FROM=0.12000000000000001 TO=0.2
+.meas tran saw2_max MAX v(SAW2) FROM=0.12000000000000001 TO=0.2
+.meas tran tri4_min MIN v(TRI4) FROM=0.12000000000000001 TO=0.2
+.meas tran tri4_max MAX v(TRI4) FROM=0.12000000000000001 TO=0.2
+.meas tran saw4_min MIN v(SAW4) FROM=0.12000000000000001 TO=0.2
+.meas tran saw4_max MAX v(SAW4) FROM=0.12000000000000001 TO=0.2
+.meas tran pulse2_min MIN v(xdut.pcb_node_29) FROM=0.12000000000000001 TO=0.2
+.meas tran pulse2_max MAX v(xdut.pcb_node_29) FROM=0.12000000000000001 TO=0.2
+.meas tran pulse4_min MIN v(xdut.pcb_node_30) FROM=0.12000000000000001 TO=0.2
+.meas tran pulse4_max MAX v(xdut.pcb_node_30) FROM=0.12000000000000001 TO=0.2
+.meas tran base_buf_min MIN v(xdut.pcb_node_1) FROM=0.12000000000000001 TO=0.2
+.meas tran base_buf_max MAX v(xdut.pcb_node_1) FROM=0.12000000000000001 TO=0.2
+.meas tran sub2_buf_min MIN v(xdut.pcb_node_50) FROM=0.12000000000000001 TO=0.2
+.meas tran sub2_buf_max MAX v(xdut.pcb_node_50) FROM=0.12000000000000001 TO=0.2
+.meas tran sub4_buf_min MIN v(xdut.pcb_node_52) FROM=0.12000000000000001 TO=0.2
+.meas tran sub4_buf_max MAX v(xdut.pcb_node_52) FROM=0.12000000000000001 TO=0.2
+.meas tran mix_buf_min MIN v(xdut.pcb_node_10) FROM=0.12000000000000001 TO=0.2
+.meas tran mix_buf_max MAX v(xdut.pcb_node_10) FROM=0.12000000000000001 TO=0.2
+.meas tran macro_current_p AVG i(VP) FROM=0.12000000000000001 TO=0.2
+.meas tran macro_current_n AVG i(VN) FROM=0.12000000000000001 TO=0.2
+.meas tran physical_budget_p PARAM='macro_current_p+0.16425571628558097-.04'
+.meas tran physical_budget_n PARAM='macro_current_n-0.16425571628558097+.04'
+.meas tran base_out_load_error AVG v(ERR_BASE_OUT) FROM=0.12000000000000001 TO=0.2
+.meas tran sub2_out_load_error AVG v(ERR_SUB2_OUT) FROM=0.12000000000000001 TO=0.2
+.meas tran sub4_out_load_error AVG v(ERR_SUB4_OUT) FROM=0.12000000000000001 TO=0.2
+.meas tran mix_out_load_error AVG v(ERR_MIX_OUT) FROM=0.12000000000000001 TO=0.2
+.options rshunt=1e12
+.end

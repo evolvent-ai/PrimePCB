@@ -1,0 +1,58 @@
+balance_low wholeactualPCBoscillator
+{{MODELS}}
+.param POT_RV1=0.5 POT_RV2=0.5 POT_RV4=0.5 POT_RV5=0.45
+.include "{{DUT}}"
+XDUT VP 0 VN CV TRI_OUT SQ_OUT SINE_OUT DUT
+VPLUS VP 0 12
+VMINUS VN 0 -12
+VCV CV 0 0
+RT TRI_OUT 0 100000
+RS SQ_OUT 0 100000
+RN SINE_OUT 0 100000
+.temp 25
+.options method=gear numdgt=10
+BABC ABC_CURRENT 0 V=(v(xdut.pcb_node_5)-v(xdut.pcb_node_4))/15000
+.tran 100u 8.0001 0 100u
+.meas tran finished FIND time AT=8
+.meas tran period TRIG v(xdut.pcb_node_23) VAL=0 RISE=2 TARG v(xdut.pcb_node_23) VAL=0 RISE=3
+.meas tran triangle_pp PP v(xdut.pcb_node_23) FROM=4 TO=8
+.meas tran square_pp PP v(xdut.pcb_node_18) FROM=4 TO=8
+.meas tran triangle_output_pp PP v(TRI_OUT) FROM=4 TO=8
+.meas tran square_output_pp PP v(SQ_OUT) FROM=4 TO=8
+.meas tran sine_output_pp PP v(SINE_OUT) FROM=4 TO=8
+.meas tran current_control AVG v(ABC_CURRENT) FROM=4 TO=8
+.meas tran square_divider PARAM='square_output_pp/square_pp'
+.meas tran unused_follower AVG v(xdut.pcb_node_25) FROM=4 TO=8
+.meas tran exp_base_dc AVG v(xdut.pcb_node_2) FROM=4 TO=8
+.meas tran exp_emitter_dc AVG v(xdut.pcb_node_3) FROM=4 TO=8
+.meas tran iabc_dc AVG v(xdut.pcb_node_4) FROM=4 TO=8
+.meas tran tri_min MIN v(xdut.pcb_node_23) FROM=4 TO=8
+.meas tran tri_max MAX v(xdut.pcb_node_23) FROM=4 TO=8
+.meas tran square_min MIN v(xdut.pcb_node_18) FROM=4 TO=8
+.meas tran square_max MAX v(xdut.pcb_node_18) FROM=4 TO=8
+.meas tran sine_min MIN v(xdut.pcb_node_16) FROM=4 TO=8
+.meas tran sine_max MAX v(xdut.pcb_node_16) FROM=4 TO=8
+.meas tran shape_a_min MIN v(xdut.pcb_node_14) FROM=4 TO=8
+.meas tran shape_a_max MAX v(xdut.pcb_node_14) FROM=4 TO=8
+.meas tran shape_b_min MIN v(xdut.pcb_node_15) FROM=4 TO=8
+.meas tran shape_b_max MAX v(xdut.pcb_node_15) FROM=4 TO=8
+.meas tran tail_min MIN v(xdut.pcb_node_20) FROM=4 TO=8
+.meas tran tail_max MAX v(xdut.pcb_node_20) FROM=4 TO=8
+.meas tran tail_a_min MIN v(xdut.pcb_node_21) FROM=4 TO=8
+.meas tran tail_a_max MAX v(xdut.pcb_node_21) FROM=4 TO=8
+.meas tran tail_b_min MIN v(xdut.pcb_node_22) FROM=4 TO=8
+.meas tran tail_b_max MAX v(xdut.pcb_node_22) FROM=4 TO=8
+.meas tran ota_plus_min MIN v(xdut.pcb_node_13) FROM=4 TO=8
+.meas tran ota_plus_max MAX v(xdut.pcb_node_13) FROM=4 TO=8
+.meas tran integrator_minus_min MIN v(xdut.pcb_node_6) FROM=4 TO=8
+.meas tran integrator_minus_max MAX v(xdut.pcb_node_6) FROM=4 TO=8
+.meas tran integrator_minus_cm_min MIN v(xdut.pcb_node_6) FROM=4 TO=8
+.meas tran integrator_minus_cm_max MAX v(xdut.pcb_node_6) FROM=4 TO=8
+.meas tran n15_cm_min MIN v(xdut.pcb_node_7) FROM=4 TO=8
+.meas tran n15_cm_max MAX v(xdut.pcb_node_7) FROM=4 TO=8
+.meas tran n18_cm_min MIN v(xdut.pcb_node_8) FROM=4 TO=8
+.meas tran n18_cm_max MAX v(xdut.pcb_node_8) FROM=4 TO=8
+.meas tran n21_cm_min MIN v(xdut.pcb_node_9) FROM=4 TO=8
+.meas tran n21_cm_max MAX v(xdut.pcb_node_9) FROM=4 TO=8
+.options rshunt=1e12
+.end
