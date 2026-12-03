@@ -5,7 +5,7 @@ from pathlib import Path
 import tomllib
 import math
 
-VERSION='pcb-engineering-v3.1'
+VERSION='pcb-engineering-v3.2'
 RUNTIME_PREFIX_SHA256='044c8e1b73b4feda2ab5b502c062419b854a918f7a2eca16c9d551a875c35e53'
 ARTIFACTS=[dict(source='/app/design.kicad_pcb',destination='app/design.kicad_pcb')]
 SOLVER_IGNORE='*\n!Dockerfile\n!.dockerignore\n!app/\n!app/design.kicad_pcb\n!app/inputs/\n!app/inputs/**\n'

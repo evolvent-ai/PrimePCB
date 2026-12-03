@@ -4,7 +4,7 @@ import math
 import re
 from spice import EvaluationError
 
-VERSION = 'pcb-engineering-v3.1'
+VERSION = 'pcb-engineering-v3.2'
 STATUSES = {'PASS', 'FAIL', 'BLOCKED', 'EVALUATOR_ERROR'}
 BOUNDED_METHODS = {'pin_path', 'sensitive_exposure', 'functional_flow',
                    'local_copper_loop', 'return_reference', 'power_branch', 'board_organization'}

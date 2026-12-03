@@ -36,8 +36,6 @@ def main():
     parser.add_argument('--baseline',action='store_true')
     args=parser.parse_args()
     if args.timeout<=0: parser.error('timeout must be positive')
-    # Execution time only: regrades retain a 7200-second Harbor budget.
-    args.timeout *= 2
     launch=args.logs/'supervisor'/uuid.uuid4().hex
     launch.mkdir(parents=True)
     argv=[sys.executable,str(Path(__file__).with_name('baseline.py' if args.baseline else 'verify.py')),
