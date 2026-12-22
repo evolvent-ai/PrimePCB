@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://primepcb-website.booth.evolvent.work/#agent-boards"><img width="100%" src="docs/figures/primepcb.svg" alt="PrimePCB: Can AI agents design a working circuit board? Copper layout of an accepted 40 × 32 mm RFID receiver."></a>
+  <a href="https://primepcb.evolvent.co/#agent-boards"><img width="100%" src="docs/figures/primepcb.svg" alt="PrimePCB: Can AI agents design a working circuit board? Copper layout of an accepted 40 × 32 mm RFID receiver."></a>
 </p>
 
 <p align="center">
   <a href="#leaderboard"><img height="30" src="docs/badges/leaderboard.svg" alt="Leaderboard"></a>
-  <a href="https://primepcb-website.booth.evolvent.work/"><img height="30" src="docs/badges/website.svg" alt="Website"></a>
+  <a href="https://primepcb.evolvent.co/"><img height="30" src="docs/badges/website.svg" alt="Website"></a>
   <a href="https://huggingface.co/datasets/EvolventAI/PrimePCB"><img height="30" src="docs/badges/dataset.svg" alt="Hugging Face dataset"></a>
   <a href="#quickstart"><img height="30" src="docs/badges/quickstart.svg" alt="Quickstart"></a>
   <a href="LICENSE"><img height="30" src="docs/badges/license.svg" alt="License: Apache 2.0"></a>
@@ -46,7 +46,7 @@ The best first-attempt pass rate among 16 systems was **52%**. Even with three a
 
 Ranked by **pass@1** (first attempt), then **avg@3** (accepted attempts out of 150), then **pass@3** (tasks passed at least once). **3/3 rate** counts tasks passed every time. Unscored attempts and verifier errors count as zero in these aggregate rates.
 
-[Compare all 16 systems by task ↗](https://primepcb-website.booth.evolvent.work/#results) · [Download scores](https://primepcb-website.booth.evolvent.work/assets/data/leaderboard.js)
+[Compare all 16 systems by task ↗](https://primepcb.evolvent.co/#results) · [Download scores](https://primepcb.evolvent.co/assets/data/leaderboard.js)
 
 ## <img align="top" src="docs/icons/fit.svg" alt="">Which board fits both plugs?
 
@@ -68,17 +68,17 @@ Both designs passed KiCad’s design rule checks. Look at the headers along the 
 | J1 and capacitor C4 | 0.275 mm gap | 0.375 mm gap |
 | J2 and diode D1A | 0.104 mm³ overlap | 4.530 mm gap |
 
-These are two independent GPT-6 Astra submissions for [task 0037](tasks/0037/instruction.md). The board images are KiCad renders. The measurements come from the 3D verifier, not a physical prototype. [Read the case study →](https://primepcb-website.booth.evolvent.work/cases/connector-access/)
+These are two independent GPT-6 Astra submissions for [task 0037](tasks/0037/instruction.md). The board images are KiCad renders. The measurements come from the 3D verifier, not a physical prototype. [Read the case study →](https://primepcb.evolvent.co/cases/connector-access/)
 
 </details>
 
-[Try the interactive fit test →](https://primepcb-website.booth.evolvent.work/#stories)
+[Try the interactive fit test →](https://primepcb.evolvent.co/#stories)
 
 ## <img align="top" src="docs/icons/repeatability.svg" alt="">Repeatability
 
 **Both leaders scored 52% on the first try.** Across three attempts, they solved 30 tasks in common. GPT-6.2 Astra alone solved eight more, and GPT-6.3 Astra alone solved four more.
 
-<a href="https://primepcb-website.booth.evolvent.work/#results">
+<a href="https://primepcb.evolvent.co/#results">
   <picture>
     <source media="(max-width: 650px)" srcset="docs/figures/repeatability-mobile.svg">
     <img src="docs/figures/repeatability.svg" alt="Passes per task for GPT-6.2 Astra and GPT-6.3 Astra. On task 27 the scores are zero and three respectively.">
@@ -94,7 +94,7 @@ Each dot is a passing attempt. On the highlighted [dual-LFO synthesizer panel](t
 
 No. Nine electrical cases passed, but the amplifier produced almost no gain at 10 Hz in the tenth. The low-gain configuration required a gain between 206.42 and 252.29. That single failed case ruled out the board.
 
-[Read the brief](tasks/0017/instruction.md) · [Inspect the failing measurement](https://primepcb-website.booth.evolvent.work/cases/electrical-closure/#case)
+[Read the brief](tasks/0017/instruction.md) · [Inspect the failing measurement](https://primepcb.evolvent.co/cases/electrical-closure/#case)
 
 </details>
 
@@ -103,7 +103,7 @@ No. Nine electrical cases passed, but the amplifier produced almost no gain at 1
 
 Yes. The task required the shortest return path to stay on one copper layer. The agent found a 21.112 mm route from U1.1 to J1.2 on the top layer. Searching both layers revealed a shorter 19.338 mm path with one forbidden layer change.
 
-[Read the brief](tasks/0005/instruction.md) · [Trace the return paths](https://primepcb-website.booth.evolvent.work/cases/return-path/#disagreement)
+[Read the brief](tasks/0005/instruction.md) · [Trace the return paths](https://primepcb.evolvent.co/cases/return-path/#disagreement)
 
 </details>
 
@@ -112,7 +112,7 @@ Yes. The task required the shortest return path to stay on one copper layer. The
 
 Claude Fable 5.2 moved components to make labels readable. The edit introduced 12 design rule errors, one missing connection and a collision. Reverting the group move and making smaller repairs brought the board to **165/165**. The cover shows its final copper layout. The animated highlights illustrate the traces, not the order of the agent’s edits.
 
-[Read the brief](tasks/0001/instruction.md) · [Replay the build](https://primepcb-website.booth.evolvent.work/#watch-build) · [Follow the recovery](https://primepcb-website.booth.evolvent.work/cases/rfid/#recovery)
+[Read the brief](tasks/0001/instruction.md) · [Replay the build](https://primepcb.evolvent.co/#watch-build) · [Follow the recovery](https://primepcb.evolvent.co/cases/rfid/#recovery)
 
 </details>
 
@@ -152,7 +152,7 @@ The two connectors stay put. The agent must place the other 34 components and ro
 | :---: | :---: | :---: |
 | ![J1 and J2 are fixed on the board. The other components are staged to its right.](docs/figures/0001-start-staged.svg) | ![Claude Fable 5.2 placed and routed the RFID receiver.](docs/figures/0001-agent-pass.svg) | ![The supplied reference uses a different copper layout.](docs/figures/0001-reference.svg) |
 
-**Both finished boards pass.** The verifier checks the requirements, not how closely the copper matches the reference. [Inspect the three layouts →](https://primepcb-website.booth.evolvent.work/#agent-boards)
+**Both finished boards pass.** The verifier checks the requirements, not how closely the copper matches the reference. [Inspect the three layouts →](https://primepcb.evolvent.co/#agent-boards)
 
 All [50 tasks](tasks/) use the same [Harbor format](https://harborframework.com/docs/task-format). Here are the files to open for this board:
 
@@ -173,7 +173,7 @@ All [50 tasks](tasks/) use the same [Harbor format](https://harborframework.com/
 | ![The accepted RFID design rendered in KiCad.](docs/figures/0001-agent-pass-3d.webp) | ![A separate RFID submission with a change to protected U3 geometry.](docs/figures/0001-agent-fail-3d.webp) |
 | **165** passed | **2** passed · **1** failed · **162** blocked |
 
-The second board [changed protected geometry on U3](https://primepcb-website.booth.evolvent.work/cases/rfid/#failure). The verifier rejected that change and skipped the checks that depended on it. Those 162 checks do **not** represent 162 additional defects.
+The second board [changed protected geometry on U3](https://primepcb.evolvent.co/cases/rfid/#failure). The verifier rejected that change and skipped the checks that depended on it. Those 162 checks do **not** represent 162 additional defects.
 
 From a trial directory under `jobs/`, use [jq](https://jqlang.org/) to find the failed rules and their evidence:
 
@@ -185,7 +185,7 @@ jq '{status, score, run_id, error,
 
 Read the **top-level status** first. `PASS` scores 1 and `FAIL` scores 0. `BLOCKED` or `EVALUATOR_ERROR` at the top level means there is no trial score. Resolve each evidence path under `verifier/runs/RUN_ID/`, using the report’s `run_id`.
 
-Passing means the saved layout met the specified checks and simulations. It does not certify a fabricated board. [See the limits of the electrical and mechanical checks →](https://primepcb-website.booth.evolvent.work/cases/rfid/#scope)
+Passing means the saved layout met the specified checks and simulations. It does not certify a fabricated board. [See the limits of the electrical and mechanical checks →](https://primepcb.evolvent.co/cases/rfid/#scope)
 
 ## <img align="top" src="docs/icons/challenges.svg" alt="">Three open challenges
 
