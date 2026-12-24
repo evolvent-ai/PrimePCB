@@ -6,6 +6,7 @@
   <a href="#leaderboard"><img height="30" src="docs/badges/leaderboard.svg" alt="Leaderboard"></a>
   <a href="https://primepcb.evolvent.co/"><img height="30" src="docs/badges/website.svg" alt="Website"></a>
   <a href="https://huggingface.co/datasets/EvolventAI/PrimePCB"><img height="30" src="docs/badges/dataset.svg" alt="Hugging Face dataset"></a>
+  <a href="https://arxiv.org/abs/2612.31262">Paper</a>
   <a href="#quickstart"><img height="30" src="docs/badges/quickstart.svg" alt="Quickstart"></a>
   <a href="LICENSE"><img height="30" src="docs/badges/license.svg" alt="License: Apache 2.0"></a>
 </p>
@@ -205,14 +206,16 @@ harbor run -p ./tasks/0046 -a terminus-2 -m openai/gpt-5.2 -e docker
 
 ## <img align="top" src="docs/icons/citation.svg" alt="">Citation
 
-If you use the boards or verifier, cite the **PrimePCB dataset** and record the revision you evaluated. For results from this page, also specify the **15 December 2026** snapshot.
+If you use the boards or verifier, cite the **PrimePCB** paper and record the revision you evaluated. For results from this page, also specify the **15 December 2026** snapshot.
 
 ```bibtex
-@misc{evolvent2026primepcb,
-  author       = {{Evolvent AI Research Team}},
-  title        = {{PrimePCB}},
+@misc{ren2026primepcbautonomousagentsachieve,
+  title        = {PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?},
+  author       = {Shangxu Ren and Qiguang Chen and Yao Lai and Jinhao Liu and Liangbo Lei and Ethan Qin and Carl Che and Fanqing Meng and Mengkang Hu},
   year         = {2026},
-  howpublished = {Hugging Face Datasets},
-  url          = {https://huggingface.co/datasets/EvolventAI/PrimePCB}
+  eprint       = {2612.31262},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url          = {https://arxiv.org/abs/2612.31262}
 }
 ```
