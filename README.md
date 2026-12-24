@@ -6,7 +6,7 @@
   <a href="#leaderboard"><img height="30" src="docs/badges/leaderboard.svg" alt="Leaderboard"></a>
   <a href="https://primepcb.evolvent.co/"><img height="30" src="docs/badges/website.svg" alt="Website"></a>
   <a href="https://huggingface.co/datasets/EvolventAI/PrimePCB"><img height="30" src="docs/badges/dataset.svg" alt="Hugging Face dataset"></a>
-  <a href="https://arxiv.org/abs/2612.31262">Paper</a>
+  <a href="https://arxiv.org/abs/2612.31262"><img height="30" src="https://img.shields.io/badge/Paper-arXiv-112d3e?style=flat&logo=arxiv&logoColor=white" alt="Paper on arXiv"></a>
   <a href="#quickstart"><img height="30" src="docs/badges/quickstart.svg" alt="Quickstart"></a>
   <a href="LICENSE"><img height="30" src="docs/badges/license.svg" alt="License: Apache 2.0"></a>
 </p>
